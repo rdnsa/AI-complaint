@@ -6,7 +6,7 @@
  * answer every time. Which answer is steered by a marker in the complaint text:
  *
  *   [llm:error]      the text model answers HTTP 500
- *   [llm:fail-once]  HTTP 500 the first time, a normal answer afterwards
+ *   [llm:fail-once]  HTTP 500 for the first analysis (both of its tries), a normal answer afterwards
  *   [llm:not-json]   the text model answers with prose instead of JSON
  *   [llm:odd]        an invented category and priority, which the Worker must coerce
  *   [llm:slow]       the analysis takes three seconds
@@ -26,6 +26,8 @@ export const REFUSED_KEY = 'e2e-refused-key';
 
 const stats = { total: 0, analysis: 0, vision: 0, summary: 0, ask: 0, refused: 0, keys: [] };
 const failedOnce = new Set();
+/** Calls refused so far per fail-once text: the adapter retries a 5xx once, so the first analysis is two calls. */
+const failOnceCalls = new Map();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -97,8 +99,8 @@ async function answer(body) {
 
   stats.analysis++;
   if (lastText.includes('[llm:error]')) return null;
-  if (lastText.includes('[llm:fail-once]') && !failedOnce.has(lastText)) {
-    failedOnce.add(lastText);
+  if (lastText.includes('[llm:fail-once]') && (failOnceCalls.get(lastText) ?? 0) < 2) {
+    failOnceCalls.set(lastText, (failOnceCalls.get(lastText) ?? 0) + 1);
     return null;
   }
   if (lastText.includes('[llm:slow]')) await sleep(3000);

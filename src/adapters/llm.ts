@@ -186,6 +186,8 @@ const visionModel = (env: Env): Target => ({
 
 /** 429: rate limit or quota used up. 401/403: key invalid or blocked. Another key may still work. */
 const KEY_FAILOVER_STATUS = new Set([401, 403, 429]);
+/** The provider is overloaded (Gemini answers 503 "high demand"); a moment later it often is not. */
+const RETRY_STATUS = new Set([500, 502, 503, 504]);
 
 /** POSTs a chat completion, falling over to the next key while the current one is refused. */
 async function postChat(target: Target, body: Record<string, unknown>): Promise<Response> {
@@ -193,12 +195,20 @@ async function postChat(target: Target, body: Record<string, unknown>): Promise<
   let lastError = 'no API key configured';
 
   for (const [i, apiKey] of target.apiKeys.entries()) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30_000),
-    });
+    const send = () =>
+      fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify(body),
+        // Under the ~30 s waitUntil allows after the response, so a slow call is
+        // recorded as failed instead of being cut off and left pending.
+        signal: AbortSignal.timeout(25_000),
+      });
+    let res = await send();
+    if (RETRY_STATUS.has(res.status)) {
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await send();
+    }
     if (res.ok) return res;
 
     const text = await res.text().catch(() => '');
@@ -220,6 +230,9 @@ async function chatJSON(target: Target, messages: ChatMessage[], maxTokens = 200
     temperature: 0.1,
     max_tokens: maxTokens,
     response_format: { type: 'json_object' },
+    // Gemini 3.x thinks by default and a classification then overran the timeout.
+    // "low" is the smallest level its OpenAI endpoint accepts ("minimal" is refused).
+    reasoning_effort: 'low',
   });
 
   const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
@@ -307,6 +320,7 @@ export async function chatWithTools(
       tool_choice: last ? 'none' : 'auto',
       temperature: 0.2,
       max_tokens: input.maxTokens ?? 2000,
+      reasoning_effort: 'low',
     });
 
     const data = (await res.json()) as ToolResponse;
