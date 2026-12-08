@@ -428,7 +428,8 @@ function ReportRow({
       {/* Resolving is the cleaners' job, done on the floor page with a live photo;
           the supervisor watches it here and only moderates. */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {r.ai_status === 'failed' && (
+        {/* Pending too: an analysis cut off mid-call stays pending forever without this. */}
+        {r.ai_status !== 'ok' && (
           <button
             onClick={async () => {
               await api.reanalyze(r.id).catch(() => {});

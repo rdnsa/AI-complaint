@@ -165,14 +165,14 @@ kendali mutu dilakukan lewat rekayasa prompt dan validasi keluaran.</p>
   <tr><td>Frontend</td><td>React 18 + Vite 6 + Tailwind 3, react-router 6</td><td>Dilayani Worker yang sama (<span class="mono">assets</span> + <span class="mono">single-page-application</span>), sehingga tanpa CORS</td></tr>
   <tr><td>Kode QR</td><td>Pustaka <span class="mono">qrcode</span></td><td>Di browser (tab QR lokasi) dan di skrip CLI (<span class="mono">npm run qr</span>)</td></tr>
   <tr><td>i18n</td><td>Kamus buatan sendiri (<span class="mono">web/src/lib/i18n.tsx</span>)</td><td>Bahasa Indonesia mendefinisikan bentuk kamus; TypeScript menolak kunci yang belum diterjemahkan</td></tr>
-  <tr><td>LLM (teks)</td><td>Gemini <span class="mono">gemini-3.6-flash</span> (<span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span>)</td><td>JSON mode dan <em>function calling</em>. Titik akhir mana pun yang mengikuti format OpenAI dapat dipakai</td></tr>
+  <tr><td>LLM (teks)</td><td>Gemini <span class="mono">gemini-3.5-flash-lite</span> (<span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span>)</td><td>JSON mode dan <em>function calling</em>. Titik akhir mana pun yang mengikuti format OpenAI dapat dipakai</td></tr>
   <tr><td>LLM (vision)</td><td>Gemini <span class="mono">gemini-3.6-flash</span> (<span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span>)</td><td>Mendeskripsikan foto bukti untuk SPV. Titik akhir mana pun yang mengikuti format OpenAI dan menerima <span class="mono">image_url</span> dapat dipakai</td></tr>
   <tr><td>Ekspor Excel</td><td>Pustaka <span class="mono">write-excel-file</span></td><td>Di browser, dimuat hanya saat tombol ekspor ditekan (<span class="mono">web/src/lib/export-dashboard.ts</span>, bab 12)</td></tr>
   <tr><td>Dokumen</td><td>HTML + Chrome headless &rarr; PDF</td><td>Satu sumber untuk layar dan cetak (<span class="mono">npm run docs</span>)</td></tr>
 </table>
 
 <h3>Pemakaian model</h3>
-<p>Sistem memakai Gemini <span class="mono">gemini-3.6-flash</span> dalam dua peran, dipisah menurut masukannya. Peran teks mengerjakan semua teks. Peran vision hanya mendeskripsikan foto bukti keluhan; konfigurasinya terpisah sehingga keduanya bisa diarahkan ke model berbeda. Keduanya tidak menentukan apakah keluhan boleh ditutup. Foto keluhan dari pelapor dan foto tugas harian tidak dikirim ke model mana pun; foto tugas harian diperiksa dengan aturan (umur, pemakaian ulang, GPS; bab 7).
+<p>Sistem memakai Gemini dalam dua peran (<span class="mono">gemini-3.5-flash-lite</span> untuk teks, <span class="mono">gemini-3.6-flash</span> untuk foto), dipisah menurut masukannya. Peran teks mengerjakan semua teks. Peran vision hanya mendeskripsikan foto bukti keluhan; konfigurasinya terpisah sehingga keduanya bisa diarahkan ke model berbeda. Keduanya tidak menentukan apakah keluhan boleh ditutup. Foto keluhan dari pelapor dan foto tugas harian tidak dikirim ke model mana pun; foto tugas harian diperiksa dengan aturan (umur, pemakaian ulang, GPS; bab 7).
 Nama model dan alamat penyedia adalah variabel di <span class="mono">wrangler.jsonc</span>, bukan konstanta di kode.</p>
 <table>
   <tr><th></th><th>Teks (<span class="mono">LLM_*</span>)</th><th>Vision (<span class="mono">VISION_*</span>)</th></tr>
@@ -1445,7 +1445,7 @@ dan <em>binding</em> ke sumber daya Cloudflare. Tipenya ada di <span class="mono
 <table>
   <tr><th>Nama</th><th>Jenis</th><th>Nilai / keterangan</th></tr>
   <tr><td class="mono">LLM_BASE_URL</td><td>var</td><td><span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span>: model teks, mengikuti format <em>chat completions</em> OpenAI</td></tr>
-  <tr><td class="mono">LLM_MODEL</td><td>var</td><td><span class="mono">gemini-3.6-flash</span></td></tr>
+  <tr><td class="mono">LLM_MODEL</td><td>var</td><td><span class="mono">gemini-3.5-flash-lite</span> (Flash-Lite: model Flash terlalu lama bernalar untuk batas waktu analisis di latar belakang)</td></tr>
   <tr><td class="mono">VISION_BASE_URL</td><td>var</td><td><span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span>: model yang mendeskripsikan foto bukti. Titik akhir mana pun yang mengikuti format OpenAI dan menerima <span class="mono">image_url</span></td></tr>
   <tr><td class="mono">VISION_MODEL</td><td>var</td><td><span class="mono">gemini-3.6-flash</span>. Nama model Gemini dapat kedaluwarsa; bila itu terjadi, deskripsi gagal sampai nilainya diperbarui (bab 21)</td></tr>
   <tr><td class="mono">CAMPUS_LAT, CAMPUS_LNG</td><td>var (teks)</td><td><span class="mono">-7.3351</span>, <span class="mono">108.2217</span>: pusat kampus untuk pemeriksaan GPS laporan kebersihan. Komentar di <span class="mono">wrangler.jsonc</span> menyebut nilainya <strong>penanda sementara</strong> di Jl. Dadaha; ganti dengan koordinat sebenarnya dari Google Maps</td></tr>
@@ -1815,7 +1815,7 @@ Biayanya: nama yang pernah bekerja tidak akan pernah hilang dari daftar akun (ha
  "ai_status":"ok","priority":"high",
  "summary":"Area berbau menyengat, lantai tergenang air, dan sabun habis.",
  "recommendation":"Keringkan lantai lebih dulu karena berisiko membuat pengguna terpeleset. Setelah itu bersihkan sumber bau dan isi ulang sabun.",
- "ai_error":null,"ai_model":"gemini-3.6-flash","ai_ms":1130,
+ "ai_error":null,"ai_model":"gemini-3.5-flash-lite","ai_ms":1130,
  "proof_verdict":null,"proof_reason":null,"proof_model":null,"proof_ms":null,
  "reporter_id":null,"created_at":"2026-10-29 03:05:12","updated_at":"2026-10-29 03:20:41",
  "location_name":"Gedung Dewi Sartika (Perkuliahan) - Lantai 2",

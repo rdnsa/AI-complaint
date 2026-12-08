@@ -112,7 +112,7 @@ both through the `location_info` view.
 
 ## Which model does what
 
-Two model roles, split by input; both run on Gemini `gemini-3.6-flash` by default, through its OpenAI-compatible endpoint. Neither decides whether a report may close, and daily-task photos go to neither: they are checked by rules (age, reuse, GPS).
+Two model roles, split by input; both run on Gemini by default: `gemini-3.5-flash-lite` for text, `gemini-3.6-flash` for photos, through its OpenAI-compatible endpoint. Neither decides whether a report may close, and daily-task photos go to neither: they are checked by rules (age, reuse, GPS).
 
 | | Text model (`LLM_*`) | Vision model (`VISION_*`) |
 |---|---|---|
@@ -169,7 +169,7 @@ salt via WebCrypto. The plaintext is never stored anywhere.
 | Frontend | React 18 + Vite + Tailwind CSS, glassmorphism design (see `design.md`) |
 | i18n | hand-rolled dictionary in `web/src/lib/i18n.tsx`, no library |
 | LLM (vision) | any OpenAI-compatible vision model, default Gemini `gemini-3.6-flash` — describes proof photos |
-| LLM (text) | any OpenAI-compatible model, default Gemini `gemini-3.6-flash` in JSON mode — no training, no dataset |
+| LLM (text) | any OpenAI-compatible model, default Gemini `gemini-3.5-flash-lite` in JSON mode — no training, no dataset |
 
 The frontend and the API live in the same Worker on the same origin, so there is
 no CORS configuration and only one thing to deploy. The Worker also has a daily
