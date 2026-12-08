@@ -56,7 +56,7 @@ actors = {  # id: (x, y, label, aktor sistem?)
     'plp':  (LEFT, 640, 'Pelapor\n(siapa saja)', False),
     'ptg':  (LEFT, 1050, 'Petugas Kebersihan', False),
     'cron': (RIGHT, 70, 'Penjadwal\n(Cron 17.00 WIB)', True),
-    'llm':  (RIGHT, 200, 'LLM Teks\n(DeepSeek)', True),
+    'llm':  (RIGHT, 200, 'LLM Teks\n(Gemini)', True),
     'spv':  (RIGHT, 640, 'Supervisor', False),
     'vis':  (RIGHT, 1170, 'LLM Vision\n(Gemini)', True),
 }

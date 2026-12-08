@@ -324,13 +324,13 @@ Nilai ambang di bawah diambil dari kode.</p>
 </ol>
 
 <h2>8. Kebutuhan AI</h2>
-<p>Sistem memakai dua model siap pakai, dipisah menurut masukannya: DeepSeek untuk teks dan Gemini untuk foto bukti.
+<p>Sistem memakai model siap pakai Gemini dalam dua peran, dipisah menurut masukannya: teks dan foto bukti.
 Keduanya tidak menentukan apakah keluhan boleh ditutup. Foto bukti hanya dideskripsikan, tidak dinilai; pemeriksaan
 foto bukti yang menolak foto pernah dipakai dan telah dihapus (lihat bagian 7). Foto tugas harian tidak dikirim ke model mana pun.
 Tidak ada pelatihan model maupun dataset berlabel; mutu dijaga lewat prompt, contoh, dan validasi keluaran.</p>
 <table>
   <tr><th style="width:17%"></th><th>LLM teks</th><th>LLM vision</th></tr>
-  <tr><td><strong>Model</strong></td><td>DeepSeek <code>deepseek-chat</code> (mode JSON; suhu rendah agar kata yang sama menghasilkan klasifikasi yang sama)</td><td>Gemini <code>gemini-3.6-flash</code>, lewat titik akhir yang mengikuti format OpenAI (mode JSON)</td></tr>
+  <tr><td><strong>Model</strong></td><td>Gemini <code>gemini-3.6-flash</code>, lewat titik akhir yang mengikuti format OpenAI (mode JSON; suhu rendah agar kata yang sama menghasilkan klasifikasi yang sama)</td><td>Gemini <code>gemini-3.6-flash</code>, lewat titik akhir yang mengikuti format OpenAI (mode JSON)</td></tr>
   <tr><td><strong>Tugas</strong></td><td>Klasifikasi, prioritas, ringkasan, rekomendasi untuk satu keluhan; ringkasan harian; menjawab Kato Bot lewat pemanggilan alat</td><td>Menulis 1&ndash;2 kalimat tentang apa yang terlihat pada foto bukti, dengan lokasi dan teks keluhan sebagai konteks, untuk dibaca supervisor</td></tr>
   <tr><td><strong>Kapan dipanggil</strong></td><td>Setiap keluhan baru (asinkron, setelah respons terkirim); sekali sehari oleh cron; setiap pertanyaan Kato Bot; setiap analisis ulang</td><td>Sekali setiap keluhan ditutup (asinkron, setelah keluhan selesai)</td></tr>
   <tr><td><strong>Bila gagal</strong></td><td>Keluhan tetap tersimpan tanpa label, bisa dianalisis ulang; Kato Bot menjawab bahwa model belum bisa menjawab</td><td>Keluhan tetap selesai, foto tanpa deskripsi, log <code>proof_description_failed</code>; tidak ada percobaan ulang</td></tr>
@@ -388,7 +388,7 @@ pada dua layanan AI dari luar.</p>
 </table>
 <table>
   <tr><th style="width:26%">Integrasi</th><th style="width:40%">Dipakai untuk</th><th>Konfigurasi</th></tr>
-  <tr><td>DeepSeek API</td><td>Analisis keluhan, ringkasan harian, Kato Bot</td><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, rahasia <code>LLM_API_KEY</code></td></tr>
+  <tr><td>Gemini API (teks)</td><td>Analisis keluhan, ringkasan harian, Kato Bot</td><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, rahasia <code>LLM_API_KEY</code></td></tr>
   <tr><td>Google Gemini API</td><td>Deskripsi foto bukti untuk supervisor</td><td><code>VISION_BASE_URL</code>, <code>VISION_MODEL</code>, rahasia opsional <code>VISION_API_KEY</code> (tanpa fallback ke <code>LLM_API_KEY</code>; tanpa kunci, foto tidak mendapat deskripsi dan kegagalannya dicatat)</td></tr>
   <tr><td>Cloudflare Cron</td><td>Pemicu ringkasan harian, <code>0 10 * * *</code> (17.00 WIB)</td><td><code>wrangler.jsonc</code></td></tr>
   <tr><td>GPS peramban</td><td>Posisi petugas untuk tugas harian, dibandingkan dengan titik kampus</td><td><code>CAMPUS_LAT</code>, <code>CAMPUS_LNG</code>, <code>CAMPUS_RADIUS_M</code> (500)</td></tr>
@@ -415,7 +415,7 @@ keluhan), serta keunikan dan usia foto dan GPS (untuk tugas harian).</p>
   <tr><td>Tanpa pembatasan laju atau CAPTCHA</td><td>Spam bisa masuk (pelaporan dan unggah foto terbuka); hanya ditahan deteksi kembar 2 menit; percobaan login tidak dibatasi</td><td>Rate limiting per IP atau Cloudflare Turnstile</td></tr>
   <tr><td>Foto yang terunggah tapi tidak terpakai</td><td>Foto yang tidak pernah dilampirkan ke laporan tetap tersimpan di bucket</td><td>Pembersihan berkala foto yatim</td></tr>
   <tr><td>Tanpa notifikasi ke petugas</td><td>Keluhan hanya terlihat saat halaman petugas dibuka</td><td>Web Push atau WhatsApp/Telegram untuk prioritas tinggi</td></tr>
-  <tr><td>Kuota, biaya, dan privasi layanan AI</td><td>Kuota atau saldo DeepSeek bisa habis, sehingga analisis keluhan, ringkasan, dan Kato Bot gagal (keluhan tetap tersimpan dan bisa ditutup); teks keluhan dikirim ke DeepSeek dan Google, foto bukti ke Google, foto lain tidak ke mana pun</td><td>Siapkan kunci cadangan dan pantau pemakaian</td></tr>
+  <tr><td>Kuota, biaya, dan privasi layanan AI</td><td>Kuota atau saldo Gemini bisa habis, sehingga analisis keluhan, ringkasan, dan Kato Bot gagal (keluhan tetap tersimpan dan bisa ditutup); teks keluhan dikirim ke Google, foto bukti ke Google, foto lain tidak ke mana pun</td><td>Siapkan kunci cadangan dan pantau pemakaian</td></tr>
   <tr><td>Grafik tertentu tidak mengikuti rentang</td><td>Kategori, prioritas, gedung, jam, dan waktu penyelesaian di tab Ringkasan menghitung seluruh data, sehingga bisa berbeda dari kartu yang mengikuti rentang</td><td>Terapkan rentang pada semua kueri grafik</td></tr>
   <tr><td>Ringkasan harian dan Kato Bot hanya mencakup keluhan</td><td>Laporan tugas harian tidak ikut diringkas atau ditanyakan</td><td>Tambahkan alat dan bahan ringkasan dari laporan kebersihan</td></tr>
   <tr><td>Tampilan berfilter maks. 200 baris</td><td>Rentang panjang tidak tampil utuh</td><td>Paginasi atau hitungan dari server</td></tr>
@@ -460,7 +460,7 @@ keluhan), serta keunikan dan usia foto dan GPS (untuk tugas harian).</p>
   <tr><td>Backend</td><td>TypeScript, Hono di Cloudflare Workers</td></tr>
   <tr><td>Frontend</td><td>React 18, Vite, Tailwind CSS, disajikan oleh Worker yang sama</td></tr>
   <tr><td>Data</td><td>Cloudflare D1 (13 migrasi; skema berbahasa Inggris), Cloudflare R2</td></tr>
-  <tr><td>AI</td><td>DeepSeek <code>deepseek-chat</code> untuk teks; Gemini <code>gemini-3.6-flash</code> untuk mendeskripsikan foto bukti</td></tr>
+  <tr><td>AI</td><td>Gemini <code>gemini-3.6-flash</code> untuk teks dan untuk mendeskripsikan foto bukti</td></tr>
   <tr><td>Pengujian</td><td>Playwright end-to-end (<code>e2e/</code>, <code>npm run test:e2e</code>)</td></tr>
   <tr><td>Dokumentasi</td><td>README, dokumentasi teknis, dokumentasi testing, panduan umum, PRD, diagram dan penjelasan diagram</td></tr>
 </table>

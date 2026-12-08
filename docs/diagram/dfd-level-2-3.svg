@@ -43,7 +43,7 @@
 <text x="939.0" y="305.0" font-size="13.5">Laporan (reports)</text>
 <rect x="925.0" y="628.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="1000.0" y="654.9" font-size="15" text-anchor="middle">LLM Teks</text>
-<text x="1000.0" y="674.1" font-size="15" text-anchor="middle">(DeepSeek)</text>
+<text x="1000.0" y="674.1" font-size="15" text-anchor="middle">(Gemini)</text>
 <g filter="url(#bayang)"><rect x="903.0" y="788.0" width="193.9" height="44" fill="url(#kotak)"/></g>
 <path d="M1097.0,788.0 H903.0 V832.0 H1097.0" fill="none" stroke="#333333" stroke-width="1.5"/>
 <line x1="949.0" y1="788.0" x2="949.0" y2="832.0" stroke="#333333" stroke-width="1.5"/>

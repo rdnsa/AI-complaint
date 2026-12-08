@@ -140,7 +140,7 @@ interface ChatMessage {
   content: string | MessagePart[];
 }
 
-/** One tool the model may call, in the OpenAI/DeepSeek function-calling shape. */
+/** One tool the model may call, in the OpenAI function-calling shape. */
 export interface ToolDefinition {
   name: string;
   description: string;
@@ -176,7 +176,7 @@ const textModel = (env: Env): Target => ({
   model: env.LLM_MODEL,
 });
 
-// No fallback to LLM_API_KEY: that key belongs to another provider and must not be sent here.
+// No fallback to LLM_API_KEY: the two may point at different providers.
 const visionModel = (env: Env): Target => ({
   baseUrl: env.VISION_BASE_URL,
   apiKeys: splitKeys(env.VISION_API_KEY),
@@ -209,7 +209,9 @@ async function postChat(target: Target, body: Record<string, unknown>): Promise<
   throw new Error(lastError);
 }
 
-async function chatJSON(target: Target, messages: ChatMessage[], maxTokens = 500): Promise<unknown> {
+// Generous caps: thinking models (Gemini 3.x) spend part of the budget reasoning before
+// they answer, and a few hundred tokens cut the JSON off.
+async function chatJSON(target: Target, messages: ChatMessage[], maxTokens = 2000): Promise<unknown> {
   const res = await postChat(target, {
     model: target.model,
     messages,
@@ -236,7 +238,7 @@ async function chatJSON(target: Target, messages: ChatMessage[], maxTokens = 500
 export interface TokenUsage {
   prompt: number;
   completion: number;
-  /** Prompt tokens served from DeepSeek's cache — billed at a fraction of the price. */
+  /** Prompt tokens served from the provider's cache, billed at a fraction of the price. */
   cache_hit: number;
 }
 
@@ -259,7 +261,7 @@ interface ToolResponse {
   usage?: {
     prompt_tokens?: number;
     completion_tokens?: number;
-    prompt_cache_hit_tokens?: number;
+    prompt_tokens_details?: { cached_tokens?: number };
   };
 }
 
@@ -303,13 +305,13 @@ export async function chatWithTools(
       // On the final round the model may no longer ask for data; it must answer.
       tool_choice: last ? 'none' : 'auto',
       temperature: 0.2,
-      max_tokens: input.maxTokens ?? 600,
+      max_tokens: input.maxTokens ?? 2000,
     });
 
     const data = (await res.json()) as ToolResponse;
     tokens.prompt += data.usage?.prompt_tokens ?? 0;
     tokens.completion += data.usage?.completion_tokens ?? 0;
-    tokens.cache_hit += data.usage?.prompt_cache_hit_tokens ?? 0;
+    tokens.cache_hit += data.usage?.prompt_tokens_details?.cached_tokens ?? 0;
 
     const message = data.choices?.[0]?.message;
     if (!message) throw new Error('LLM mengembalikan respons kosong');
@@ -458,7 +460,7 @@ Jawab HANYA dengan JSON valid dengan kunci bahasa Inggris persis seperti ini:
         content: `Tanggal: ${date}\n\nKeluhan (${reports.length}):\n${list}\n\nKerja petugas kebersihan:\n${describeWork(work)}`,
       },
     ],
-    700,
+    2000,
   );
 
   const parsed = DailyDigestSchema.parse(raw);

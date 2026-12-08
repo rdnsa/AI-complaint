@@ -10,7 +10,7 @@ sequenceDiagram
   participant AS as AnalysisService
   participant R2 as Penyimpanan Foto (R2)
   participant DB as Database (D1)
-  participant LLM as LLM Teks (DeepSeek)
+  participant LLM as LLM Teks (Gemini)
 
   M->>UI: Pindai QR lokasi /report/<id> (atau pilih gedung & lantai/halaman)
   UI->>API: GET /api/cleaning/areas

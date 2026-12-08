@@ -114,7 +114,7 @@
 <text x="1400.0" y="139.5" font-size="15" text-anchor="middle">Supervisor</text>
 <rect x="1725.0" y="268.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="1800.0" y="294.9" font-size="15" text-anchor="middle">LLM Teks</text>
-<text x="1800.0" y="314.1" font-size="15" text-anchor="middle">(DeepSeek)</text>
+<text x="1800.0" y="314.1" font-size="15" text-anchor="middle">(Gemini)</text>
 <rect x="95.0" y="788.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="170.0" y="814.9" font-size="15" text-anchor="middle">Petugas</text>
 <text x="170.0" y="834.1" font-size="15" text-anchor="middle">Kebersihan</text>
@@ -282,7 +282,7 @@
 <rect x="1825.0" y="1668.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <line x1="1959.0" y1="1732.0" x2="1975.0" y2="1716.0" stroke="#333333" stroke-width="1.5"/>
 <text x="1900.0" y="1694.9" font-size="15" text-anchor="middle">LLM Teks</text>
-<text x="1900.0" y="1714.1" font-size="15" text-anchor="middle">(DeepSeek)</text>
+<text x="1900.0" y="1714.1" font-size="15" text-anchor="middle">(Gemini)</text>
 <rect x="1175.0" y="1468.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <line x1="1309.0" y1="1532.0" x2="1325.0" y2="1516.0" stroke="#333333" stroke-width="1.5"/>
 <text x="1250.0" y="1504.5" font-size="15" text-anchor="middle">Supervisor</text>

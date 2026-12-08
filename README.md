@@ -112,9 +112,9 @@ both through the `location_info` view.
 
 ## Which model does what
 
-Two models, split by input. Neither decides whether a report may close, and daily-task photos go to neither: they are checked by rules (age, reuse, GPS).
+Two model roles, split by input; both run on Gemini `gemini-3.6-flash` by default, through its OpenAI-compatible endpoint. Neither decides whether a report may close, and daily-task photos go to neither: they are checked by rules (age, reuse, GPS).
 
-| | DeepSeek `deepseek-chat` | Gemini `gemini-3.6-flash` |
+| | Text model (`LLM_*`) | Vision model (`VISION_*`) |
 |---|---|---|
 | Input | complaint text; the day's list of summaries; admin questions | staff proof photo of a complaint, with the location and original complaint as context |
 | Job | features 1–3: classify, prioritise, summarise, daily summary; feature 5: answer questions via tool calls | say what the proof photo shows, for the supervisor to read |
@@ -169,7 +169,7 @@ salt via WebCrypto. The plaintext is never stored anywhere.
 | Frontend | React 18 + Vite + Tailwind CSS, glassmorphism design (see `design.md`) |
 | i18n | hand-rolled dictionary in `web/src/lib/i18n.tsx`, no library |
 | LLM (vision) | any OpenAI-compatible vision model, default Gemini `gemini-3.6-flash` — describes proof photos |
-| LLM (text) | DeepSeek `deepseek-chat` in JSON mode — no training, no dataset |
+| LLM (text) | any OpenAI-compatible model, default Gemini `gemini-3.6-flash` in JSON mode — no training, no dataset |
 
 The frontend and the API live in the same Worker on the same origin, so there is
 no CORS configuration and only one thing to deploy. The Worker also has a daily
@@ -479,7 +479,7 @@ a three-second wait between the reporter and the send button.
 
 **A failed LLM call never loses a report.** The row is marked
 `ai_status = 'failed'` with the error text, still appears on the dashboard without
-AI labels, and can be re-analysed from a button. If the DeepSeek API is down, the
+AI labels, and can be re-analysed from a button. If the LLM API is down, the
 system degrades into an ordinary reporting tool instead of failing.
 
 **LLM output is never trusted as-is.** Every response is validated with Zod and
@@ -516,7 +516,7 @@ query runs but never writes SQL. `list_reports` returns the model-written
 the asker's prompt. The endpoint is public, so it has two audiences: the signed-in
 supervisor may group by `staff`; everyone else gets the same tools minus that
 grouping, and staff names are stripped from listed reports. A question costs
-roughly 3–4k tokens (about half served from DeepSeek's prompt cache), only the
+roughly 3–4k tokens (part of it may be served from the provider's prompt cache), only the
 last six turns travel with a follow-up, and `ask-service.ts` refuses with
 `429` after `DAILY_LIMIT` (50) questions a day overall or `PER_IP_LIMIT` (20)
 from one anonymous address (a hashed IP kept in the activity row). Every

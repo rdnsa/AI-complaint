@@ -56,11 +56,10 @@
   },
 
   "vars": {
-    "LLM_BASE_URL": "https://api.deepseek.com",
-    "LLM_MODEL": "deepseek-chat",
-    // deepseek-chat cannot see images, so a separate model describes proof photos
-    // for the supervisor. It never refuses a photo. Any OpenAI-compatible chat
-    // endpoint that accepts image_url works.
+    // Both go to Gemini through its OpenAI-compatible endpoint. Any OpenAI-compatible
+    // chat endpoint works; the vision one must accept image_url.
+    "LLM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "LLM_MODEL": "gemini-3.6-flash",
     "VISION_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
     "VISION_MODEL": "gemini-3.6-flash",
     // The campus boundary for cleaning reports: a report filed further than

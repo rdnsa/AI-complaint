@@ -40,7 +40,7 @@ def level0():
     d.entity('plp', 180, 290, 'Pelapor\n(siapa saja)')
     d.entity('ptg', 180, 790, 'Petugas\nKebersihan')
     d.entity('spv', 750, 140, 'Supervisor')
-    d.entity('llm', 1320, 210, 'LLM Teks\n(DeepSeek)')
+    d.entity('llm', 1320, 210, 'LLM Teks\n(Gemini)')
     d.entity('vis', 1320, 540, 'LLM Vision\n(Gemini)')
     d.entity('cron', 1320, 870, 'Penjadwal\n(Cron 17.00 WIB)')
 
@@ -73,7 +73,7 @@ def level1():
     store(d, 'd7a', 1000, 470, 'D7', dup=True)
     d.process('p3', 1400, 300, '3.0', 'Analisis\nKeluhan (AI)')
     d.entity('spv_a', 1400, 135, 'Supervisor', dup=True)
-    d.entity('llm', 1800, 300, 'LLM Teks\n(DeepSeek)')
+    d.entity('llm', 1800, 300, 'LLM Teks\n(Gemini)')
 
     d.flow('plp', 'p2', 'lokasi, keluhan,\nfoto kondisi, ID keluhan')
     d.flow('p2', 'plp', 'ID & status keluhan')
@@ -164,7 +164,7 @@ def level1():
     store(d, 'd3h', 1330, 1880, 'D3', dup=True)
     store(d, 'd7h', 1620, 1880, 'D7', dup=True)
     store(d, 'd6h', 1960, 1880, 'D6', dup=True)
-    d.entity('llm_b', 1900, 1700, 'LLM Teks\n(DeepSeek)', dup=True)
+    d.entity('llm_b', 1900, 1700, 'LLM Teks\n(Gemini)', dup=True)
     d.entity('spv_b', 1250, 1500, 'Supervisor', dup=True)
 
     d.flow('d1c', 'p7', 'nama pelapor')
@@ -287,7 +287,7 @@ def l2_3():
     d.process('c', 560, 660, '3.3', 'Klasifikasi\ndengan LLM')
     d.process('e', 560, 890, '3.4', 'Simpan Hasil\nAnalisis')
     store(d, 'd3', 980, 300, 'D3')
-    d.entity('llm', 1000, 660, 'LLM Teks\n(DeepSeek)')
+    d.entity('llm', 1000, 660, 'LLM Teks\n(Gemini)')
     store(d, 'd3b', 1000, 810, 'D3', dup=True)
     store(d, 'd7', 1000, 990, 'D7')
 
@@ -414,7 +414,7 @@ def l2_6():
     d.process('c', 1240, 280, '6.3', 'Susun Ringkasan\ndengan LLM')
     d.process('e', 1240, 660, '6.4', 'Simpan\nRingkasan')
     store(d, 'd3', 880, 200, 'D3')
-    d.entity('llm', 1560, 280, 'LLM Teks\n(DeepSeek)')
+    d.entity('llm', 1560, 280, 'LLM Teks\n(Gemini)')
     store(d, 'd6', 1570, 560, 'D6')
     store(d, 'd7', 1240, 860, 'D7')
 
@@ -517,7 +517,7 @@ def l2_9():
     d.process('c', 920, 800, '9.3', 'Jalankan\nQuery Agregat')
     d.process('e', 1300, 470, '9.4', 'Catat &\nKirim Jawaban')
     store(d, 'd7', 540, 170, 'D7')
-    d.entity('llm', 920, 160, 'LLM Teks\n(DeepSeek)')
+    d.entity('llm', 920, 160, 'LLM Teks\n(Gemini)')
     store(d, 'd3', 520, 780, 'D3')
     store(d, 'd6', 520, 900, 'D6')
     store(d, 'd7b', 1300, 780, 'D7', dup=True)

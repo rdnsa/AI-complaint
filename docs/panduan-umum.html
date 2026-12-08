@@ -131,13 +131,13 @@ diambil langsung dari kamera. Foto tugas harian dicap nama, lokasi, jam server, 
 menutup keluhan pelapor; keluhan hanya selesai lewat tombol foto bukti pada keluhan itu sendiri.</p>
 
 <h2>3. Cara kecerdasan buatan (AI) dipakai</h2>
-<p>Sistem memakai dua layanan <strong>kecerdasan buatan (AI)</strong>, masing-masing untuk pekerjaannya sendiri.
-<strong>DeepSeek</strong> membaca tulisan: <strong>memahami keluhan</strong>, <strong>membuat ringkasan harian</strong>, dan <strong>Kato Bot</strong> yang menjawab
-pertanyaan tentang data laporan. <strong>Gemini</strong> dari Google melihat satu jenis foto saja: foto bukti keluhan, lalu menuliskan apa yang terlihat untuk dibaca SPV.
+<p>Sistem memakai <strong>kecerdasan buatan (AI)</strong> Gemini dari Google untuk dua pekerjaan terpisah.
+<strong>Gemini teks</strong> membaca tulisan: <strong>memahami keluhan</strong>, <strong>membuat ringkasan harian</strong>, dan <strong>Kato Bot</strong> yang menjawab
+pertanyaan tentang data laporan. <strong>Gemini foto</strong> melihat satu jenis foto saja: foto bukti keluhan, lalu menuliskan apa yang terlihat untuk dibaca SPV.
 Tempat yang memakai AI ditandai jelas di aplikasi: &ldquo;Hasil analisis&rdquo; pada laporan, &ldquo;Jawaban Kato Bot&rdquo; pada jawaban chat,
 dan &ldquo;Deskripsi AI&rdquo; di bawah foto bukti pada dashboard SPV.</p>
 <table>
-  <tr><th></th><th>DeepSeek</th><th>Gemini</th></tr>
+  <tr><th></th><th>Gemini teks</th><th>Gemini foto</th></tr>
   <tr><td>Yang dibaca</td><td>Tulisan pelapor, dan angka-angka data laporan. Tidak pernah foto</td><td>Foto bukti keluhan, ditambah nama lokasi dan tulisan keluhannya sebagai konteks</td></tr>
   <tr><td>Tugasnya</td><td><strong>Memahami keluhan</strong> (menggolongkan jenis masalah, menentukan prioritas, menyusun ringkasan dan perintah kerja), <strong>membuat ringkasan harian</strong>, dan menjadi otak <strong>Kato Bot</strong></td><td>Menuliskan <strong>satu atau dua kalimat tentang apa yang terlihat</strong> pada foto. Tidak menilai dan tidak pernah menolak foto</td></tr>
   <tr><td>Kapan bekerja</td><td>Setiap ada laporan masuk, setiap sore pukul 17.00 WIB (atau saat SPV menekan &ldquo;Buat ulang&rdquo;), dan setiap ada pertanyaan ke Kato Bot</td><td>Sekali setiap keluhan ditutup, sesudah keluhan itu berstatus selesai</td></tr>
@@ -870,8 +870,8 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 </table>
 <h3>Layanan luar yang menerima data</h3>
 <ul>
-  <li><strong>DeepSeek</strong> (model <em>deepseek-chat</em>) menerima teks keluhan dan nama lokasi, tanpa nama pelapor; daftar ringkasan keluhan sehari untuk ringkasan harian; serta, untuk Kato Bot, pertanyaan penanya dan angka atau ringkasan hasil pencarian data (bagi SPV yang login termasuk nama petugas), bukan tulisan asli pelapor. Foto tidak dikirim ke DeepSeek.</li>
-  <li><strong>Google</strong> (model <em>Gemini</em>) menerima foto bukti keluhan, nama lokasi, dan tulisan keluhannya, tanpa nama pelapor. Foto dari pelapor dan foto tugas harian tidak dikirim. Menurut catatan pengembang, pada paket gratis Google foto yang dikirim dapat dipakai untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. <strong>Ini perlu diperiksa</strong> oleh pengelola: paket apa yang dipakai dan ketentuan Google yang berlaku (bagian 16).</li>
+  <li><strong>Google</strong> (model <em>Gemini</em>, untuk teks) menerima teks keluhan dan nama lokasi, tanpa nama pelapor; daftar ringkasan keluhan sehari untuk ringkasan harian; serta, untuk Kato Bot, pertanyaan penanya dan angka atau ringkasan hasil pencarian data (bagi SPV yang login termasuk nama petugas), bukan tulisan asli pelapor. Bagian ini tidak menerima foto.</li>
+  <li><strong>Google</strong> (model <em>Gemini</em>, untuk foto) menerima foto bukti keluhan, nama lokasi, dan tulisan keluhannya, tanpa nama pelapor. Foto dari pelapor dan foto tugas harian tidak dikirim. Menurut catatan pengembang, pada paket gratis Google teks dan foto yang dikirim dapat dipakai untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. <strong>Ini perlu diperiksa</strong> oleh pengelola: paket apa yang dipakai dan ketentuan Google yang berlaku (bagian 16).</li>
   <li><strong>Cloudflare</strong> menjalankan aplikasi serta menyimpan data laporan (basis data) dan foto.</li>
 </ul>
 
@@ -955,7 +955,7 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 <table>
   <tr><th>Komponen</th><th>Keterangan</th></tr>
   <tr><td>Hosting, basis data, dan penyimpanan foto (Cloudflare)</td><td>Mengikuti paket akun Cloudflare yang dipakai kampus. Pemakaian nyata belum diukur.</td></tr>
-  <tr><td>Pemahaman teks, ringkasan harian, dan Kato Bot (DeepSeek)</td><td>Berbayar per pemakaian. Pemakaian dibatasi oleh volume laporan, satu ringkasan per hari, dan jatah Kato Bot 50 pertanyaan per hari.</td></tr>
+  <tr><td>Pemahaman teks, ringkasan harian, dan Kato Bot (Gemini, dari Google)</td><td>Biayanya mengikuti paket akun Google yang dipakai. Pemakaian dibatasi oleh volume laporan, satu ringkasan per hari, dan jatah Kato Bot 50 pertanyaan per hari.</td></tr>
   <tr><td>Deskripsi foto bukti (Gemini, dari Google)</td><td>Satu panggilan untuk setiap keluhan yang ditutup. Biayanya mengikuti paket akun Google yang dipakai; pemakaian nyata belum diukur.</td></tr>
   <tr><td>Stiker QR</td><td>Cetak sendiri dari tab <em>QR lokasi</em>; menurut data awal ada 29 lokasi. Cetak ulang hanya bila stiker rusak atau daftar lokasi berubah.</td></tr>
 </table>

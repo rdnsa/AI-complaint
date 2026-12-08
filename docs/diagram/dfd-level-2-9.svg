@@ -46,7 +46,7 @@
 <text x="458.9" y="175.0" font-size="13.5">Log Aktivitas (activity_log)</text>
 <rect x="845.0" y="128.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="920.0" y="154.9" font-size="15" text-anchor="middle">LLM Teks</text>
-<text x="920.0" y="174.1" font-size="15" text-anchor="middle">(DeepSeek)</text>
+<text x="920.0" y="174.1" font-size="15" text-anchor="middle">(Gemini)</text>
 <g filter="url(#bayang)"><rect x="423.0" y="758.0" width="193.9" height="44" fill="url(#kotak)"/></g>
 <path d="M617.0,758.0 H423.0 V802.0 H617.0" fill="none" stroke="#333333" stroke-width="1.5"/>
 <line x1="469.0" y1="758.0" x2="469.0" y2="802.0" stroke="#333333" stroke-width="1.5"/>

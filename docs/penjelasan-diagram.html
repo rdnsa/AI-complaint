@@ -162,12 +162,12 @@ menerima data. Ada enam pihak:</p>
   <tr><td><strong>Pelapor (siapa saja)</strong></td><td>Manusia</td><td>Melaporkan keluhan, melihat papan publik, dan bertanya kepada Kato Bot. Boleh siapa saja, tanpa akun. Akun hanya perlu bila ingin tampil di papan peringkat pelapor teraktif.</td></tr>
   <tr><td><strong>Petugas Kebersihan</strong></td><td>Manusia</td><td>Menangani keluhan (klaim, ambil alih, selesai dengan foto bukti) dan mengirim tugas harian. Tidak perlu login: cukup memilih namanya dari daftar yang dibuat supervisor.</td></tr>
   <tr><td><strong>Supervisor</strong></td><td>Manusia</td><td>Pengawas (SPV). Satu-satunya yang wajib login. Memantau keluhan, laporan kebersihan, statistik, dan log; mengelola nama petugas dan akun; membuka kembali keluhan yang keliru ditutup; menghapus keluhan bila perlu; mencetak stiker QR.</td></tr>
-  <tr><td><strong>LLM Teks (DeepSeek)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca teks. Menggolongkan keluhan, membuat ringkasan harian, dan menjawab pertanyaan Kato Bot.</td></tr>
+  <tr><td><strong>LLM Teks (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca teks. Menggolongkan keluhan, membuat ringkasan harian, dan menjawab pertanyaan Kato Bot.</td></tr>
   <tr><td><strong>LLM Vision (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca gambar. Menulis deskripsi foto bukti untuk supervisor setelah keluhan selesai. Hanya menggambarkan: tidak pernah menolak foto dan tidak mengubah status.</td></tr>
   <tr><td><strong>Penjadwal (Cron)</strong></td><td>Jam otomatis</td><td>Semacam alarm yang berbunyi setiap hari pukul 17.00 WIB (10.00 UTC) untuk memicu pembuatan ringkasan harian.</td></tr>
 </table>
 <p><em>LLM</em> (Large Language Model) adalah nama teknis untuk jenis AI yang memahami bahasa,
-seperti ChatGPT. Sistem ini memakai dua LLM: DeepSeek untuk teks, dan Gemini (disebut juga <em>model visi</em>) untuk
+seperti ChatGPT. Sistem ini memakai Gemini dalam dua peran: LLM teks, dan <em>model visi</em> untuk
 mendeskripsikan foto bukti. Foto tidak pernah dinilai oleh model AI, dan foto tugas harian tidak dikirim ke model mana pun. Karena siapa saja boleh melapor, melihat papan publik, dan bertanya
 kepada Kato Bot, semuanya digambar sebagai satu pihak: Pelapor.</p>
 
