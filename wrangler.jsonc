@@ -72,8 +72,8 @@
   }
 
   // Secrets (do NOT put them here, use `wrangler secret put`):
-  //   LLM_API_KEY
-  //   VISION_API_KEY   (optional: without it proof photos get no description)
+  //   VISION_API_KEY   the Gemini key for every AI feature
+  //   LLM_API_KEY      (optional: a separate key for the text model only)
   //   AUTH_SECRET
 
 }

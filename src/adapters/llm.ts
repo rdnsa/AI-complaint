@@ -172,11 +172,12 @@ const splitKeys = (value: string | undefined): string[] =>
 
 const textModel = (env: Env): Target => ({
   baseUrl: env.LLM_BASE_URL,
-  apiKeys: splitKeys(env.LLM_API_KEY),
+  // Both run on Gemini, so one key serves both; LLM_API_KEY only overrides it for text.
+  apiKeys: splitKeys(env.LLM_API_KEY || env.VISION_API_KEY),
   model: env.LLM_MODEL,
 });
 
-// No fallback to LLM_API_KEY: the two may point at different providers.
+// No fallback to LLM_API_KEY: an override for text may belong to another provider.
 const visionModel = (env: Env): Target => ({
   baseUrl: env.VISION_BASE_URL,
   apiKeys: splitKeys(env.VISION_API_KEY),

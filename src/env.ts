@@ -25,9 +25,9 @@ export interface Env {
   CAMPUS_RADIUS_M: string;
 
   // secrets (wrangler secret put)
-  /** May list several keys, comma-separated, tried in order on rate limit. */
-  LLM_API_KEY: string;
-  /** Same format. Without it photos simply get no description. */
+  /** Optional override for the text model; unset, it uses VISION_API_KEY. */
+  LLM_API_KEY?: string;
+  /** The Gemini key(s) for every AI feature. May list several keys, comma-separated, tried in order on rate limit. */
   VISION_API_KEY?: string;
   AUTH_SECRET: string;
 }

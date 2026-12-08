@@ -1,7 +1,6 @@
 # Copy this to `.dev.vars` for local development. The .dev.vars file is NOT committed.
-# Gemini API key(s) from Google AI Studio; may be the same key as VISION_API_KEY.
-LLM_API_KEY="key-1,key-2"
-# Key for the model that describes proof photos (VISION_BASE_URL/VISION_MODEL in wrangler.jsonc).
-# Without it reports still close; the photos just get no description.
+# Gemini API key(s) from Google AI Studio, used by every AI feature (text and proof photos).
 VISION_API_KEY="key-1,key-2"
+# Optional: a different key for the text model only. Leave unset to use VISION_API_KEY.
+# LLM_API_KEY=""
 AUTH_SECRET="a-long-random-string-for-signing-cookies"

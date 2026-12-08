@@ -121,7 +121,7 @@ Two model roles, split by input; both run on Gemini `gemini-3.6-flash` by defaul
 | Called | on every new report (async, after the response), once a day by cron, and per question | every proof photo taken, retakes included, while staff look at the preview |
 | On failure | report is kept unlabelled, can be re-analysed | report stays closed, the photo has no description, the activity log gets `proof_description_failed` |
 | Code | `analyzeComplaint()`, `summarizeDay()`, `chatWithTools()` in `src/adapters/llm.ts` | `describeProofPhoto()` in the same file |
-| Config | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | `VISION_BASE_URL`, `VISION_MODEL`, `VISION_API_KEY` (optional) |
+| Config | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` (optional; defaults to `VISION_API_KEY`) | `VISION_BASE_URL`, `VISION_MODEL`, `VISION_API_KEY` |
 | Stored in | `reports.categories/priority/summary/recommendation/ai_*`, `daily_summaries` | `reports.proof_reason`, `proof_model`, `proof_ms` |
 
 ## Roles
@@ -181,7 +181,7 @@ cron (`0 10 * * *` UTC = 17:00 WIB) that writes the daily summary.
 
 ```bash
 npm install
-cp .dev.vars.example .dev.vars   # fill in LLM_API_KEY, VISION_API_KEY and AUTH_SECRET (without it sign-in fails with 500)
+cp .dev.vars.example .dev.vars   # fill in VISION_API_KEY and AUTH_SECRET (without it sign-in fails with 500)
 
 npm run db:local                 # apply migrations to the local D1
 npm run db:seed                  # legacy toilets (older reports point at them)
@@ -244,8 +244,7 @@ that line is removed. The list of open bugs and everything else is in
 ## Deploying
 
 ```bash
-npx wrangler secret put LLM_API_KEY
-npx wrangler secret put VISION_API_KEY # optional: without it proof photos get no description
+npx wrangler secret put VISION_API_KEY # the Gemini key for every AI feature
 npx wrangler secret put AUTH_SECRET   # a long random string
 
 npm run db:remote                     # migrations against production D1

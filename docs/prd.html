@@ -388,8 +388,8 @@ pada dua layanan AI dari luar.</p>
 </table>
 <table>
   <tr><th style="width:26%">Integrasi</th><th style="width:40%">Dipakai untuk</th><th>Konfigurasi</th></tr>
-  <tr><td>Gemini API (teks)</td><td>Analisis keluhan, ringkasan harian, Kato Bot</td><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, rahasia <code>LLM_API_KEY</code></td></tr>
-  <tr><td>Google Gemini API</td><td>Deskripsi foto bukti untuk supervisor</td><td><code>VISION_BASE_URL</code>, <code>VISION_MODEL</code>, rahasia opsional <code>VISION_API_KEY</code> (tanpa fallback ke <code>LLM_API_KEY</code>; tanpa kunci, foto tidak mendapat deskripsi dan kegagalannya dicatat)</td></tr>
+  <tr><td>Gemini API (teks)</td><td>Analisis keluhan, ringkasan harian, Kato Bot</td><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, rahasia <code>VISION_API_KEY</code> (atau <code>LLM_API_KEY</code> bila ingin kunci terpisah)</td></tr>
+  <tr><td>Google Gemini API</td><td>Deskripsi foto bukti untuk supervisor</td><td><code>VISION_BASE_URL</code>, <code>VISION_MODEL</code>, rahasia <code>VISION_API_KEY</code> (tanpa fallback ke <code>LLM_API_KEY</code>; tanpa kunci, foto tidak mendapat deskripsi dan kegagalannya dicatat)</td></tr>
   <tr><td>Cloudflare Cron</td><td>Pemicu ringkasan harian, <code>0 10 * * *</code> (17.00 WIB)</td><td><code>wrangler.jsonc</code></td></tr>
   <tr><td>GPS peramban</td><td>Posisi petugas untuk tugas harian, dibandingkan dengan titik kampus</td><td><code>CAMPUS_LAT</code>, <code>CAMPUS_LNG</code>, <code>CAMPUS_RADIUS_M</code> (500)</td></tr>
 </table>
