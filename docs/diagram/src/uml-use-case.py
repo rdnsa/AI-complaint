@@ -9,8 +9,8 @@ Jalankan: python3 uml-use-case.py > ../uml-use-case.svg
 import math
 import sys
 
-W, H = 1760, 1300
-BX0, BY0, BX1, BY1 = 270, 40, 1490, 1272
+W, H = 1760, 1400
+BX0, BY0, BX1, BY1 = 270, 40, 1490, 1372
 CL, CM, CR = 470, 880, 1290
 RX, RY = 140, 25
 RXC = {CL: 118, CM: 140, CR: 150}   # lebar elips per kolom
@@ -21,53 +21,57 @@ def rx_of(x):
 
 LEFT, RIGHT = 130, 1630
 
-# Kolom kiri: use case Pelapor dan Petugas (aktor di kiri).
+# Kolom kiri: use case Pelapor dan Petugas (aktor di kiri), dengan Login di antara keduanya;
+# garis Supervisor ke Login lewat di atas kolom kanan.
 # Kolom kanan: use case Supervisor (aktor di kanan).
 # Kolom tengah: use case yang dipakai bersama atau di-include, serta yang
 # melibatkan layanan AI/GPS/penjadwal, supaya garis dari kedua sisi bisa menjangkaunya.
 uc = {  # id: (x, y, label)
-    'lapor':   (CL, 560, 'Kirim Keluhan'),
-    'lacak':   (CL, 622, 'Lacak Status Keluhan'),
-    'pub':     (CL, 700, 'Lihat Papan Publik'),
-    'rank':    (CL, 762, 'Lihat Papan Peringkat'),
-    'reg':     (CL, 824, 'Registrasi Akun'),
-    'open':    (CL, 930, 'Lihat Keluhan Terbuka'),
-    'claim':   (CL, 992, 'Klaim Keluhan'),
-    'take':    (CL, 1054, 'Ambil Alih Keluhan'),
-    'done':    (CL, 1130, 'Selesaikan dg Foto Bukti'),
+    'pub':     (CL, 480, 'Lihat Papan Publik'),
+    'rank':    (CL, 542, 'Lihat Papan Peringkat'),
+    'reg':     (CL, 604, 'Registrasi Akun'),
+    'lacak':   (CL, 666, 'Lacak Status Keluhan'),
+    'lapor':   (CL, 728, 'Kirim Keluhan'),
+    'login':   (CL, 820, 'Login'),
+    'open':    (CL, 905, 'Lihat Keluhan Terbuka'),
+    'claim':   (CL, 970, 'Klaim Keluhan'),
+    'take':    (CL, 1055, 'Ambil Alih Keluhan'),
+    'area':    (CL, 1135, 'Lihat Area Tanggung Jawab'),
     'daily':   (CL, 1215, 'Laporkan Tugas Harian'),
+    'done':    (CL, 1325, 'Selesaikan dg Foto Bukti'),
     'ask':     (CM, 110, 'Tanya Kato Bot'),
-    'login':   (CM, 200, 'Login'),
-    'sum':     (CM, 290, 'Buat / Buat Ulang Ringkasan'),
-    'ai':      (CM, 400, 'Analisis Keluhan (AI)'),
-    'qr_scan': (CM, 720, 'Pindai QR / Pilih Lokasi'),
-    'desc':    (CM, 1130, 'Deskripsikan Foto Bukti (AI)'),
+    'sum':     (CM, 250, 'Buat / Buat Ulang Ringkasan'),
+    'ai':      (CM, 600, 'Analisis Keluhan (AI)'),
+    'qr_scan': (CM, 870, 'Pindai QR / Pilih Lokasi'),
     'gps':     (CM, 1215, 'Periksa Posisi GPS'),
-    're':      (CR, 610, 'Analisis Ulang Keluhan'),
-    'dash':    (CR, 680, 'Pantau Dashboard & Statistik'),
-    'rep':     (CR, 750, 'Lihat Laporan Keluhan & Kebersihan'),
-    'logs':    (CR, 820, 'Lihat Log Aktivitas'),
-    'del':     (CR, 890, 'Hapus Keluhan'),
-    'acct':    (CR, 960, 'Kelola Akun & Petugas'),
-    'qr':      (CR, 1030, 'Cetak Stiker QR'),
-    'reopen':  (CR, 1100, 'Buka Kembali Keluhan'),
+    'desc':    (CM, 1325, 'Deskripsikan Foto Bukti (AI)'),
+    're':      (CR, 720, 'Analisis Ulang Keluhan'),
+    'dash':    (CR, 780, 'Pantau Dashboard & Statistik'),
+    'export':  (CR, 840, 'Ekspor Excel / CSV / PDF'),
+    'rep':     (CR, 900, 'Lihat Laporan Keluhan & Kebersihan'),
+    'logs':    (CR, 960, 'Lihat Log Aktivitas'),
+    'del':     (CR, 1020, 'Hapus Keluhan'),
+    'acct':    (CR, 1080, 'Kelola Akun & Petugas'),
+    'duty':    (CR, 1140, 'Atur Uraian Tugas & Area Petugas'),
+    'qr':      (CR, 1200, 'Cetak Stiker QR'),
+    'reopen':  (CR, 1260, 'Buka Kembali Keluhan'),
 }
 actors = {  # id: (x, y, label, aktor sistem?)
-    'plp':  (LEFT, 640, 'Pelapor\n(siapa saja)', False),
-    'ptg':  (LEFT, 1050, 'Petugas Kebersihan', False),
+    'plp':  (LEFT, 620, 'Pelapor\n(siapa saja)', False),
+    'ptg':  (LEFT, 1060, 'Petugas\nKebersihan', False),
     'cron': (RIGHT, 70, 'Penjadwal\n(Cron 17.00 WIB)', True),
     'llm':  (RIGHT, 200, 'LLM Teks\n(Gemini)', True),
-    'spv':  (RIGHT, 640, 'Supervisor', False),
-    'vis':  (RIGHT, 1170, 'LLM Vision\n(Gemini)', True),
+    'spv':  (RIGHT, 560, 'Supervisor', False),
+    'vis':  (RIGHT, 1325, 'LLM Vision\n(Gemini)', True),
 }
 assoc = [
     ('plp', 'pub'), ('plp', 'rank'), ('plp', 'reg'), ('plp', 'lapor'), ('plp', 'lacak'),
     ('plp', 'login'), ('plp', 'ask'),
-    ('ptg', 'open'), ('ptg', 'claim'), ('ptg', 'take'), ('ptg', 'done'), ('ptg', 'daily'),
+    ('ptg', 'login'), ('ptg', 'area'), ('ptg', 'open'), ('ptg', 'claim'), ('ptg', 'take'), ('ptg', 'done'), ('ptg', 'daily'),
     ('cron', 'sum'),
     ('llm', 'ask'), ('llm', 'sum'), ('llm', 'ai'),
     ('vis', 'desc'),
-    ('spv', 'login'), ('spv', 'ask'), ('spv', 'sum'), ('spv', 'dash'), ('spv', 'rep'), ('spv', 're'),
+    ('spv', 'login'), ('spv', 'ask'), ('spv', 'sum'), ('spv', 'dash'), ('spv', 'export'), ('spv', 'duty'), ('spv', 'rep'), ('spv', 're'),
     ('spv', 'logs'), ('spv', 'acct'), ('spv', 'del'), ('spv', 'qr'), ('spv', 'reopen'),
 ]
 # Stiker QR di lokasi adalah titik masuk: pelapor memindainya untuk melapor,
@@ -76,7 +80,6 @@ includes = [('lapor', 'ai'), ('re', 'ai'),
             ('lapor', 'qr_scan'), ('open', 'qr_scan'),
             ('daily', 'gps'), ('done', 'desc')]
 extends = [('take', 'claim')]   # Ambil Alih memperluas Klaim
-label_below = {('re', 'ai')}
 
 out = []
 o = out.append
@@ -132,14 +135,14 @@ for s, t in includes:
     segments.append((x1, y1, x2, y2, {s, t}))
     o(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#000" stroke-width="1.1" '
       f'stroke-dasharray="5 4" marker-end="url(#open)"/>')
-    # label di tengah panah; panah mendatar diberi label sedikit di atasnya
-    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-    if (s, t) in label_below:
-        o(f'<text x="{mx:.1f}" y="{my+22:.1f}" font-size="12" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>')
-    elif abs(y2 - y1) < 20:
-        o(f'<text x="{mx:.1f}" y="{my-7:.1f}" font-size="12" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>')
+    # label di atas panah: di tengah bila mendatar, selebihnya dekat ujung, di sisi yang menjauhi garis
+    if abs(y2 - y1) < 20:
+        o(f'<text x="{(x1+x2)/2:.1f}" y="{(y1+y2)/2-7:.1f}" font-size="12" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>')
     else:
-        o(f'<text x="{mx+6:.1f}" y="{my+4:.1f}" font-size="12">&lt;&lt;include&gt;&gt;</text>')
+        mx, my = x1 + (x2 - x1) * 0.68, y1 + (y2 - y1) * 0.68
+        turun = (x2 - x1) * (y2 - y1) > 0   # menurun ke kanan: ruang kosong ada di kanan atas
+        o(f'<text x="{mx + (5 if turun else -5):.1f}" y="{my-5:.1f}" font-size="12" '
+          f'text-anchor="{"start" if turun else "end"}">&lt;&lt;include&gt;&gt;</text>')
 
 # <<extend>>: panah putus-putus dari use case tambahan ke use case yang diperluas
 for s_, t_ in extends:
@@ -163,8 +166,10 @@ for k, (x, y, label, is_sys) in actors.items():
       f'<line x1="{x-18}" y1="{y-18}" x2="{x+18}" y2="{y-18}"/>'
       f'<line x1="{x}" y1="{y+6}" x2="{x-14}" y2="{y+28}"/>'
       f'<line x1="{x}" y1="{y+6}" x2="{x+14}" y2="{y+28}"/></g>')
+    # garis Supervisor menyebar ke bawah, jadi namanya di atas kepala
+    ly = y - 58 if k == 'spv' else y + 46
     for n, part in enumerate(label.split('\n')):
-        o(f'<text x="{x}" y="{y+46+16*n}" font-size="14" text-anchor="middle">{esc(part)}</text>')
+        o(f'<text x="{x}" y="{ly+16*n}" font-size="14" text-anchor="middle">{esc(part)}</text>')
 
 o('</svg>')
 print('\n'.join(out))

@@ -12,17 +12,25 @@ sequenceDiagram
   participant DB as Database (D1)
   participant V as LLM Vision (Gemini)
 
-  P->>UI: Buka /staff, tab Keluhan (filter gedung/lantai bila perlu)
+  P->>UI: Buka /staff atau pindai stiker /staff/<id>
+  opt belum ada sesi petugas di ponsel ini
+    UI-->>P: Halaman login
+    P->>UI: Username & password
+    UI->>API: POST /api/auth/login {username, password}
+    API->>DB: SELECT users, cocokkan hash, cek akun aktif
+    API-->>UI: 200 + cookie sesi 12 jam, kembali ke halaman semula (gagal: 401)
+  end
   UI->>API: GET /api/reports/open
   API->>DB: SELECT keluhan status ≠ resolved
   DB-->>API: keluhan terbuka
-  API-->>UI: daftar keluhan + ringkasan AI
+  API-->>UI: daftar keluhan + ringkasan AI (filter gedung/lantai di aplikasi)
 
   rect rgb(241, 234, 251)
   Note over P,DB: Klaim dan ambil alih (bukan kunci)
-  P->>UI: "Saya kerjakan sekarang", pilih nama
-  UI->>API: PATCH /api/reports/:id {status: in_progress, staff_id}
-  API->>DB: cek petugas aktif
+  P->>UI: "Saya kerjakan sekarang", atau "Ambil alih" + konfirmasi
+  UI->>API: PATCH /api/reports/:id {status: in_progress}
+  API->>API: baca sesi (tanpa sesi 401, akun pelapor 403)
+  API->>DB: petugas dalam sesi masih aktif? (tidak: 403)
   API->>RS: changeStatus()
   alt sudah selesai
     RS-->>API: already-resolved
@@ -37,13 +45,40 @@ sequenceDiagram
   end
   end
 
-  P->>UI: Bersihkan lokasi, "Sudah selesai - foto buktinya", pilih nama
+  P->>UI: Bersihkan lokasi, "Sudah selesai - foto buktinya", ambil foto
   UI->>API: POST /api/uploads?kind=proof (foto bukti)
   API->>R2: simpan foto di folder proof/
   R2-->>API: proof_photo_key
-  API-->>UI: proof_photo_key
-  UI->>API: PATCH /api/reports/:id {status: resolved, staff_id, proof_photo_key}
-  API->>DB: cek petugas aktif
+  API-->>UI: proof_photo_key, tombol "Kirim" sudah bisa ditekan
+
+  rect rgb(241, 234, 251)
+  Note over P,V: Pratinjau deskripsi foto: hanya memberi tahu, tidak menahan "Kirim", tidak mengubah keluhan
+  UI->>API: POST /api/reports/:id/proof-preview {proof_photo_key}
+  API->>RS: previewProof()
+  RS->>DB: SELECT keluhan (ada dan belum selesai?)
+  RS->>R2: foto ada? baca berkasnya
+  R2-->>RS: berkas foto
+  RS->>V: foto bukti + lokasi + keluhan
+  alt model berhasil
+    V-->>RS: deskripsi foto (teks)
+    RS->>R2: simpan deskripsi, menempel pada foto
+    RS-->>API: deskripsi
+    API-->>UI: 200 {description}
+    UI-->>P: "Deskripsi AI: ..."
+  else model gagal / jawaban tidak sah
+    RS->>DB: INSERT activity_log (proof_description_failed)
+    RS-->>API: tanpa deskripsi
+    API-->>UI: 200 {description: null}
+    UI-->>P: "Deskripsi AI belum tersedia. Foto tetap bisa dikirim." (juga bila 15 detik tanpa jawaban)
+  end
+  opt foto kurang jelas
+    P->>UI: "Foto ulang": foto baru, unggah lagi
+  end
+  end
+
+  P->>UI: "Kirim"
+  UI->>API: PATCH /api/reports/:id {status: resolved, proof_photo_key}
+  API->>DB: baca sesi, petugas masih aktif? (tidak: 403)
   API->>RS: changeStatus()
   alt keluhan sudah selesai (dengan atau tanpa foto bukti)
     RS-->>API: already-resolved
@@ -65,15 +100,15 @@ sequenceDiagram
       rect rgb(241, 234, 251)
       Note over API,V: Setelah jawaban 200 (ctx.waitUntil): petugas tidak menunggu, tidak bisa menolak, status tidak berubah
       API-)RS: runProofDescription(id, kunci foto)
-      RS->>DB: ambil lokasi + keluhan
-      RS->>R2: baca foto bukti
-      R2-->>RS: berkas foto
-      RS->>V: foto bukti + lokasi + keluhan
-      alt model berhasil
-        V-->>RS: deskripsi foto (teks)
+      RS->>DB: SELECT keluhan
+      RS->>R2: ada deskripsi dari pratinjau?
+      R2-->>RS: deskripsi tersimpan, atau kosong
+      opt kosong: coba sekali lagi
+        RS->>V: foto bukti + lokasi + keluhan
+        V-->>RS: deskripsi foto (gagal: proof_description_failed)
+      end
+      opt ada deskripsi
         RS->>DB: UPDATE reports (proof_reason, proof_model, proof_ms)<br/>WHERE proof_photo_key = kunci foto
-      else model gagal / jawaban tidak sah
-        RS->>DB: INSERT activity_log (proof_description_failed)
       end
       end
     end
@@ -103,4 +138,4 @@ sequenceDiagram
   end
   end
 
-  Note over S,V: Berkas foto bukti tetap di R2. Petugas yang memindahkan keluhan selesai ditolak 409 (langkah 10-11, 25-26). Deskripsi yang tiba setelah dibuka kembali dibuang (kunci foto tidak cocok lagi).
+  Note over S,V: Berkas foto bukti tetap di R2. Petugas yang memindahkan keluhan selesai ditolak 409. Deskripsi yang tiba setelah dibuka kembali dibuang (kunci foto tidak cocok lagi).

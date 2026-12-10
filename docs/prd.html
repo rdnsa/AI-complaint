@@ -43,7 +43,7 @@
 
 
 <div class="sampul">
-  <span class="lencana">Product Requirements Document &middot; 5 November 2026</span>
+  <span class="lencana">Product Requirements Document &middot; 10 Desember 2026</span>
   <h1>Kato Report: Sistem Pelaporan Kebersihan Kampus Berbasis AI</h1>
   <p class="sub">UPI Kampus Tasikmalaya &middot; Jln. Dadaha No. 18<br>
   Sistem ini membuat keluhan kebersihan di lokasi mana pun di kampus sampai ke petugas dalam hitungan detik,
@@ -88,9 +88,9 @@ data untuk mengambil keputusan.</p>
   <tr><th style="width:21%">Tujuan</th><th style="width:37%">Metrik</th><th>Cara mengukur</th></tr>
   <tr><td>Melapor tanpa hambatan</td><td>Jumlah keluhan per hari; porsi keluhan tanpa akun</td><td>Grafik &ldquo;masuk vs selesai&rdquo; di dashboard; tabel <code>reports</code>, kolom <code>reporter_id</code> kosong (belum ada tampilan khusus)</td></tr>
   <tr><td>Tiket kerja otomatis</td><td>Porsi keluhan dengan analisis AI berhasil; lama analisis</td><td><code>ai_status = ok</code> dan kolom <code>ai_ms</code> di <code>reports</code>; angka produksi belum diukur ulang</td></tr>
-  <tr><td>Selesai harus terbukti</td><td>Tingkat penyelesaian; jumlah keluhan yang dibuka kembali supervisor</td><td>Pengukur tingkat penyelesaian di tab Ringkasan; baris <code>report_reopened</code> di log aktivitas</td></tr>
-  <tr><td>Keluhan cepat ditangani</td><td>Rata-rata waktu dari masuk sampai selesai, per prioritas; umur keluhan yang masih terbuka</td><td><code>resolved_at &minus; created_at</code> dan kolom umur keluhan terbuka (lima pita: &lt; 2 jam sampai &gt; 3 hari), keduanya tampil di tab Ringkasan</td></tr>
-  <tr><td>Tugas harian terbukti dikerjakan</td><td>Cakupan tugas harian: area dan tugas yang sudah dilaporkan dibanding seluruhnya, per hari (petugas tidak punya area tetap); jumlah laporan di luar kampus atau tanpa GPS</td><td>Rekap harian di tab Laporan &gt; Kebersihan dan cincin kepatuhan di tab Ringkasan</td></tr>
+  <tr><td>Selesai harus terbukti</td><td>Tingkat penyelesaian; jumlah keluhan yang dibuka kembali supervisor</td><td>Pengukur tingkat penyelesaian di tab Dashboard; baris <code>report_reopened</code> di log aktivitas</td></tr>
+  <tr><td>Keluhan cepat ditangani</td><td>Rata-rata waktu dari masuk sampai selesai, per prioritas; umur keluhan yang masih terbuka</td><td><code>resolved_at &minus; created_at</code> dan kolom umur keluhan terbuka (lima pita: &lt; 2 jam sampai &gt; 3 hari), keduanya tampil di tab Dashboard</td></tr>
+  <tr><td>Tugas harian terbukti dikerjakan</td><td>Cakupan tugas harian: area dan tugas yang sudah dilaporkan dibanding seluruhnya, per hari; tugas tiap petugas dibanding targetnya (FR-42); jumlah laporan di luar kampus atau tanpa GPS</td><td>Rekap harian di tab Laporan &gt; Kebersihan; pengukur area terlapor dan gelembung per petugas di tab Dashboard</td></tr>
   <tr><td>Pengawas terinformasi</td><td>Ringkasan harian tersusun setiap hari</td><td>Satu baris <code>daily_summaries</code> per tanggal</td></tr>
 </table>
 <p>Target angka untuk setiap metrik <strong>belum ditetapkan</strong>. Sistem sudah mengukur semuanya, tetapi
@@ -99,19 +99,19 @@ disepakati bersama pihak kampus setelah beberapa minggu data terkumpul. Dokumen 
 mencantumkan angka yang belum punya dasar.</p>
 
 <h2>3. Pengguna dan peran</h2>
-<p>Hanya supervisor yang wajib login. Pelapor dan petugas bekerja tanpa akun supaya tidak ada hambatan untuk
-memakai sistem.</p>
+<p>Petugas dan supervisor wajib login, supaya setiap tindakan tercatat atas nama yang benar. Pelapor tetap bisa
+melapor tanpa akun.</p>
 <table>
   <tr><th style="width:16%">Pengguna</th><th style="width:22%">Cara masuk</th><th style="width:25%">Kebutuhan utama</th><th>Yang dilakukan di sistem</th></tr>
   <tr><td>Pelapor</td><td>Tanpa login (siapa saja: mahasiswa, dosen, staf, tamu); akun opsional untuk papan peringkat</td><td>Melapor cepat dan tahu laporannya ditangani</td><td>Pindai QR lokasi atau pilih lokasi, tulis keluhan, foto dengan kamera, pantau status lewat tautan konfirmasi, lihat riwayat bila berakun</td></tr>
-  <tr><td>Petugas kebersihan</td><td>Tanpa login; nama dipilih dari daftar saat bertindak, ponsel mengingat nama terakhir</td><td>Tahu keluhan mana yang mendesak dan mencatat tugas hariannya dengan bukti</td><td>Lihat keluhan terbuka, kerjakan atau ambil alih, selesaikan dengan foto bukti; kirim enam tugas harian dengan foto dan GPS</td></tr>
-  <tr><td>Supervisor (SPV)</td><td>Login dengan username dan sandi</td><td>Memantau kinerja dan menelusuri masalah</td><td>Dashboard lima tab, filter waktu, log aktivitas, kelola petugas dan akun, hapus spam, analisis ulang, buka kembali keluhan selesai, cetak stiker QR</td></tr>
+  <tr><td>Petugas kebersihan</td><td>Login dengan username (atau email petugas) dan sandi; akunnya dibuatkan supervisor</td><td>Tahu keluhan mana yang mendesak dan mencatat tugas hariannya dengan bukti</td><td>Lihat keluhan terbuka, kerjakan atau ambil alih, selesaikan dengan foto bukti; kirim enam tugas harian dengan foto dan GPS; lihat area tanggung jawabnya</td></tr>
+  <tr><td>Supervisor (SPV)</td><td>Login dengan username dan sandi</td><td>Memantau kinerja dan menelusuri masalah</td><td>Dashboard tiga tab, filter waktu, ekspor data, log aktivitas, kelola akun petugas dan supervisor, atur uraian tugas dan area petugas, hapus spam, analisis ulang, buka kembali keluhan selesai, cetak stiker QR</td></tr>
   <tr><td>Pengunjung umum</td><td>Tanpa login</td><td>Melihat keadaan kebersihan kampus secara terbuka</td><td>Papan laporan publik, papan peringkat, bertanya ke Kato Bot</td></tr>
 </table>
 <p>Pimpinan kampus saat ini mengikuti hasilnya lewat supervisor (dashboard, ringkasan harian, rekap cetak);
 peran pembaca khusus untuk pimpinan belum ada dan diusulkan di bagian 12. Stiker QR di setiap lokasi adalah
 pintu masuk bersama: halaman yang dibuka memberi pilihan sebagai pelapor atau sebagai petugas, dan ponsel yang
-sudah memilih nama petugas langsung dibawa ke halaman petugas.</p>
+sedang masuk dengan akun petugas langsung dibawa ke halaman petugas.</p>
 
 <h2>4. Ruang lingkup</h2>
 <p>Versi ini mencakup seluruh siklus satu keluhan, dari QR sampai selesai dengan foto bukti, ditambah tugas harian
@@ -120,19 +120,19 @@ petugas dan pemantauan oleh supervisor.</p>
 <ul>
   <li>Pelaporan lewat QR per lokasi (29 lokasi aktif di gedung A sampai I dan Lapang Voli), dengan foto kamera langsung</li>
   <li>Klasifikasi, prioritas, ringkasan, dan rekomendasi otomatis oleh AI teks</li>
-  <li>Penanganan keluhan oleh petugas: klaim, ambil alih, penyelesaian dengan foto bukti wajib, deskripsi AI atas foto bukti untuk supervisor, dan pembukaan kembali oleh supervisor</li>
+  <li>Penanganan keluhan oleh petugas: klaim, ambil alih, penyelesaian dengan foto bukti wajib, deskripsi AI atas foto bukti untuk petugas dan supervisor, dan pembukaan kembali oleh supervisor</li>
   <li>Tugas harian petugas (enam tugas tetap per lokasi), dengan foto kamera yang dicap nama, lokasi, waktu server, dan GPS, serta pemeriksaan posisi terhadap radius kampus</li>
-  <li>Ringkasan harian otomatis pukul 17.00 WIB</li>
-  <li>Dashboard supervisor lima tab: Ringkasan, Laporan, Log, Petugas &amp; Supervisor, QR lokasi; filter waktu sampai ketelitian menit</li>
+  <li>Ringkasan harian otomatis pukul 17.00 WIB, tentang keluhan dan kerja petugas</li>
+  <li>Dashboard supervisor tiga tab: Dashboard, Laporan, dan Pengelolaan (Log aktivitas, Petugas &amp; Supervisor, QR lokasi); filter waktu sampai ketelitian menit; ekspor ke Excel, CSV, dan PDF</li>
   <li>Papan laporan publik, papan peringkat pelapor, dan Kato Bot (tanya data) yang melayang di setiap halaman</li>
-  <li>Pengelolaan nama petugas dan akun supervisor; pencetakan stiker QR dwibahasa</li>
+  <li>Akun dan login untuk petugas; pengelolaan akun petugas dan supervisor, uraian tugas, dan area tanggung jawab; pencetakan stiker QR dwibahasa</li>
   <li>Antarmuka dwibahasa (Indonesia/Inggris), tema gelap (bawaan) dan terang</li>
 </ul>
 <p><strong>Tidak termasuk</strong></p>
 <ul>
   <li>Notifikasi ke petugas (push, WhatsApp, Telegram)</li>
-  <li>Login atau PIN untuk petugas</li>
-  <li>Penilaian atau penolakan foto oleh AI, baik foto bukti keluhan maupun foto tugas harian (foto dicek keberadaan dan folder asalnya; foto tugas harian juga usia dan keunikannya, dan tidak dikirim ke AI). Foto bukti hanya dideskripsikan sesudah keluhan selesai (FR-40)</li>
+  <li>Penggantian atau pemulihan sandi oleh penggunanya sendiri; sandi petugas dan supervisor diatur supervisor</li>
+  <li>Penilaian atau penolakan foto oleh AI, baik foto bukti keluhan maupun foto tugas harian (foto dicek keberadaan dan folder asalnya; foto tugas harian juga usia dan keunikannya, dan tidak dikirim ke AI). Foto bukti hanya dideskripsikan (FR-40)</li>
   <li>Pelatihan model AI atau dataset berlabel; model dipakai apa adanya lewat prompt</li>
   <li>Kampus selain UPI Tasikmalaya</li>
   <li>Aplikasi seluler dari toko aplikasi; sistem berjalan di peramban ponsel</li>
@@ -146,7 +146,7 @@ petugas dan pemantauan oleh supervisor.</p>
   <rect width="760" height="472" fill="#fff"/>
   <text x="22" y="34" font-size="15" font-weight="600" fill="#3E1712">Keluhan hanya selesai bila ada foto bukti; supervisor dapat membuka kembali</text>
   <text x="22" y="64" font-size="11.5" fill="#7A3628">Pelapor melapor</text>
-  <text x="112" y="232" font-size="11.5" fill="#7A3628">Petugas menangani</text>
+  <text x="112" y="232" font-size="11.5" fill="#7A3628">Petugas masuk dengan akunnya, lalu menangani</text>
   <g fill="none" stroke="#8C7B72" stroke-width="1.25">
     <path d="M178 110H202" marker-end="url(#panah)"/>
     <path d="M358 110H382" marker-end="url(#panah)"/>
@@ -175,9 +175,9 @@ petugas dan pemantauan oleh supervisor.</p>
     <text x="460" y="106" font-weight="600">Keluhan tersimpan</text><text x="460" y="124" font-size="11.5" fill="#7A3628">status: baru</text>
     <text x="640" y="106" font-weight="600">Analisis AI teks</text><text x="640" y="124" font-size="11.5" fill="#7A3628">kategori, prioritas</text>
     <text x="370" y="182" font-size="11.5" fill="#7A3628">muncul di halaman petugas, yang mendesak di atas</text>
-    <text x="100" y="306" font-weight="600">Pilih keluhan</text><text x="100" y="324" font-size="11.5" fill="#7A3628">&ldquo;Saya kerjakan&rdquo; + nama</text>
+    <text x="100" y="306" font-weight="600">Pilih keluhan</text><text x="100" y="324" font-size="11.5" fill="#7A3628">Saya kerjakan sekarang</text>
     <text x="280" y="306" font-weight="600">Sedang diproses</text><text x="280" y="324" font-size="11.5" fill="#7A3628">bisa diambil alih</text>
-    <text x="460" y="306" font-weight="600">Foto bukti</text><text x="460" y="324" font-size="11.5" fill="#7A3628">wajib, dari kamera</text>
+    <text x="460" y="306" font-weight="600">Foto bukti</text><text x="460" y="324" font-size="11.5" fill="#7A3628">wajib; periksa, kirim</text>
     <text x="640" y="306" font-weight="600">Selesai</text><text x="640" y="324" font-size="11.5" fill="#7A3628">foto tampil di papan</text>
     <text x="640" y="416" font-weight="600">Buka kembali</text><text x="640" y="434" font-size="11.5" fill="#7A3628">bila penutupan keliru</text>
     <text x="330" y="412" font-size="11.5" fill="#7A3628">status kembali baru, foto tetap di penyimpanan, tercatat di log</text>
@@ -187,26 +187,26 @@ petugas dan pemantauan oleh supervisor.</p>
 <figcaption>Siklus hidup satu keluhan: 8 langkah, foto bukti wajib sebelum selesai. Hanya supervisor yang dapat membuka kembali laporan yang sudah selesai (garis putus-putus).</figcaption>
 </figure>
 <p>Analisis AI berjalan setelah pelapor menerima nomor laporannya, jadi pelapor tidak pernah menunggu. Bila
-analisis gagal, keluhan tetap tampil tanpa label dan supervisor bisa menganalisis ulang. Nama petugas tidak
-dipilih di awal halaman; nama ditanyakan saat bertindak, dengan nama terakhir di ponsel sebagai isian awal.
+analisis gagal, keluhan tetap tampil tanpa label dan supervisor bisa menganalisis ulang. Nama petugas
+diambil dari akun yang sedang masuk, jadi klaim cukup satu ketukan.
 Klaim bukan kunci: selama belum selesai dengan foto bukti, petugas lain boleh mengambil alih, dan
-pengambilalihan tercatat di log aktivitas. Keluhan selesai begitu foto bukti terunggah. AI tidak menilai foto itu; sesudahnya AI hanya menuliskan apa yang
-terlihat untuk dibaca supervisor (FR-40). Foto itu tampil di papan publik dan tercatat di log. Bila penutupan ternyata keliru, supervisor membuka kembali keluhan dari dashboard, dan keluhan
+pengambilalihan tercatat di log aktivitas. Setelah memotret, petugas melihat fotonya beserta tulisan AI tentang apa yang
+terlihat (FR-40), lalu memilih foto ulang atau kirim. Keluhan selesai begitu foto itu dikirim; AI tidak menilainya. Foto itu tampil di papan publik dan tercatat di log. Bila penutupan ternyata keliru, supervisor membuka kembali keluhan dari dashboard, dan keluhan
 kembali ke daftar petugas sebagai keluhan baru.</p>
 
 <h3>5.2 Tugas harian</h3>
 <ol>
-  <li>Petugas membuka tab <em>Tugas harian</em> (atau tautan <code>/clean/&lt;lokasi&gt;</code> yang langsung membuka tab itu pada lokasinya), memilih nama, dan memilih lokasi.</li>
+  <li>Petugas membuka tab <em>Tugas harian</em> (atau tautan <code>/clean/&lt;lokasi&gt;</code> yang langsung membuka tab itu pada lokasinya) setelah masuk dengan akunnya, lalu memilih lokasi. Area tanggung jawabnya, bila sudah diisi supervisor, tampil sebagai pintasan (FR-42).</li>
   <li>Ponsel menentukan posisi GPS dan menampilkan apakah petugas berada di dalam radius kampus.</li>
   <li>Petugas membuka satu dari enam tugas (menyapu &amp; mengepel, mengelap kaca, membersihkan toilet, membuang sampah, mengisi galon, merapikan ruangan), memotret dengan kamera langsung, menambah catatan bila perlu, lalu mengirim. Setiap tugas dikirim terpisah.</li>
   <li>Server memeriksa foto (ada, baru, belum pernah dipakai) dan membandingkan posisi dengan kampus. Di luar kampus atau tanpa GPS, laporan tetap diterima tetapi ditandai ke supervisor.</li>
-  <li>Supervisor melihat rekap per petugas per hari: tugas yang seharusnya dibandingkan yang sudah dilaporkan, beserta peringatan.</li>
+  <li>Supervisor melihat rekap per lokasi per hari (tugas yang sudah dan belum dilaporkan, siapa yang mengerjakan, dan peringatan), serta capaian tiap petugas terhadap targetnya di tab Dashboard.</li>
 </ol>
 
 <h3>5.3 Pemantauan supervisor</h3>
-<p>Supervisor masuk, membuka tab Ringkasan untuk gambaran umum (ringkasan AI hari ini, tingkat penyelesaian, umur
-keluhan terbuka, cakupan laporan kebersihan), lalu menelusuri di tab Laporan (keluhan dan laporan kebersihan),
-Log (jejak audit), dan Petugas &amp; Supervisor. Setiap hari pukul 17.00 WIB sistem menyusun ringkasan harian
+<p>Supervisor masuk dan membuka tab Dashboard untuk gambaran umum (ringkasan AI hari ini, tingkat penyelesaian, umur
+keluhan terbuka, cakupan laporan kebersihan), lalu menelusuri di tab Laporan (keluhan dan laporan kebersihan)
+dan tab Pengelolaan (log aktivitas, akun, dan QR lokasi). Data yang tampil bisa diekspor (FR-43). Setiap hari pukul 17.00 WIB sistem menyusun ringkasan harian
 secara otomatis.</p>
 
 <h3>5.4 Kato Bot</h3>
@@ -215,7 +215,7 @@ dan menerima jawaban singkat yang disusun AI dari rekap data laporan. Model tida
 mentah dan tidak menebak angka.</p>
 
 <h2>6. Kebutuhan fungsional</h2>
-<p>Sistem memiliki 38 kebutuhan fungsional aktif di bawah ini (FR-01 sampai FR-39; FR-20 dihapus dan nomornya tidak dipakai ulang). Prioritas menunjukkan pentingnya bagi tujuan sistem.
+<p>Sistem memiliki 41 kebutuhan fungsional aktif di bawah ini (FR-01 sampai FR-43; FR-20 dan FR-31 dihapus dan nomornya tidak dipakai ulang). Prioritas menunjukkan pentingnya bagi tujuan sistem.
 Status mengikuti kode yang berjalan: <span class="inti">Selesai</span> berarti berjalan penuh,
 <span class="pendukung">Sebagian</span> berarti berjalan dengan kekurangan yang dijelaskan,
 <span class="pendukung">Rencana</span> berarti belum ada di kode.</p>
@@ -235,15 +235,15 @@ Status mengikuti kode yang berjalan: <span class="inti">Selesai</span> berarti b
 <table>
   <tr><th style="width:8%">ID</th><th>Kebutuhan</th><th style="width:12%">Aktor</th><th style="width:10%">Prioritas</th><th style="width:12%">Status</th></tr>
   <tr><td class="id">FR-07</td><td>Klasifikasi otomatis: kategori (6, boleh lebih dari satu), prioritas (rendah/sedang/tinggi), ringkasan, rekomendasi kerja; dijalankan di belakang layar</td><td>Sistem</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-08</td><td>Daftar semua keluhan terbuka untuk petugas tanpa login, diurutkan dari prioritas tertinggi lalu yang terlama; Gedung dan Lantai hanya menyaring</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-09</td><td>&ldquo;Saya kerjakan sekarang&rdquo;: petugas memilih namanya saat bertindak (nama terakhir di ponsel jadi isian awal) dan keluhan berstatus diproses</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-08</td><td>Daftar semua keluhan terbuka di halaman petugas (setelah login, FR-41), diurutkan dari prioritas tertinggi lalu yang terlama; Gedung dan Lantai hanya menyaring</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-09</td><td>&ldquo;Saya kerjakan sekarang&rdquo;: satu ketukan tanpa konfirmasi; nama diambil dari akun yang sedang masuk dan keluhan berstatus diproses</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-10</td><td>Ambil alih: petugas lain boleh mengklaim keluhan yang belum selesai; pengambilalihan tercatat di log aktivitas, klaim ulang oleh orang yang sama tidak dicatat dua kali</td><td>Petugas</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-11</td><td>Selesaikan dengan foto bukti dari kamera; <code>proof_photo_key</code> harus berawalan <code>proof/</code> dan ada di R2 (bila tidak, ditolak dengan kode 400), dan petugas ditanya siapa yang menyelesaikan. Keluhan selesai begitu foto terunggah; AI tidak menilai atau menolak foto (FR-40)</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-11</td><td>Selesaikan dengan foto bukti dari kamera; <code>proof_photo_key</code> harus berawalan <code>proof/</code> dan ada di R2 (bila tidak, ditolak dengan kode 400). Petugas melihat pratinjau fotonya dan memilih &ldquo;Foto ulang&rdquo; atau &ldquo;Kirim&rdquo;; hanya &ldquo;Kirim&rdquo; yang menutup keluhan, atas nama akun yang sedang masuk. AI tidak menilai atau menolak foto (FR-40)</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-12</td><td>Keluhan yang sudah selesai tidak dapat diubah lewat pembaruan status, dengan atau tanpa foto (kode 409 &ldquo;Laporan ini sudah selesai.&rdquo;), sehingga nama, waktu, dan fotonya tidak dapat ditimpa; hanya supervisor yang dapat membukanya kembali (FR-39)</td><td>Sistem</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-13</td><td>Hapus keluhan (salinan lengkap masuk log lebih dulu) dan analisis ulang keluhan yang gagal dianalisis</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-13</td><td>Hapus keluhan (salinan lengkap masuk log lebih dulu) dan analisis ulang keluhan yang analisisnya gagal atau macet (<code>ai_status</code> selain <code>ok</code>)</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-14</td><td>Notifikasi ke petugas untuk keluhan prioritas tinggi</td><td>Petugas</td><td>Sedang</td><td><span class="pendukung">Rencana</span></td></tr>
   <tr><td class="id">FR-39</td><td>Buka kembali keluhan selesai: tombol &ldquo;Buka kembali&rdquo; dengan konfirmasi di Dashboard &gt; Laporan &gt; Keluhan (<code>POST /api/reports/:id/reopen</code>; 401/403 bila bukan supervisor, 404 bila tidak dikenal, 409 bila belum selesai). Status menjadi baru; <code>staff_name</code>, <code>resolved_at</code>, dan kolom <code>proof_*</code> dikosongkan; berkas foto tetap di R2; log <code>report_reopened</code> mencatat <code>closed_by</code>, <code>resolved_at</code>, dan <code>proof_photo</code></td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-40</td><td>Deskripsi AI atas foto bukti: setelah keluhan selesai, di latar belakang (<code>waitUntil</code>), Gemini menulis 1&ndash;2 kalimat tentang apa yang terlihat dan menyimpannya di <code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>; <code>proof_verdict</code> tetap kosong. Tidak pernah menolak foto dan petugas tidak menunggu. Bila gagal atau tanpa <code>VISION_API_KEY</code>, status tetap selesai, foto tanpa deskripsi, dan log <code>proof_description_failed</code> ditulis (pelaku <code>system</code>). Tampil hanya di dashboard supervisor, di bawah foto bukti, sebagai &ldquo;Deskripsi AI: &hellip;&rdquo;; papan publik tidak memuatnya, tetapi JSON <code>GET /api/reports/:id</code> memuat <code>proof_reason</code> seperti kolom lainnya. Jawaban yang datang setelah keluhan dibuka kembali dibuang</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-40</td><td>Deskripsi AI atas foto bukti: begitu foto diambil dan terunggah, Gemini menulis 1&ndash;2 kalimat tentang apa yang terlihat, dan petugas membacanya di pratinjau sebelum mengirim (ditunggu paling lama 15 detik; &ldquo;Kirim&rdquo; sudah bisa ditekan sejak foto terunggah). Setelah keluhan selesai, di latar belakang (<code>waitUntil</code>), tulisan yang sama disimpan di <code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>, atau dicoba sekali lagi bila belum ada; <code>proof_verdict</code> tetap kosong. Tidak pernah menolak foto. Bila gagal atau tanpa <code>VISION_API_KEY</code>, status tetap selesai, foto tanpa deskripsi, dan log <code>proof_description_failed</code> ditulis (pelaku <code>system</code>). Setelah keluhan selesai, tampil hanya di dashboard supervisor, di bawah foto bukti, sebagai &ldquo;Deskripsi AI: &hellip;&rdquo;; papan publik tidak memuatnya<span class="internal">, tetapi JSON <code>GET /api/reports/:id</code> memuat <code>proof_reason</code> seperti kolom lainnya</span>. Jawaban yang datang setelah keluhan dibuka kembali dibuang</td><td>Petugas, Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
 </table>
 
 <h3>6.3 Tugas harian</h3>
@@ -253,29 +253,32 @@ Status mengikuti kode yang berjalan: <span class="inti">Selesai</span> berarti b
   <tr><td class="id">FR-16</td><td>Foto hanya dari kamera langsung, dicap nama petugas, lokasi, waktu server, dan koordinat GPS; waktu yang dihitung adalah saat server menerima foto</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-17</td><td>Tolak foto yang tidak ditemukan, lebih tua dari 3 jam sejak diterima server, atau sudah dipakai untuk tugas lain; tolak tugas yang bukan bagian dari lokasi</td><td>Sistem</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-18</td><td>Bandingkan posisi GPS dengan titik kampus dan radius 500 m; di luar kampus atau tanpa GPS tetap diterima tetapi ditandai ke supervisor dan dicatat di log</td><td>Sistem</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-19</td><td>Cakupan kebersihan per lokasi (tugas dilaporkan dibanding seluruh tugas, dan lokasi yang belum ada laporannya); petugas tidak punya lokasi tetap, jadi tidak ada target per orang</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-19</td><td>Cakupan kebersihan per lokasi (tugas dilaporkan dibanding seluruh tugas, dan lokasi yang belum ada laporannya), siapa pun yang mengerjakannya; target per orang ada di FR-42</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-20</td><td>Dihapus: pemeriksaan isi foto tugas harian oleh AI tidak jadi dibuat; foto tugas harian tidak dikirim ke model mana pun (lihat bagian 8)</td><td>Tidak ada</td><td>Tidak ada</td><td><span class="pendukung">Dihapus</span></td></tr>
+  <tr><td class="id">FR-42</td><td>Uraian tugas per petugas: supervisor mengisi jabatan, area penugasan, area tanggung jawab (dipilih dari daftar lokasi), dan daftar tugas dari surat penempatan (maks. 60 baris, hanya referensi). Petugas melihat kartu &ldquo;Tanggung jawab Anda&rdquo; di tab Tugas harian sebagai petunjuk, bukan batas. Target = jumlah tugas sistem di area tanggung jawab &times; hari kerja (Senin&ndash;Sabtu) dalam rentang; tab Dashboard menampilkan tugas selesai dibanding target per petugas. Pekerjaan di area lain ikut dihitung, jadi capaian bisa lebih dari 100%; petugas tanpa area tidak punya target</td><td>Supervisor, Petugas</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
 </table>
 
 <h3>6.4 Dashboard supervisor</h3>
 <table>
   <tr><th style="width:8%">ID</th><th>Kebutuhan</th><th style="width:12%">Aktor</th><th style="width:10%">Prioritas</th><th style="width:12%">Status</th></tr>
-  <tr><td class="id">FR-21</td><td>Login supervisor (sesi 12 jam) dan dashboard lima tab: Ringkasan, Laporan, Log, Petugas &amp; Supervisor, QR lokasi</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-22</td><td>Ringkasan AI hari ini di puncak tab Ringkasan: dibuat otomatis tiap hari 17.00 WIB, tombol &ldquo;Buat ulang&rdquo;, serta lima lokasi dengan keluhan terbanyak hari ini</td><td>Sistem, Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-23</td><td>Visualisasi tab Ringkasan dengan rentang tanggal (bawaan 30 hari terakhir, maksimum 366 hari): pengukur tingkat penyelesaian, kartu angka dengan grafik mini, grafik masuk vs selesai, status, jam sibuk, kategori masalah, prioritas, peta pohon gedung, umur keluhan terbuka, gedung &times; kategori, waktu penyelesaian per prioritas, pola hari &times; jam, komposisi prioritas per hari. Satu halaman yang sama memuat bagian Kebersihan pada tanggal yang sama: jumlah laporan, area terlapor, petugas melapor, laporan ditandai, kalender harian, status lokasi, peta area, jenis pekerjaan, pekerjaan per petugas, jam, dan gedung &times; pekerjaan. Sebagian grafik (kategori, prioritas, gedung, jam, waktu penyelesaian) menghitung seluruh data dan belum mengikuti rentang yang dipilih</td><td>Supervisor</td><td>Tinggi</td><td><span class="pendukung">Sebagian</span></td></tr>
+  <tr><td class="id">FR-21</td><td>Login supervisor (sesi 12 jam) dan dashboard tiga tab: Dashboard, Laporan (Kebersihan, Keluhan), dan Pengelolaan (Log aktivitas, Petugas &amp; Supervisor, QR lokasi); di ponsel tabnya menjadi bilah bawah</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-22</td><td>Ringkasan AI satu hari di tampilan Ringkasan pada tab Dashboard, mencakup keluhan dan kerja petugas: dibuat otomatis tiap hari 17.00 WIB, tombol &ldquo;Buat ulang&rdquo;, sampai empat sorotan, tiga lokasi dengan keluhan terbanyak hari itu, dan angka hari itu yang membuka daftarnya di tab Laporan</td><td>Sistem, Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-23</td><td>Visualisasi tab Dashboard dengan rentang tanggal (bawaan 30 hari terakhir, maksimum 366 hari) serta saringan petugas dan gedung, dalam tiga tampilan: Ringkasan, Laporan Petugas, dan Keluhan. Keluhan: pengukur tingkat penyelesaian, kartu angka dengan grafik mini, grafik masuk vs selesai, status, jam sibuk, kategori masalah, prioritas, peta pohon gedung, umur keluhan terbuka, gedung &times; kategori, waktu penyelesaian per prioritas, pola hari &times; jam, komposisi prioritas per hari. Laporan Petugas: jumlah laporan, area terlapor, petugas melapor, laporan ditandai, kalender harian, status lokasi, peta area, jenis pekerjaan, pekerjaan per petugas, jam, dan gedung &times; pekerjaan. Semua grafik mengikuti rentang dan saringan yang dipilih, kecuali kartu ringkasan AI (FR-22)</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-24</td><td>Tab Laporan &gt; Keluhan: daftar maks. 200 keluhan dengan filter status, prioritas, dan waktu; foto kondisi dan foto bukti dapat diperbesar, dengan Deskripsi AI di bawah foto bukti (FR-40); hapus, analisis ulang, dan buka kembali; menyegarkan diri tiap 30 detik saat tampil</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-25</td><td>Tab Laporan &gt; Kebersihan: rekap harian per area beserta siapa yang mengerjakan (pilih tanggal, cetak), daftar laporan dengan foto per tugas, saring per petugas dan hanya peringatan, tautan peta; angka merah di tab untuk peringatan hari ini</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-26</td><td>Filter waktu bersama (keluhan, laporan kebersihan, log): semua, hari ini, kemarin, 7 hari, 30 hari, rentang tanggal, ditambah jam dari/sampai dengan pemilih jam berbentuk dial (jam lalu menit, ketelitian 1 menit, WIB); jendela melewati tengah malam didukung</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-27</td><td>Tab Log aktivitas (15 jenis aksi, termasuk dua jenis lama yang tidak lagi dibuat; filter aksi dan waktu, waktu persis)</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-27</td><td>Tab Pengelolaan &gt; Log aktivitas (15 jenis aksi, termasuk dua jenis lama yang tidak lagi dibuat; filter aksi dan waktu, waktu persis)</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-28</td><td>Pembaca khusus pimpinan (login baca-saja ke dashboard)</td><td>Pimpinan</td><td>Rendah</td><td><span class="pendukung">Rencana</span></td></tr>
+  <tr><td class="id">FR-43</td><td>Ekspor data tab Dashboard ke Excel (empat sheet: Ringkasan, Harian, Laporan, Kebersihan), CSV (satu berkas dengan bagian yang sama), atau PDF (A4 mendatar), mengikuti rentang tanggal serta saringan petugas dan gedung. Memuat teks asli keluhan dan nama petugas; foto tidak ikut</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
 </table>
 
 <h3>6.5 Akun</h3>
 <table>
   <tr><th style="width:8%">ID</th><th>Kebutuhan</th><th style="width:12%">Aktor</th><th style="width:10%">Prioritas</th><th style="width:12%">Status</th></tr>
-  <tr><td class="id">FR-29</td><td>Kelola petugas dan supervisor: tambah nama petugas (tanpa sandi), tambah akun supervisor, ubah nama dan sandi, aktifkan/nonaktifkan</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-29</td><td>Kelola akun petugas dan supervisor: tambah petugas cukup dengan nama (sistem membuat username dan sandi awal, lalu menampilkannya untuk diteruskan), tambah akun supervisor, ubah nama, atur sandi baru, aktifkan/nonaktifkan</td><td>Supervisor</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-30</td><td>Hapus akun hanya bila tanpa riwayat (ditolak dengan kode 409 bila punya catatan), bukan akun sendiri, bukan supervisor aktif terakhir; tercatat di log</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-31</td><td>PIN atau pembatasan perangkat untuk petugas</td><td>Petugas</td><td>Sedang</td><td><span class="pendukung">Rencana</span></td></tr>
+  <tr><td class="id">FR-31</td><td>Dihapus: PIN atau pembatasan perangkat untuk petugas digantikan akun petugas (FR-41)</td><td>Tidak ada</td><td>Tidak ada</td><td><span class="pendukung">Dihapus</span></td></tr>
+  <tr><td class="id">FR-41</td><td>Akun dan login petugas: halaman petugas baru terbuka setelah masuk (sesi 12 jam) dan kembali ke lokasi yang tadi dibuka. Klaim, ambil alih, penyelesaian, dan tugas harian memakai nama akun dari sesi; tanpa sesi ditolak (401), dan akun petugas yang dinonaktifkan ditolak (403) walaupun sesinya masih berjalan</td><td>Petugas</td><td>Tinggi</td><td><span class="inti">Selesai</span></td></tr>
 </table>
 
 <h3>6.6 Kato Bot</h3>
@@ -283,13 +286,13 @@ Status mengikuti kode yang berjalan: <span class="inti">Selesai</span> berarti b
   <tr><th style="width:8%">ID</th><th>Kebutuhan</th><th style="width:12%">Aktor</th><th style="width:10%">Prioritas</th><th style="width:12%">Status</th></tr>
   <tr><td class="id">FR-32</td><td>Ikon melayang di setiap halaman: bisa diseret dan tetap di tempat dilepas; saat diketuk menempel ke tepi layar terdekat dan membuka jendela chat di sebelahnya (jendela bisa diseret lewat judulnya, Esc menutup, percakapan bertahan selama halaman dipakai, posisi diingat); kodenya dimuat saat pertama dibuka</td><td>Semua</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-33</td><td>Tanya data dalam bahasa sehari-hari; jawaban 2 sampai 5 kalimat hanya dari rekap data keluhan (jumlah, waktu penyelesaian, daftar maks. 15, ringkasan harian), dalam bahasa penanya</td><td>Pengunjung, Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
-  <tr><td class="id">FR-34</td><td>Anggaran harian: 50 pertanyaan per hari untuk semua penanya, 20 per perangkat untuk non-supervisor; sisa jatah ditampilkan; data per nama petugas hanya untuk supervisor</td><td>Sistem</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-34</td><td>Anggaran harian: 50 pertanyaan per hari untuk semua penanya, 20 per perangkat untuk pengunjung dan pelapor; sisa jatah ditampilkan; data per nama petugas hanya untuk supervisor dan petugas yang sedang masuk</td><td>Sistem</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
 </table>
 
 <h3>6.7 QR, papan publik, peringkat, bahasa dan tema</h3>
 <table>
   <tr><th style="width:8%">ID</th><th>Kebutuhan</th><th style="width:12%">Aktor</th><th style="width:10%">Prioritas</th><th style="width:12%">Status</th></tr>
-  <tr><td class="id">FR-35</td><td>Tab QR lokasi: satu stiker per lokasi menuju <code>/report/&lt;id&gt;</code>, bahasa Indonesia dan Inggris pada stikernya, cetak A4 (3 kolom) atau unduh PNG, saring per gedung</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
+  <tr><td class="id">FR-35</td><td>Tab Pengelolaan &gt; QR lokasi: satu stiker per lokasi menuju <code>/report/&lt;id&gt;</code>, bahasa Indonesia dan Inggris pada stikernya, cetak A4 (3 kolom) atau unduh PNG, saring per gedung</td><td>Supervisor</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-36</td><td>Papan laporan publik: tab keluhan (tanpa teks asli, foto pelapor, dan nama petugas; hanya foto bukti, filter status dan prioritas) dan tab laporan kebersihan petugas (tugas dan foto, tanpa nama petugas dan GPS)</td><td>Pengunjung</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-37</td><td>Papan peringkat 20 pelapor teraktif beserta jumlah keluhannya yang selesai, dan posisi pelapor yang sedang masuk</td><td>Pelapor</td><td>Rendah</td><td><span class="inti">Selesai</span></td></tr>
   <tr><td class="id">FR-38</td><td>Antarmuka dwibahasa (Indonesia/Inggris, hasil AI tetap berbahasa Indonesia), tema gelap bawaan dan terang; pilihan diingat per peramban; dropdown buatan sendiri yang selalu membuka ke bawah dan bisa dipakai dengan papan ketik</td><td>Semua</td><td>Sedang</td><td><span class="inti">Selesai</span></td></tr>
@@ -298,7 +301,7 @@ Status mengikuti kode yang berjalan: <span class="inti">Selesai</span> berarti b
 <h2>7. Aturan bisnis</h2>
 <p>Aturan terpenting: keluhan hanya boleh berstatus selesai bila ada foto bukti. Aturan ini ada di lapisan domain
 (<code>canResolve</code>), jadi berlaku dari jalur mana pun perubahan status datang. Isi foto tidak dinilai oleh AI:
-pemeriksaan otomatis dihapus karena menolak pekerjaan yang sungguhan dan membuat keluhan terlalu sulit ditutup. AI hanya mendeskripsikan foto sesudah keluhan selesai.
+pemeriksaan otomatis dihapus karena menolak pekerjaan yang sungguhan dan membuat keluhan terlalu sulit ditutup. AI hanya mendeskripsikan foto.
 Nilai ambang di bawah diambil dari kode.</p>
 <ol>
   <li><strong>Selesai harus terbukti.</strong> Foto bukti wajib diunggah sebagai foto bukti (folder <code>proof/</code>) dan harus ada di penyimpanan; bila tidak, penutupan ditolak (kode 400). Foto kondisi dari pelapor tidak bisa dipakai ulang sebagai bukti.</li>
@@ -306,20 +309,20 @@ Nilai ambang di bawah diambil dari kode.</p>
   <li><strong>Data penilaian lama tetap terbaca.</strong> Kolom <code>proof_verdict</code> hanya berisi data keluhan lama; penutupan baru tidak mengisinya dan antarmuka tidak menampilkannya. Kolom <code>proof_reason</code>, <code>proof_model</code>, dan <code>proof_ms</code> kini menyimpan deskripsi foto; pada keluhan lama ketiganya masih berisi hasil pemeriksaan lama. Baris log lama <code>proof_rejected</code> dan <code>verification_failed</code> tetap terbaca, dan tidak ada yang baru.</li>
   <li><strong>Keluhan selesai tidak dapat diubah kecuali dibuka kembali oleh supervisor.</strong> Setiap pembaruan status atas keluhan selesai ditolak (kode 409), dengan atau tanpa foto, sehingga nama, waktu, dan foto tidak dapat ditimpa. Hanya supervisor yang dapat membukanya kembali; keluhan kembali berstatus baru, data penutupannya termasuk deskripsi foto dikosongkan, berkas fotonya tetap di penyimpanan, dan tindakan itu tercatat di log (<code>report_reopened</code>).</li>
   <li><strong>Klaim bukan kunci.</strong> Selama belum selesai dengan foto bukti, petugas lain boleh mengambil alih. Pengambilalihan dicatat (&ldquo;X mengambil alih ... dari Y&rdquo;); mengklaim keluhan yang sudah dipegang sendiri tidak ditulis dua kali.</li>
-  <li><strong>Petugas harus nama yang aktif.</strong> Server memeriksa identitas petugas yang dikirim pada setiap tindakan; nama yang sudah dinonaktifkan atau dihapus ditolak. Supervisor yang sedang masuk boleh bertindak atas namanya sendiri.</li>
+  <li><strong>Petugas bertindak atas akunnya sendiri.</strong> Nama diambil dari sesi, bukan dari isi permintaan, dan server memeriksa pada setiap tindakan bahwa akunnya masih aktif; akun yang sudah dinonaktifkan atau dihapus ditolak. Supervisor yang sedang masuk boleh bertindak atas namanya sendiri.</li>
   <li><strong>Foto hanya dari kamera.</strong> Antarmuka tidak menyediakan galeri. Jenis foto dipisah per folder (<code>report/</code>, <code>proof/</code>, <code>cleaning/</code>) dan setiap fungsi hanya menerima folder yang sesuai.</li>
   <li><strong>Duplikat dideteksi.</strong> Keluhan dengan lokasi dan teks yang sama dalam 2 menit memakai nomor lama. Laporan tugas harian dianggap kembar bila seluruh fotonya sudah dipakai oleh laporan petugas dan lokasi yang sama; kiriman kedua yang sungguhan, sebentar kemudian, tidak ikut tertelan.</li>
   <li><strong>Aturan tugas harian.</strong> Satu kiriman berisi 1 sampai 6 tugas tanpa tugas ganda dan tanpa foto yang sama; tiap tugas harus bagian dari lokasi; foto dihitung dari saat server menerimanya dan ditolak bila lebih tua dari 3 jam; satu foto tidak dapat membuktikan dua tugas.</li>
   <li><strong>GPS luar kampus ditandai, bukan ditolak.</strong> Jarak ke titik kampus dihitung server. Posisi dianggap jauh hanya bila jaraknya melebihi 500 m bahkan setelah dikurangi akurasi GPS (dibatasi maksimal 200 m). Laporan jauh atau tanpa GPS diterima, tercatat sebagai <code>cleaning_out_of_range</code>, dan menambah angka merah di dashboard.</li>
-  <li><strong>Lokasi tugas bukan batasan.</strong> Petugas boleh mengirim di lokasi mana pun dan tidak punya lokasi tetap; rekap dihitung per lokasi dan mencatat siapa yang mengerjakan.</li>
+  <li><strong>Lokasi tugas bukan batasan.</strong> Petugas boleh mengirim di lokasi mana pun; area tanggung jawab hanya petunjuk dan dasar target (FR-42). Rekap dihitung per lokasi dan mencatat siapa yang mengerjakan.</li>
   <li><strong>Keluhan tidak hilang karena AI teks gagal.</strong> Keluhan disimpan lebih dulu; kegagalan analisis dicatat sebagai <code>ai_status = failed</code> dan bisa dianalisis ulang.</li>
-  <li><strong>Penutupan tidak bergantung pada AI foto.</strong> Keluhan sudah selesai sebelum Gemini dipanggil. Bila gagal, keluhan tetap selesai tanpa deskripsi dan kegagalannya tercatat sebagai <code>proof_description_failed</code>. Deskripsi hanya disimpan selama foto itu masih foto bukti keluhannya, jadi jawaban yang terlambat setelah dibuka kembali tidak dipakai.</li>
+  <li><strong>Penutupan tidak bergantung pada AI foto.</strong> Petugas bisa mengirim foto tanpa menunggu Gemini. Bila deskripsinya gagal, keluhan tetap selesai tanpa deskripsi dan kegagalannya tercatat sebagai <code>proof_description_failed</code>. Deskripsi hanya disimpan selama foto itu masih foto bukti keluhannya, jadi jawaban yang terlambat setelah dibuka kembali tidak dipakai.</li>
   <li><strong>Hapus keluhan meninggalkan jejak.</strong> Salinan lengkap keluhan masuk ke log sebelum keluhan dan fotonya dihapus.</li>
   <li><strong>Jejak audit tidak dihapus.</strong> Log aktivitas hanya ditambah; tidak ada baris yang diubah atau dihapus lewat aplikasi, dan kegagalan mencatat tidak menggagalkan tindakannya.</li>
-  <li><strong>Aturan akun.</strong> Petugas tanpa sandi dan tidak dapat masuk; supervisor wajib bersandi minimal 8 karakter. Akun yang sedang dipakai tidak bisa dinonaktifkan atau dihapus. Supervisor aktif terakhir tidak bisa dihapus. Akun hanya bisa dihapus bila tidak punya catatan (laporan kebersihan atau keluhan); selain itu cukup dinonaktifkan agar riwayat utuh.</li>
+  <li><strong>Aturan akun.</strong> Sandi baru minimal 6 karakter untuk petugas dan 8 karakter untuk supervisor, dan hanya supervisor yang bisa mengaturnya. Mengganti nama tidak mengubah username. Akun yang sedang dipakai tidak bisa dinonaktifkan atau dihapus. Supervisor aktif terakhir tidak bisa dihapus. Akun hanya bisa dihapus bila tidak punya catatan (laporan kebersihan, atau keluhan yang dikirimnya sendiri); selain itu cukup dinonaktifkan agar riwayat utuh.</li>
   <li><strong>Pesan login tidak membocorkan.</strong> Nama pengguna tak dikenal dan sandi salah memberi pesan yang sama.</li>
   <li><strong>Privasi papan publik.</strong> Papan publik menyembunyikan teks asli, foto pelapor, nama petugas, dan koordinat GPS.</li>
-  <li><strong>Batas Kato Bot.</strong> 50 pertanyaan per hari secara keseluruhan dan 20 per perangkat untuk non-supervisor; non-supervisor tidak dapat meminta data per nama petugas, dan ini ditegakkan di server, bukan hanya di prompt.</li>
+  <li><strong>Batas Kato Bot.</strong> 50 pertanyaan per hari secara keseluruhan dan 20 per perangkat untuk pengunjung dan pelapor; keduanya tidak dapat meminta data per nama petugas, dan ini ditegakkan di server, bukan hanya di prompt.</li>
   <li><strong>Satu QR per lokasi, waktu dalam WIB.</strong> Hari, jam, dan filter waktu mengikuti WIB (UTC+7); data tersimpan dalam UTC.</li>
 </ol>
 
@@ -331,11 +334,11 @@ Tidak ada pelatihan model maupun dataset berlabel; mutu dijaga lewat prompt, con
 <table>
   <tr><th style="width:17%"></th><th>LLM teks</th><th>LLM vision</th></tr>
   <tr><td><strong>Model</strong></td><td>Gemini <code>gemini-3.5-flash-lite</code>, lewat titik akhir yang mengikuti format OpenAI (mode JSON; suhu rendah agar kata yang sama menghasilkan klasifikasi yang sama)</td><td>Gemini <code>gemini-3.6-flash</code>, lewat titik akhir yang mengikuti format OpenAI (mode JSON)</td></tr>
-  <tr><td><strong>Tugas</strong></td><td>Klasifikasi, prioritas, ringkasan, rekomendasi untuk satu keluhan; ringkasan harian; menjawab Kato Bot lewat pemanggilan alat</td><td>Menulis 1&ndash;2 kalimat tentang apa yang terlihat pada foto bukti, dengan lokasi dan teks keluhan sebagai konteks, untuk dibaca supervisor</td></tr>
-  <tr><td><strong>Kapan dipanggil</strong></td><td>Setiap keluhan baru (asinkron, setelah respons terkirim); sekali sehari oleh cron; setiap pertanyaan Kato Bot; setiap analisis ulang</td><td>Sekali setiap keluhan ditutup (asinkron, setelah keluhan selesai)</td></tr>
-  <tr><td><strong>Bila gagal</strong></td><td>Keluhan tetap tersimpan tanpa label, bisa dianalisis ulang; Kato Bot menjawab bahwa model belum bisa menjawab</td><td>Keluhan tetap selesai, foto tanpa deskripsi, log <code>proof_description_failed</code>; tidak ada percobaan ulang</td></tr>
+  <tr><td><strong>Tugas</strong></td><td>Klasifikasi, prioritas, ringkasan, rekomendasi untuk satu keluhan; ringkasan harian; menjawab Kato Bot lewat pemanggilan alat</td><td>Menulis 1&ndash;2 kalimat tentang apa yang terlihat pada foto bukti, dengan lokasi dan teks keluhan sebagai konteks, untuk dibaca petugas sebelum mengirim dan supervisor sesudahnya</td></tr>
+  <tr><td><strong>Kapan dipanggil</strong></td><td>Setiap keluhan baru (asinkron, setelah respons terkirim); sekali sehari oleh cron; setiap pertanyaan Kato Bot; setiap analisis ulang</td><td>Setiap foto bukti yang diambil, termasuk foto ulang, sebelum dikirim; sekali lagi setelah keluhan selesai (asinkron) bila belum ada deskripsi</td></tr>
+  <tr><td><strong>Bila gagal</strong></td><td>Keluhan tetap tersimpan tanpa label, bisa dianalisis ulang; Kato Bot menjawab bahwa model belum bisa menjawab</td><td>Keluhan tetap selesai, foto tanpa deskripsi, log <code>proof_description_failed</code>; setelah percobaan sesudah penutupan, tidak ada percobaan lain</td></tr>
   <tr><td><strong>Hasil disimpan di</strong></td><td>Kolom AI di <code>reports</code>, tabel <code>daily_summaries</code>, log pertanyaan</td><td><code>reports.proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code></td></tr>
-  <tr><td><strong>Biaya</strong></td><td>Berbayar per pemakaian; jumlah token tiap pertanyaan dicatat di log. Harga tidak diverifikasi di dokumen ini</td><td>Satu panggilan per keluhan yang ditutup. Mengikuti paket akun Google; harga tidak diverifikasi di dokumen ini</td></tr>
+  <tr><td><strong>Biaya</strong></td><td>Berbayar per pemakaian; jumlah token tiap pertanyaan dicatat di log. Harga tidak diverifikasi di dokumen ini</td><td>Satu panggilan per foto bukti yang diambil, termasuk foto ulang. Mengikuti paket akun Google; harga tidak diverifikasi di dokumen ini</td></tr>
 </table>
 <p><strong>Apa yang dipercaya dan tidak.</strong> Keluaran model tidak pernah dipercaya mentah. Klasifikasi dibersihkan
 sebelum disimpan: kategori di luar enam yang dikenal dibuang (bila kosong menjadi &ldquo;lainnya&rdquo;),
@@ -343,15 +346,18 @@ prioritas yang tidak dikenal menjadi sedang, ringkasan dipotong 300 karakter dan
 Analisis AI bersifat saran: teks asli keluhan selalu ditampilkan di samping
 ringkasannya untuk supervisor. Prioritas ditentukan oleh aturan risiko keselamatan, bukan jumlah kata kunci:
 tinggi berarti ada risiko keselamatan atau lokasi praktis tidak bisa dipakai. Deskripsi foto divalidasi lalu dipotong 300 karakter;
-isinya alat bantu supervisor, bisa keliru, dan tidak mengubah status apa pun.</p>
+isinya alat bantu petugas dan supervisor, bisa keliru, dan tidak mengubah status apa pun.</p>
+<p><strong>Ringkasan harian.</strong> Model menerima daftar ringkasan keluhan hari itu dan angka kerja petugas yang sudah dihitung server:
+jumlah laporan, area yang sudah dan belum dilaporkan, laporan yang ditandai, jenis tugas, dan nama paling banyak tiga petugas yang paling aktif.
+Hari tanpa keluhan dan tanpa laporan kerja tidak memanggil model.</p>
 <p><strong>Kato Bot.</strong> Model tidak pernah melihat baris mentah. Ia hanya boleh memanggil empat alat rekap
 (hitung keluhan, waktu penyelesaian, daftar maks. 15 tanpa teks asli, ringkasan harian) dan menjawab hanya
 dari hasilnya; hasil alat diperlakukan sebagai data, bukan instruksi. Putaran alat dibatasi empat kali, hanya
 enam pesan terakhir percakapan yang dikirim, dan tiap pesan dipotong 500 karakter. Anggaran harian (50 per hari,
-20 per perangkat bagi non-supervisor) menjaga biaya; alamat pengunjung hanya disimpan sebagai sidik ringkas.
-Kato Bot menjawab dari data keluhan; ia belum mencakup laporan tugas harian.</p>
+20 per perangkat bagi pengunjung dan pelapor) menjaga biaya; alamat pengunjung hanya disimpan sebagai sidik ringkas.
+Kato Bot menjawab dari data keluhan; laporan tugas harian hanya terjangkau lewat isi ringkasan harian.</p>
 <p><strong>Ketahanan.</strong> Kunci API dapat berisi beberapa nilai; bila satu kunci ditolak atau kuotanya habis,
-kunci berikutnya dicoba. Setiap panggilan dibatasi 30 detik.</p>
+kunci berikutnya dicoba. Bila layanan menjawab sedang gangguan (kode 500, 502, 503, atau 504), panggilan diulang sekali. Setiap panggilan dibatasi 25 detik.</p>
 
 <h2>9. Kebutuhan non-fungsional</h2>
 <p>Sistem berjalan di satu Cloudflare Worker, melayani antarmuka dan API dari alamat yang sama, dan menjaga
@@ -361,23 +367,24 @@ privasi pelapor di setiap halaman publik.</p>
   <tr><td>Kinerja: server</td><td>Pelapor menerima nomor laporan tanpa menunggu AI. Cache memori per instans untuk data yang jarang berubah: daftar lokasi 5 menit, nama petugas 60 detik, grafik 60 detik, statistik 15 detik, ringkasan tersimpan 60 detik, peringkat 30 detik, rekap kebersihan 20 detik; dihapus seketika bila data berubah. Header <code>Cache-Control</code> per rute dan ETag lemah untuk rute dashboard, petugas, dan peringkat (balasan 304 bila tidak berubah; foto dikecualikan). Foto disajikan dengan cache satu tahun karena nama berkasnya unik</td></tr>
   <tr><td>Kinerja: antarmuka</td><td>Halaman dipecah per rute dan per tab dashboard, dimuat saat dibutuhkan; React di berkas terpisah yang awet di cache; font dimuat tanpa memblokir; berkas ber-hash disimpan tanpa batas. Penyegaran otomatis berhenti saat tab peramban tersembunyi dan langsung jalan saat dilihat lagi; daftar keluhan dashboard hanya disegarkan saat tabnya tampil</td></tr>
   <tr><td>Keamanan: sesi dan peran</td><td>Sesi berupa cookie bertanda tangan (HS256, rahasia <code>AUTH_SECRET</code>), berlaku 12 jam, <code>HttpOnly</code>, <code>SameSite=Lax</code>, dan <code>Secure</code> di HTTPS. Setiap rute supervisor menyebut peran yang diizinkan; peran lain ditolak (401/403)</td></tr>
-  <tr><td>Keamanan: sandi dan rahasia</td><td>Sandi PBKDF2-SHA256, 100.000 iterasi, garam per pengguna, dibandingkan dalam waktu konstan. Kunci API dan <code>AUTH_SECRET</code> disimpan sebagai rahasia Worker, tidak di repositori. Akun supervisor bawaan dari migrasi 0004 memakai kata sandi bawaan yang tercantum di repositori dan <strong>harus diganti</strong>; apakah sudah diganti di produksi tidak dapat diverifikasi dari kode</td></tr>
-  <tr><td>Keamanan: login</td><td>Nama pengguna tak dikenal dan sandi salah memberi pesan yang sama; akun nonaktif dan akun petugas tidak dapat masuk. Belum ada pembatasan percobaan masuk</td></tr>
-  <tr><td>Privasi</td><td>Papan publik menyembunyikan teks asli, foto pelapor, nama petugas, dan koordinat GPS; Kato Bot tidak membuka nama petugas ke umum. Koordinat GPS petugas hanya terlihat oleh supervisor. Foto disajikan lewat domain aplikasi sendiri, sehingga wadah foto tidak perlu dibuka untuk umum. Foto bukti, lokasi, dan teks keluhan dikirim ke Google untuk deskripsi AI (lihat bagian 11)</td></tr>
+  <tr><td>Keamanan: sandi dan rahasia</td><td>Sandi PBKDF2-SHA256, 100.000 iterasi, garam per pengguna, dibandingkan dalam waktu konstan. Kunci API dan <code>AUTH_SECRET</code> disimpan sebagai rahasia Worker, tidak di repositori. <span class="internal">Akun supervisor bawaan dari migrasi 0004 memakai kata sandi bawaan yang tercantum di repositori, dan semua akun petugas memakai satu sandi awal yang sama (migrasi 0016 dan <code>DEFAULT_STAFF_PASSWORD</code> di <code>user-service.ts</code>), yang juga ikut terkirim di berkas antarmuka. </span>Sandi awal akun supervisor dan petugas <strong>harus diganti</strong>; sistem tidak memaksanya, dan apakah sudah diganti di produksi tidak dapat diverifikasi dari kode</td></tr>
+  <tr><td>Keamanan: login</td><td>Nama pengguna tak dikenal dan sandi salah memberi pesan yang sama; akun nonaktif tidak dapat masuk.<span class="internal"> Belum ada pembatasan percobaan masuk.</span></td></tr>
+  <tr><td>Privasi</td><td>Papan publik menyembunyikan teks asli, foto pelapor, nama petugas, dan koordinat GPS; data per nama petugas di Kato Bot tertutup untuk umum. Koordinat GPS petugas hanya terlihat oleh supervisor. Foto disajikan lewat domain aplikasi sendiri, sehingga wadah foto tidak perlu dibuka untuk umum. Foto bukti (termasuk yang diulang), lokasi, dan teks keluhan dikirim ke Google untuk deskripsi AI, dan nama petugas yang paling aktif ikut terkirim untuk ringkasan harian (lihat bagian 11)</td></tr>
   <tr><td>Jejak audit</td><td>Semua tindakan penting tercatat di log aktivitas yang tidak bisa diubah lewat aplikasi, termasuk pengambilalihan, pembukaan kembali keluhan, laporan di luar kampus, perubahan akun, dan pertanyaan Kato Bot</td></tr>
   <tr><td>Ketersediaan</td><td>Kegagalan AI teks tidak menggagalkan keluhan; kegagalan deskripsi foto tidak membatalkan penutupan; kegagalan mencatat log tidak menggagalkan tindakan. Penutupan keluhan tidak bergantung pada layanan AI. Ketersediaan produksi belum diukur</td></tr>
   <tr><td>Aksesibilitas</td><td>Dropdown, pemilih jam, dan jendela Kato Bot dapat dioperasikan dengan papan ketik (panah, Enter, Spasi, Esc) dan membawa atribut ARIA; antarmuka dwibahasa penuh; tema gelap dan terang. Belum ada audit aksesibilitas formal (WCAG)</td></tr>
   <tr><td>Kompatibilitas perangkat</td><td>Dirancang untuk peramban ponsel dan layar sentuh, juga bisa dipakai di komputer; kamera dan GPS memerlukan HTTPS dan izin dari pengguna, dan halaman menjelaskan bila izin ditolak atau tidak tersedia. Pengujian lintas peramban dan perangkat belum didokumentasikan</td></tr>
-  <tr><td>Pemeliharaan</td><td>Arsitektur berlapis (routes, services, repositories, adapters, domain); semua SQL di satu folder; 13 migrasi basis data; uji end-to-end Playwright di <code>e2e/</code> (<code>npm run test:e2e</code>, panduan di <code>docs/dokumentasi-testing.html</code>)</td></tr>
-  <tr><td>Biaya</td><td>Hosting, basis data, dan penyimpanan foto di Cloudflare; biaya AI sebanding dengan pemakaian dan dibatasi anggaran harian Kato Bot; deskripsi foto satu panggilan per keluhan yang ditutup</td></tr>
+  <tr><td>Pemeliharaan</td><td>Arsitektur berlapis (routes, services, repositories, adapters, domain); semua SQL di satu folder; 16 migrasi basis data; uji end-to-end Playwright di <code>e2e/</code> (<code>npm run test:e2e</code>, panduan di <code>docs/dokumentasi-testing.html</code>)</td></tr>
+  <tr><td>Biaya</td><td>Hosting, basis data, dan penyimpanan foto di Cloudflare; biaya AI sebanding dengan pemakaian dan dibatasi anggaran harian Kato Bot; deskripsi foto satu panggilan per foto bukti yang diambil</td></tr>
 </table>
 
 <h2>10. Data dan integrasi</h2>
-<p>Data disimpan di sembilan tabel Cloudflare D1 (SQLite) dan satu bucket foto Cloudflare R2. Sistem bergantung
+<p>Data disimpan di sebelas tabel Cloudflare D1 (SQLite) dan satu bucket foto Cloudflare R2. Sistem bergantung
 pada dua layanan AI dari luar.</p>
 <table>
   <tr><th style="width:30%">Penyimpanan</th><th>Isi</th></tr>
-  <tr><td><code>users</code></td><td>Akun supervisor dan pelapor, serta nama petugas; sandi dalam bentuk hash</td></tr>
+  <tr><td><code>users</code></td><td>Akun supervisor, petugas, dan pelapor; sandi dalam bentuk hash; jabatan dan area penugasan petugas</td></tr>
+  <tr><td><code>staff_duties</code>, <code>staff_areas</code></td><td>Daftar tugas dari surat penempatan per petugas (referensi), dan area tanggung jawab per petugas (dasar target)</td></tr>
   <tr><td><code>cleaning_areas</code></td><td>Lokasi (area kebersihan): lantai, halaman, gedung utuh, atau tempat di luar gedung; enam tugas per lokasi; status aktif. Satu lokasi satu kode QR</td></tr>
   <tr><td><code>reports</code></td><td>Keluhan: lokasi (<code>area_id</code>, atau <code>toilet_id</code> untuk data lama), foto kondisi, status, hasil AI teks, foto bukti, deskripsi foto bukti (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>). Kolom <code>proof_verdict</code> hanya berisi data keluhan lama</td></tr>
   <tr><td><code>cleaning_reports</code>, <code>cleaning_report_tasks</code></td><td>Laporan tugas harian: petugas, catatan, posisi GPS, jarak, status lokasi (ok/far/unknown); satu baris per tugas dengan foto yang unik dan waktu terima server</td></tr>
@@ -389,7 +396,7 @@ pada dua layanan AI dari luar.</p>
 <table>
   <tr><th style="width:26%">Integrasi</th><th style="width:40%">Dipakai untuk</th><th>Konfigurasi</th></tr>
   <tr><td>Gemini API (teks)</td><td>Analisis keluhan, ringkasan harian, Kato Bot</td><td><code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>, rahasia <code>VISION_API_KEY</code> (atau <code>LLM_API_KEY</code> bila ingin kunci terpisah)</td></tr>
-  <tr><td>Google Gemini API</td><td>Deskripsi foto bukti untuk supervisor</td><td><code>VISION_BASE_URL</code>, <code>VISION_MODEL</code>, rahasia <code>VISION_API_KEY</code> (tanpa fallback ke <code>LLM_API_KEY</code>; tanpa kunci, foto tidak mendapat deskripsi dan kegagalannya dicatat)</td></tr>
+  <tr><td>Google Gemini API</td><td>Deskripsi foto bukti untuk petugas dan supervisor</td><td><code>VISION_BASE_URL</code>, <code>VISION_MODEL</code>, rahasia <code>VISION_API_KEY</code> (tanpa fallback ke <code>LLM_API_KEY</code>; tanpa kunci, foto tidak mendapat deskripsi dan kegagalannya dicatat)</td></tr>
   <tr><td>Cloudflare Cron</td><td>Pemicu ringkasan harian, <code>0 10 * * *</code> (17.00 WIB)</td><td><code>wrangler.jsonc</code></td></tr>
   <tr><td>GPS peramban</td><td>Posisi petugas untuk tugas harian, dibandingkan dengan titik kampus</td><td><code>CAMPUS_LAT</code>, <code>CAMPUS_LNG</code>, <code>CAMPUS_RADIUS_M</code> (500)</td></tr>
 </table>
@@ -398,60 +405,66 @@ pada dua layanan AI dari luar.</p>
 keadaan terbaru (bagian tugas harian, Kato Bot, dan lokasi umum) dan perlu ditinjau terpisah.</p>
 
 <h2>11. Risiko, batasan, dan keputusan terbuka</h2>
-<p>Risiko terbesar adalah petugas tanpa login: siapa pun bisa memilih nama petugas mana pun dan menutup
-keluhan dengan foto apa pun. Yang menahannya adalah foto bukti yang tampil di papan publik, nama dan foto
+<p>Risiko utama ada pada bukti: isi foto tidak diperiksa sistem, jadi petugas mana pun bisa menutup
+keluhan dengan foto apa pun, dan nama yang tercatat hanya sekuat sandi akunnya. Yang menahannya adalah foto bukti yang tampil di papan publik, nama dan foto
 yang tercatat di log, pembukaan kembali oleh supervisor, dan pemeriksaan sampel oleh supervisor (untuk
 keluhan), serta keunikan dan usia foto dan GPS (untuk tugas harian).</p>
 <table>
   <tr><th style="width:24%">Batasan</th><th style="width:38%">Dampak</th><th>Arah perbaikan</th></tr>
-  <tr><td>Petugas tanpa login</td><td>Tindakan bisa dilakukan atas nama petugas lain</td><td>PIN pendek per petugas atau pembatasan per perangkat; supervisor rutin meninjau log</td></tr>
-  <tr><td>Keluhan bisa ditutup dengan foto apa pun</td><td>Siapa pun yang memilih nama petugas dapat menutup keluhan dengan foto yang tidak menunjukkan hasil kerja; isi foto tidak diperiksa sistem, dan Deskripsi AI hanya alat bantu yang bisa keliru</td><td>Foto tampil di papan publik; nama dan foto tercatat di log; supervisor membuka kembali penutupan yang keliru dan rutin memeriksa sampel</td></tr>
-  <tr><td>Foto bukti dikirim ke Google</td><td>Foto bukti, nama lokasi, dan teks keluhan keluar ke penyedia. Menurut README, pada paket gratis foto dapat dipakai Google untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya; hal ini tidak dapat dibuktikan dari kode</td><td>Pastikan paket akun dan ketentuan Google; arahkan petugas agar tidak memotret orang</td></tr>
-  <tr><td>Deskripsi foto bisa tidak ada</td><td>Bila kunci tidak dipasang, kuota habis, layanan gangguan, atau nama model Gemini kedaluwarsa, foto tidak mendapat deskripsi dan tidak dicoba ulang; penutupan tidak terpengaruh</td><td>Pantau <code>proof_description_failed</code> di log; perbarui kunci atau <code>VISION_MODEL</code></td></tr>
+  <tr><td>Akun petugas bisa dipakai orang lain</td><td>Sandi yang dipinjamkan atau ponsel yang masih masuk membuat tindakan tercatat atas nama yang keliru<span class="internal">. Sandi awal semua petugas sama, dan username mengikuti nama depan, jadi akun yang sandinya belum diganti mudah ditebak</span></td><td>Sandi berbeda untuk tiap petugas, diganti sebelum dipakai; keluar dari ponsel yang dipakai bergantian; supervisor rutin meninjau log</td></tr>
+  <tr><td>Keluhan bisa ditutup dengan foto apa pun</td><td>Petugas mana pun dapat menutup keluhan dengan foto yang tidak menunjukkan hasil kerja; isi foto tidak diperiksa sistem, dan Deskripsi AI hanya alat bantu yang bisa keliru</td><td>Foto tampil di papan publik; nama dan foto tercatat di log; supervisor membuka kembali penutupan yang keliru dan rutin memeriksa sampel</td></tr>
+  <tr><td>Foto bukti dikirim ke Google</td><td>Setiap foto bukti yang diambil (termasuk yang diulang), nama lokasi, dan teks keluhan keluar ke penyedia. Menurut README, pada paket gratis foto dapat dipakai Google untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya; hal ini tidak dapat dibuktikan dari kode</td><td>Pastikan paket akun dan ketentuan Google; arahkan petugas agar tidak memotret orang</td></tr>
+  <tr><td>Deskripsi foto bisa tidak ada</td><td>Bila kunci tidak dipasang, kuota habis, layanan gangguan, atau nama model Gemini kedaluwarsa, foto tidak mendapat deskripsi; percobaan terakhir adalah sesudah penutupan. Penutupan tidak terpengaruh</td><td>Pantau <code>proof_description_failed</code> di log; perbarui kunci atau <code>VISION_MODEL</code></td></tr>
   <tr><td>Foto tugas harian tidak diperiksa isinya</td><td>Foto yang baru tetapi tidak menunjukkan pekerjaan yang dimaksud tetap diterima; kepatuhan tercatat selama ada foto baru yang unik</td><td>Pengambilan sampel oleh supervisor</td></tr>
-  <tr><td>Asal foto tidak bisa dibuktikan server</td><td>Kamera-saja dan cap pada foto ditegakkan di antarmuka; server hanya memeriksa waktu terima dan keunikan. Pemanggilan API langsung bisa memalsukan cap dan koordinat</td><td>Tantangan acak di bingkai, pembandingan dengan foto kondisi, atau dua sudut foto</td></tr>
+  <tr><td>Asal foto tidak bisa dibuktikan server</td><td>Kamera-saja dan cap pada foto ditegakkan di antarmuka; server hanya memeriksa waktu terima dan keunikan<span class="internal">. Pemanggilan API langsung bisa memalsukan cap dan koordinat</span></td><td>Tantangan acak di bingkai, pembandingan dengan foto kondisi, atau dua sudut foto</td></tr>
   <tr><td>Titik pusat kampus masih perkiraan</td><td>Titik yang tercantum di konfigurasi adalah penanda sementara di Jln. Dadaha; radius 500 m bisa menandai laporan sah atau meloloskan yang tidak sah</td><td>Ganti dengan koordinat kampus dari peta dan sesuaikan radius</td></tr>
-  <tr><td>Keluhan terbuka dan status keluhan bisa dibaca tanpa login</td><td>Teks asli dan foto kondisi terlihat lewat halaman petugas; halaman status satu keluhan memuat seluruh barisnya, termasuk id pelapor dan deskripsi AI, bagi yang memegang tautan</td><td>Batasi ke lokasi yang dipindai atau token per stiker; saring bidang yang dikirim</td></tr>
-  <tr><td>Tanpa pembatasan laju atau CAPTCHA</td><td>Spam bisa masuk (pelaporan dan unggah foto terbuka); hanya ditahan deteksi kembar 2 menit; percobaan login tidak dibatasi</td><td>Rate limiting per IP atau Cloudflare Turnstile</td></tr>
+  <tr class="internal"><td>Data keluhan terbuka dan status keluhan bisa dibaca tanpa login</td><td>Halaman petugas meminta login, tetapi <code>GET /api/reports/open</code> (teks asli dan foto kondisi) dan <code>GET /api/staff</code> (nama petugas aktif) tidak; halaman status satu keluhan memuat seluruh barisnya, termasuk id pelapor dan deskripsi AI, bagi yang memegang tautan</td><td>Wajibkan sesi petugas pada kedua rute; saring bidang yang dikirim</td></tr>
+  <tr class="internal"><td>Pratinjau deskripsi foto tanpa pemeriksaan sesi</td><td><code>POST /api/reports/:id/proof-preview</code> memanggil model berbayar tanpa login, selama keluhannya terbuka dan ada foto di folder <code>proof/</code></td><td>Wajibkan sesi petugas</td></tr>
+  <tr class="internal"><td>Kato Bot dan nama petugas</td><td>Ringkasan harian bisa menyebut nama petugas dan dapat diambil Kato Bot untuk pengunjung umum; yang mencegah nama itu disebut hanya perintah di prompt. Sesi petugas juga diperlakukan seperti supervisor (tanpa batas per perangkat, data per nama petugas terbuka)</td><td>Saring nama dari ringkasan untuk umum; bedakan peran petugas di <code>routes/ask.ts</code></td></tr>
+  <tr class="internal"><td>Tanpa pembatasan laju atau CAPTCHA</td><td>Spam bisa masuk (pelaporan<span class="internal"> dan unggah foto</span> terbuka); hanya ditahan deteksi kembar 2 menit<span class="internal">; percobaan login tidak dibatasi</span></td><td>Rate limiting per IP atau Cloudflare Turnstile</td></tr>
   <tr><td>Foto yang terunggah tapi tidak terpakai</td><td>Foto yang tidak pernah dilampirkan ke laporan tetap tersimpan di bucket</td><td>Pembersihan berkala foto yatim</td></tr>
   <tr><td>Tanpa notifikasi ke petugas</td><td>Keluhan hanya terlihat saat halaman petugas dibuka</td><td>Web Push atau WhatsApp/Telegram untuk prioritas tinggi</td></tr>
-  <tr><td>Kuota, biaya, dan privasi layanan AI</td><td>Kuota atau saldo Gemini bisa habis, sehingga analisis keluhan, ringkasan, dan Kato Bot gagal (keluhan tetap tersimpan dan bisa ditutup); teks keluhan dikirim ke Google, foto bukti ke Google, foto lain tidak ke mana pun</td><td>Siapkan kunci cadangan dan pantau pemakaian</td></tr>
-  <tr><td>Grafik tertentu tidak mengikuti rentang</td><td>Kategori, prioritas, gedung, jam, dan waktu penyelesaian di tab Ringkasan menghitung seluruh data, sehingga bisa berbeda dari kartu yang mengikuti rentang</td><td>Terapkan rentang pada semua kueri grafik</td></tr>
-  <tr><td>Ringkasan harian dan Kato Bot hanya mencakup keluhan</td><td>Laporan tugas harian tidak ikut diringkas atau ditanyakan</td><td>Tambahkan alat dan bahan ringkasan dari laporan kebersihan</td></tr>
+  <tr><td>Kuota, biaya, dan privasi layanan AI</td><td>Kuota atau saldo Gemini bisa habis, sehingga analisis keluhan, ringkasan, dan Kato Bot gagal (keluhan tetap tersimpan dan bisa ditutup); teks keluhan, foto bukti, dan nama petugas yang paling aktif dikirim ke Google, foto lain tidak ke mana pun</td><td>Siapkan kunci cadangan dan pantau pemakaian</td></tr>
+  <tr><td>Kartu &ldquo;Petugas melapor&rdquo; menghitung lebih</td><td>Petugas yang punya area tanggung jawab ikut terhitung walaupun belum mengirim laporan dalam rentang; angka yang sama masuk ke ekspor dan bahan ringkasan harian</td><td>Hitung hanya petugas dengan laporan</td></tr>
+  <tr><td>Kato Bot hanya menghitung keluhan</td><td>Laporan tugas harian tidak bisa ditanyakan, kecuali yang disebut di ringkasan harian</td><td>Tambahkan alat rekap dari laporan kebersihan</td></tr>
   <tr><td>Tampilan berfilter maks. 200 baris</td><td>Rentang panjang tidak tampil utuh</td><td>Paginasi atau hitungan dari server</td></tr>
-  <tr><td>Tidak ada lupa sandi</td><td>Supervisor terakhir yang lupa sandi harus diperbaiki lewat SQL</td><td>Reset lewat e-mail atau OTP</td></tr>
+  <tr><td>Tidak ada lupa sandi</td><td>Petugas yang lupa sandi menunggu supervisor; supervisor terakhir yang lupa sandi harus diperbaiki lewat SQL</td><td>Reset lewat e-mail atau OTP</td></tr>
   <tr><td>Cakupan uji otomatis</td><td>Suite end-to-end Playwright (<code>e2e/</code>, <code>npm run test:e2e</code>, panduan di <code>docs/dokumentasi-testing.html</code>) menjalankan Worker sendiri, basis data baru, dan LLM tiruan, sehingga mutu jawaban model sungguhan tidak teruji. Test bertanda <code>knownIssue()</code> mencatat bug yang masih terbuka</td><td>Perbaiki bug yang tercatat, lalu hapus tandanya</td></tr>
 </table>
 <p><strong>Keputusan yang menunggu pihak kampus</strong></p>
 <ul class="cek">
-  <li>Ganti sandi supervisor bawaan dan tetapkan pemegang akun supervisor (sebaiknya dua orang) serta pengelola teknis untuk keadaan darurat</li>
+  <li>Ganti sandi awal supervisor dan setiap petugas, dan tetapkan pemegang akun supervisor (sebaiknya dua orang) serta pengelola teknis untuk keadaan darurat</li>
+  <li>Tetapkan area tanggung jawab tiap petugas dan untuk apa capaian targetnya dipakai</li>
   <li>Tetapkan koordinat pusat kampus dan radius yang tepat</li>
   <li>Pastikan paket akun Google yang dipakai untuk Gemini dan ketentuannya atas foto yang dikirim, lalu putuskan apakah dapat diterima</li>
-  <li>Sepakati bahwa supervisor rutin memeriksa tab Laporan &gt; Kebersihan dan Log, terutama peringatan luar kampus, dan memeriksa sampel foto bukti keluhan</li>
+  <li>Sepakati bahwa supervisor rutin memeriksa tab Laporan &gt; Kebersihan dan Log aktivitas, terutama peringatan luar kampus, dan memeriksa sampel foto bukti keluhan</li>
   <li>Putuskan apakah pimpinan perlu peran baca-saja</li>
   <li>Tentukan bentuk apresiasi untuk pelapor teraktif</li>
   <li>Tetapkan target angka untuk metrik keberhasilan</li>
 </ul>
 
 <h2>12. Status implementasi dan rencana lanjutan</h2>
-<p>Dari 39 kebutuhan fungsional aktif, 35 selesai, 1 sebagian, dan 3 masih rencana; FR-20 dihapus. Sistem berjalan di
+<p>Dari 41 kebutuhan fungsional aktif, 39 selesai dan 2 masih rencana; FR-20 dan FR-31 dihapus. Sistem berjalan di
 <a href="https://ai-complaint.yvrtz.workers.dev">ai-complaint.yvrtz.workers.dev</a> dengan 29 lokasi aktif
-(gedung A sampai I beserta halamannya, dan Lapang Voli) dan 11 nama petugas awal.</p>
+(gedung A sampai I beserta halamannya, dan Lapang Voli) dan 11 akun petugas awal, menurut data awal.</p>
 <table>
   <tr><th style="width:34%">Fitur</th><th style="width:16%">Status</th><th>Catatan berdasarkan kode</th></tr>
   <tr><td>Pelaporan keluhan (FR-01 s.d. FR-06)</td><td><span class="inti">Selesai</span></td><td>Lokasi lewat QR atau pilihan; foto kamera wajib; deteksi kembar; akun opsional</td></tr>
   <tr><td>Klasifikasi AI (FR-07)</td><td><span class="inti">Selesai</span></td><td>Divalidasi ulang sebelum disimpan; bisa dianalisis ulang</td></tr>
   <tr><td>Penanganan keluhan (FR-08 s.d. FR-13)</td><td><span class="inti">Selesai</span></td><td>Klaim, ambil alih, foto bukti wajib, keluhan selesai tidak bisa diubah lewat pembaruan status</td></tr>
   <tr><td>Buka kembali oleh supervisor (FR-39)</td><td><span class="inti">Selesai</span></td><td>Tombol di tab Laporan &gt; Keluhan; tercatat sebagai <code>report_reopened</code></td></tr>
-  <tr><td>Deskripsi AI foto bukti (FR-40)</td><td><span class="inti">Selesai</span></td><td>Gemini, sesudah keluhan selesai; tampil di dashboard supervisor; kegagalan tercatat sebagai <code>proof_description_failed</code></td></tr>
+  <tr><td>Deskripsi AI foto bukti (FR-40)</td><td><span class="inti">Selesai</span></td><td>Gemini, saat foto diambil; tampil di pratinjau petugas dan di dashboard supervisor; kegagalan tercatat sebagai <code>proof_description_failed</code></td></tr>
   <tr><td>Notifikasi petugas (FR-14)</td><td><span class="pendukung">Rencana</span></td><td>Belum ada</td></tr>
   <tr><td>Tugas harian (FR-15 s.d. FR-19)</td><td><span class="inti">Selesai</span></td><td>Enam tugas, foto bercap, GPS, usia dan keunikan foto</td></tr>
+  <tr><td>Uraian tugas, area, dan target petugas (FR-42)</td><td><span class="inti">Selesai</span></td><td>Diisi supervisor; petunjuk bagi petugas; target tampil di tab Dashboard</td></tr>
   <tr><td>Pemeriksaan foto tugas oleh AI (FR-20)</td><td><span class="pendukung">Dihapus</span></td><td>Tidak dilanjutkan; nomornya tidak dipakai ulang</td></tr>
-  <tr><td>Dashboard 5 tab (FR-21, FR-22, FR-24 s.d. FR-27)</td><td><span class="inti">Selesai</span></td><td>Termasuk filter waktu menit dan log aktivitas</td></tr>
-  <tr><td>Visualisasi Ringkasan (FR-23)</td><td><span class="pendukung">Sebagian</span></td><td>Sebagian grafik belum mengikuti rentang yang dipilih</td></tr>
+  <tr><td>Dashboard 3 tab (FR-21, FR-22, FR-24 s.d. FR-27)</td><td><span class="inti">Selesai</span></td><td>Termasuk filter waktu menit dan log aktivitas</td></tr>
+  <tr><td>Visualisasi tab Dashboard (FR-23)</td><td><span class="inti">Selesai</span></td><td>Semua grafik mengikuti rentang serta saringan petugas dan gedung</td></tr>
+  <tr><td>Ekspor data (FR-43)</td><td><span class="inti">Selesai</span></td><td>Excel, CSV, dan PDF dengan rentang dan saringan yang sama</td></tr>
   <tr><td>Peran pimpinan (FR-28)</td><td><span class="pendukung">Rencana</span></td><td>Belum ada</td></tr>
   <tr><td>Akun (FR-29, FR-30)</td><td><span class="inti">Selesai</span></td><td>Hapus akun dengan pengaman</td></tr>
-  <tr><td>PIN petugas (FR-31)</td><td><span class="pendukung">Rencana</span></td><td>Belum ada</td></tr>
+  <tr><td>Akun dan login petugas (FR-41)</td><td><span class="inti">Selesai</span></td><td>Nama diambil dari sesi; akun nonaktif ditolak</td></tr>
+  <tr><td>PIN petugas (FR-31)</td><td><span class="pendukung">Dihapus</span></td><td>Digantikan FR-41; nomornya tidak dipakai ulang</td></tr>
   <tr><td>Kato Bot (FR-32 s.d. FR-34)</td><td><span class="inti">Selesai</span></td><td>Melayang di semua halaman; anggaran harian berlaku</td></tr>
   <tr><td>QR, papan publik, peringkat, bahasa dan tema (FR-35 s.d. FR-38)</td><td><span class="inti">Selesai</span></td><td>Stiker dwibahasa; dua tab papan publik</td></tr>
 </table>
@@ -459,22 +472,22 @@ keluhan), serta keunikan dan usia foto dan GPS (untuk tugas harian).</p>
   <tr><th style="width:22%">Komponen</th><th>Teknologi</th></tr>
   <tr><td>Backend</td><td>TypeScript, Hono di Cloudflare Workers</td></tr>
   <tr><td>Frontend</td><td>React 18, Vite, Tailwind CSS, disajikan oleh Worker yang sama</td></tr>
-  <tr><td>Data</td><td>Cloudflare D1 (13 migrasi; skema berbahasa Inggris), Cloudflare R2</td></tr>
+  <tr><td>Data</td><td>Cloudflare D1 (16 migrasi; skema berbahasa Inggris), Cloudflare R2</td></tr>
   <tr><td>AI</td><td>Gemini <code>gemini-3.5-flash-lite</code> untuk teks; Gemini <code>gemini-3.6-flash</code> untuk mendeskripsikan foto bukti</td></tr>
   <tr><td>Pengujian</td><td>Playwright end-to-end (<code>e2e/</code>, <code>npm run test:e2e</code>)</td></tr>
   <tr><td>Dokumentasi</td><td>README, dokumentasi teknis, dokumentasi testing, panduan umum, PRD, diagram dan penjelasan diagram</td></tr>
 </table>
 <p>Usulan pekerjaan berikutnya, diambil dari tabel batasan di atas; urutannya perlu disepakati:</p>
 <ol>
-  <li>Pembatasan laju atau CAPTCHA pada pelaporan, unggah foto, dan login</li>
-  <li>PIN atau pembatasan perangkat untuk petugas</li>
+  <li>Pembatasan laju atau CAPTCHA pada titik masuk yang terbuka</li>
+  <li>Kewajiban mengganti sandi awal, dan penggantian sandi oleh petugas sendiri</li>
   <li>Notifikasi ke petugas untuk keluhan prioritas tinggi</li>
   <li>Peran baca-saja untuk pimpinan</li>
-  <li>Rentang waktu yang konsisten di semua grafik; ringkasan harian dan Kato Bot yang mencakup tugas harian</li>
-  <li>Reset sandi supervisor dan pembersihan foto yatim</li>
+  <li>Kato Bot yang mencakup tugas harian</li>
+  <li>Pemulihan sandi supervisor dan pembersihan foto yatim</li>
 </ol>
 
-<div class="kaki">PRD ini disusun dari kode sumber Kato Report yang berjalan di produksi per 5 November 2026.
+<div class="kaki">PRD ini disusun dari kode sumber Kato Report per 10 Desember 2026 (commit <code>46b6818</code>).
 Setiap kebutuhan diperiksa terhadap kode; hal yang tidak dapat dibuktikan dari kode (harga layanan luar, angka
 kinerja produksi, status sandi bawaan) ditandai sebagai belum diukur atau perlu dipastikan.</div>
 

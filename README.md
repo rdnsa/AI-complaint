@@ -21,8 +21,16 @@ QR or picked location  →  describe the problem  →  LLM analysis
 
 Live: <https://ai-complaint.yvrtz.workers.dev>
 
-Three longer documents live in [`docs/`](docs/), each as HTML and PDF
-(`npm run docs` re-renders the PDFs with headless Chrome):
+Documentation: <https://ai-complaint.yvrtz.workers.dev/docs/> (Indonesian): product
+requirements, BPMN, DFD, UML, technical reference, user guide, tests, manual
+test cases, and the demo video, each with a download.
+
+That page is built from the sources in [`docs/`](docs/). After editing one, run
+`npm run docs` and commit the result: it re-renders the PDFs, then
+`docs/index.html` and `docs/pdf/`, which every build copies to `/docs`. The page
+is public, so anything marked `class="internal"` in a source stays off it.
+
+The sources, each as HTML and PDF:
 
 - [`dokumentasi-teknis`](docs/dokumentasi-teknis.pdf) — the full technical
   reference (Indonesian): schema per column, every endpoint with request and
@@ -34,6 +42,9 @@ Three longer documents live in [`docs/`](docs/), each as HTML and PDF
 - [`dokumentasi-testing`](docs/dokumentasi-testing.pdf) — the automated tests
   (Indonesian): how to run and read them, how the isolated environment works,
   coverage against the manual test cases, open bugs, and how to add a test.
+- [`prd`](docs/prd.pdf) and [`penjelasan-diagram`](docs/penjelasan-diagram.pdf):
+  the requirements, and every diagram explained for readers without a technical
+  background.
 
 One QR code represents one **location** (a cleaning area, `cleaning_areas`): a
 floor of a building, a building's yard, a whole building, or a place like
@@ -80,14 +91,14 @@ both through the `location_info` view.
   Halaman** — a floor, the building's yard, or the whole building/area
 - Two kinds of staff work, as two tabs on the staff page:
   - **Keluhan** (complaints): every open complaint is listed with no location
-    picked (Gedung/Lantai are only filters). Staff are asked for their name
-    when they act, not before: "Saya kerjakan sekarang" claims a complaint,
-    "Sudah selesai" asks who finished and opens the camera. A claim is not a
+    picked (Gedung/Lantai are only filters). The signed-in account is the one
+    acting: "Saya kerjakan sekarang" claims a complaint, "Sudah selesai" opens
+    the camera for the proof photo. A claim is not a
     lock: until a proof photo closes the report another staff member may take
     it over, and the handover is logged ("X took over … from Y"). A resolved
     report cannot be changed by staff (`409`), only reopened by a supervisor
-  - **Tugas harian** (daily tasks, `/staff` or `/clean/<area>`): pick a name
-    and a location, then six tasks, the same everywhere — sweep & mop, wipe the
+  - **Tugas harian** (daily tasks, `/staff` or `/clean/<area>`): pick a
+    location, then six tasks, the same everywhere — sweep & mop, wipe the
     windows, clean the toilet, empty the bins, refill the water gallon, tidy
     the room — each photographed and sent on its own. Photos are stamped with
     name, area, server time and GPS; a photo older than three hours or already
@@ -95,7 +106,8 @@ both through the `location_info` view.
     without GPS) is accepted but flagged to the supervisor. Staff may send from any area; the
     supervisor's **Laporan → Kebersihan** view shows a printable daily recap
     per area (done ✓ with who and when / not reported ✗), plus what each person
-    did. Staff do not own areas: whoever is free does the work. Areas live in
+    did. The supervisor sets which areas each person is responsible for, which
+    gives the charts their targets; the work itself stays open to all. Areas live in
     `seed/cleaning-areas.sql` (`npm run db:seed:cleaning`)
 - Photos only from the live in-page camera, never from the gallery
 - Time filters on the complaint list and activity log: presets (all,
@@ -126,7 +138,7 @@ Two model roles, split by input; both run on Gemini by default: `gemini-3.5-flas
 
 ## Roles
 
-Three parties, and only the supervisor ever signs in.
+Three parties. Staff and supervisors sign in; reporters may.
 
 | Role | How it is created | Signs in? | Can do |
 |---|---|---|---|
@@ -141,11 +153,9 @@ Kato Bot is open to everyone; QR stickers are made in the supervisor dashboard.
 > The staff starting password `123456` is public the same way (migration
 > `0016_staff_accounts.sql`); the supervisor can give each staff member their own under **Ubah**.
 
-Staff have no password on purpose: many of them are not comfortable with
-sign-ins. The phone remembers the last chosen name as the default in the "who
-is doing this?" prompt. Anyone could pick any name; every action is written to
-the activity log under the chosen name together with its photo, so the
-supervisor can trace it.
+Staff sign in with their own account, and the session decides whose name goes on
+a claim, a proof photo, or a daily task. Every action is written to the activity
+log under that name, together with its photo.
 
 An account can be deleted only when it has no history: with any report or
 work attached the API answers `409` and the account should be deactivated
@@ -438,14 +448,16 @@ web/src/
                          Register, Leaderboard, SupervisorDashboard
   ../public/peta-lokasi-gedung.jpg    campus building map
 
-migrations/              D1 schema, applied in order (0001–0013)
+migrations/              D1 schema, applied in order (0001–0016)
 seed/cleaning-areas.sql  the current location list and staff names
 seed/toilets.sql         legacy toilet list that older reports point at
 scripts/generate-qr.mjs  QR codes and the A4 print sheet
 scripts/build-frontend.mjs   builds the frontend before wrangler deploy
 scripts/watch-db.mjs, free-dev-port.mjs   local dev helpers
 scripts/build-docs.mjs   renders docs/*.html to PDF
-docs/                    technical reference and general guide (HTML + PDF)
+scripts/build-docs-page.mjs  builds the public page at /docs from the same sources
+docs/                    documentation sources, diagrams, and the built /docs page
+demo-video/              the demo video (Remotion) and the scripts that record it
 ```
 
 ### Caching and performance

@@ -1,0 +1,25 @@
+---
+title: "UML Deployment Diagram: Kato Report di Cloudflare"
+---
+flowchart LR
+  subgraph client["Perangkat pengguna"]
+    phone["«device» HP pelapor dan petugas<br/>browser, kamera, GPS"]
+    laptop["«device» HP atau laptop supervisor<br/>browser"]
+  end
+  subgraph cf["Cloudflare"]
+    subgraph worker["«execution environment» Worker ai-complaint"]
+      assets["«artifact» Aset statis<br/>aplikasi React dan halaman /docs"]
+      api["«artifact» API Hono<br/>/api/*"]
+      cron["«artifact» Cron harian<br/>17.00 WIB"]
+    end
+    d1[("«database» D1 kato<br/>SQLite")]
+    r2[("«storage» R2 kato<br/>foto")]
+  end
+  subgraph google["Google"]
+    gemini["«service» Gemini API<br/>gemini-3.5-flash-lite (teks)<br/>gemini-3.6-flash (foto)"]
+  end
+  phone -- HTTPS --> worker
+  laptop -- HTTPS --> worker
+  worker -- HTTPS --> gemini
+  worker -- binding DB --> d1
+  worker -- binding BUCKET --> r2

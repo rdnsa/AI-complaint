@@ -39,27 +39,28 @@
 <text x="479.6" y="320.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi (QR / pilihan), keluhan,</text>
 <text x="479.6" y="336.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto kondisi, data akun &amp; login,</text>
 <text x="479.6" y="352.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan Kato Bot</text>
-<text x="406.9" y="457.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ID &amp; status keluhan,</text>
-<text x="406.9" y="473.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan publik &amp; peringkat,</text>
-<text x="406.9" y="489.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban Kato Bot</text>
-<text x="402.6" y="589.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">nama petugas, klaim / ambil alih,</text>
-<text x="402.6" y="605.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto bukti, tugas harian</text>
-<text x="402.6" y="621.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(foto + posisi GPS)</text>
-<text x="474.7" y="725.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan terbuka, status</text>
-<text x="474.7" y="741.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan, status lokasi</text>
-<text x="474.7" y="757.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
-<text x="851.4" y="224.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kredensial, data akun</text>
-<text x="851.4" y="240.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; petugas, filter waktu,</text>
-<text x="851.4" y="256.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah analisis ulang /</text>
-<text x="851.4" y="272.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buka kembali / hapus /</text>
-<text x="851.4" y="288.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buat ulang ringkasan</text>
-<text x="635.1" y="224.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">dashboard &amp; statistik,</text>
-<text x="635.1" y="240.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan keluhan &amp;</text>
-<text x="635.1" y="256.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kebersihan, log aktivitas,</text>
-<text x="635.1" y="272.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan AI, deskripsi foto,</text>
-<text x="635.1" y="288.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">stiker QR</text>
-<text x="1106.4" y="422.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">teks keluhan, laporan harian,</text>
-<text x="1106.4" y="438.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan + data agregat</text>
+<text x="406.4" y="458.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ID &amp; status keluhan, sesi,</text>
+<text x="406.4" y="474.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan publik &amp; peringkat,</text>
+<text x="406.4" y="490.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban Kato Bot</text>
+<text x="404.8" y="594.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">username &amp; password, klaim /</text>
+<text x="404.8" y="610.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ambil alih, foto bukti, tugas</text>
+<text x="404.8" y="626.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">harian (foto + posisi GPS)</text>
+<text x="477.9" y="733.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi, keluhan terbuka, status</text>
+<text x="477.9" y="749.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan, deskripsi foto, area</text>
+<text x="477.9" y="765.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">tanggung jawab, status lokasi</text>
+<text x="864.9" y="224.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kredensial, data akun, uraian</text>
+<text x="864.9" y="240.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">tugas &amp; area petugas, filter,</text>
+<text x="864.9" y="256.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah analisis ulang /</text>
+<text x="864.9" y="272.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buka kembali / hapus /</text>
+<text x="864.9" y="288.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buat ulang ringkasan</text>
+<text x="631.8" y="224.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi, dashboard &amp; statistik,</text>
+<text x="631.8" y="240.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">berkas ekspor, laporan keluhan</text>
+<text x="631.8" y="256.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; kebersihan, log aktivitas,</text>
+<text x="631.8" y="272.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan AI, deskripsi foto,</text>
+<text x="631.8" y="288.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">stiker QR</text>
+<text x="1109.9" y="420.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">teks keluhan, rekap keluhan &amp;</text>
+<text x="1109.9" y="436.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kerja petugas harian,</text>
+<text x="1109.9" y="452.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan + data agregat</text>
 <text x="1053.8" y="248.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kategori, prioritas, ringkasan,</text>
 <text x="1053.8" y="264.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">rekomendasi, ringkasan harian,</text>
 <text x="1053.8" y="280.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban Kato Bot</text>

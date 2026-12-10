@@ -10,48 +10,67 @@ sequenceDiagram
   participant R2 as Penyimpanan Foto (R2)
   participant DB as Database (D1)
 
-  P->>UI: Buka /staff (atau stiker /clean/<id>), tab Tugas harian, pilih lokasi
+  P->>UI: Buka /staff atau pindai stiker /clean/<id>
+  opt belum ada sesi petugas di ponsel ini
+    UI-->>P: Halaman login
+    P->>UI: Username & password
+    UI->>API: POST /api/auth/login {username, password}
+    API->>DB: SELECT users, cocokkan hash, cek akun aktif
+    API-->>UI: 200 + cookie sesi 12 jam, kembali ke halaman semula (gagal: 401)
+  end
   UI->>API: GET /api/cleaning/areas
   API->>DB: SELECT cleaning_areas
   DB-->>API: lokasi + enam tugas + batas kampus (cache 5 menit)
   API-->>UI: daftar lokasi
-  P->>UI: Pilih nama (nama terakhir jadi isian awal)
   UI->>UI: Baca posisi GPS ponsel (bila diizinkan), bandingkan dengan radius kampus
+  UI->>API: GET /api/staff/me/duties
+  API->>DB: SELECT users, staff_duties, staff_areas
+  DB-->>API: jabatan, uraian tugas, area tanggung jawab
+  API-->>UI: tanggung jawab petugas ini
+  UI-->>P: "Tanggung jawab Anda" (petunjuk saja, lokasi lain tetap boleh)
+  P->>UI: Tab Tugas harian, pilih lokasi (sudah terisi bila dari stiker)
   loop satu per satu untuk setiap tugas (dari enam tugas harian)
     P->>UI: Foto dari kamera langsung (+ catatan bila perlu)
     UI->>API: POST /api/uploads?kind=cleaning (foto tugas)
     API->>R2: simpan foto
     R2-->>API: photo_key
     API-->>UI: photo_key
-    opt GPS di luar radius kampus atau tidak terbaca
-      UI-->>P: Peringatan, "Tetap kirim (supervisor diberi tahu)"
-    end
     P->>UI: Kirim
     UI->>UI: Baca posisi GPS terbaru
-    UI->>API: POST /api/cleaning/reports {staff_id, area_id, tasks[1], note, position}
-    API->>DB: cek petugas aktif
+    opt GPS di luar radius kampus atau tidak terbaca
+      UI-->>P: Peringatan
+      P->>UI: "Tetap kirim (supervisor diberi tahu)"
+    end
+    UI->>API: POST /api/cleaning/reports {area_id, tasks[1], note, position}
+    API->>API: requireStaff (tanpa sesi 401, bukan petugas 403)
+    API->>DB: petugas dalam sesi masih aktif? (tidak: 403)
     API->>CS: submitReport()
     CS->>DB: cek lokasi aktif & foto yang sudah dipakai
     alt foto sama persis sudah terkirim (kirim ganda)
       CS-->>API: ID laporan lama (duplicate)
-    else lokasi / tugas / foto tidak valid
-      CS->>R2: hapus foto (bila perlu)
-      CS-->>API: unknown-area / task-not-here / photo-not-found / photo-reused
-      API-->>UI: 400 / 404 / 422 + pesan
-    else foto lebih dari 3 jam sejak diterima server
-      CS->>R2: hapus foto
-      CS-->>API: photo-too-old
-      API-->>UI: 422 ambil foto baru
-    else foto sah
-      CS->>R2: baca waktu terima setiap foto
-      CS->>CS: hitung jarak ke pusat kampus, status lokasi (ok / far / unknown)
-      CS->>DB: INSERT cleaning_reports + cleaning_report_tasks
-      CS->>DB: INSERT activity_log (cleaning_reported)
-      opt status lokasi far / unknown
-        CS->>DB: INSERT activity_log (cleaning_out_of_range)
+      API-->>UI: 200
+    else lokasi tidak dikenal / tugas tidak berlaku / foto sudah dipakai
+      CS-->>API: unknown-area / task-not-here / photo-reused
+      API-->>UI: 404 / 400 / 422 + pesan
+    else lolos
+      CS->>R2: baca waktu server menerima foto
+      alt berkas foto tidak ada
+        CS-->>API: photo-not-found
+        API-->>UI: 400 ambil foto ulang
+      else lebih dari 3 jam sejak diterima server
+        CS->>R2: hapus foto
+        CS-->>API: photo-too-old
+        API-->>UI: 422 ambil foto baru
+      else foto sah
+        CS->>CS: hitung jarak ke pusat kampus, status lokasi (ok / far / unknown)
+        CS->>DB: INSERT cleaning_reports + cleaning_report_tasks
+        CS->>DB: INSERT activity_log (cleaning_reported)
+        opt status lokasi far / unknown
+          CS->>DB: INSERT activity_log (cleaning_out_of_range)
+        end
+        CS-->>API: ok {id, location_status, distance_m}
+        API-->>UI: 201
+        UI-->>P: Laporan terkirim (peringatan bila di luar kampus / tanpa GPS)
       end
-      CS-->>API: ok {id, location_status, distance_m}
-      API-->>UI: 201
-      UI-->>P: Laporan terkirim (peringatan bila di luar kampus / tanpa GPS)
     end
   end

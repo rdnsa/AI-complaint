@@ -28,7 +28,7 @@
     "test:e2e:headed": "playwright test --project=desktop --headed --workers=1",
     "test:e2e:report": "playwright show-report",
     "cf-typegen": "wrangler types",
-    "docs": "node scripts/build-docs.mjs"
+    "docs": "node scripts/build-docs.mjs && node scripts/build-docs-page.mjs"
   },
   "dependencies": {
     "hono": "^4.6.14",

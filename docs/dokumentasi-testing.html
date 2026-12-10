@@ -46,7 +46,7 @@
 </style></head><body>
 
 <div class="sampul">
-  <span class="lencana">Dokumentasi testing &middot; Edisi 5 November 2026</span>
+  <span class="lencana">Dokumentasi testing &middot; Edisi 10 Desember 2026</span>
   <h1>Testing Otomatis Kato Report</h1>
   <p class="sub">Panduan menjalankan, membaca, dan menambah test end-to-end Playwright. Untuk developer dan QA.</p>
 </div>
@@ -66,14 +66,14 @@
 
 <h2 id="ringkas">1. Ringkasan</h2>
 <div class="grid">
-  <div class="kartu"><div class="angka">278</div><div class="angka-ket">eksekusi test lulus</div></div>
-  <div class="kartu"><div class="angka">14</div><div class="angka-ket">gagal sesuai harapan: mencatat 12 bug terbuka</div></div>
+  <div class="kartu"><div class="angka">287</div><div class="angka-ket">eksekusi test lulus</div></div>
+  <div class="kartu"><div class="angka">14</div><div class="angka-ket">gagal sesuai harapan: mencatat bug yang masih terbuka</div></div>
   <div class="kartu"><div class="angka">0</div><div class="angka-ket">gagal tak terduga atau flaky</div></div>
-  <div class="kartu"><div class="angka">&plusmn;1 mnt</div><div class="angka-ket">satu putaran penuh, 4 worker</div></div>
+  <div class="kartu"><div class="angka">&plusmn;2,1 mnt</div><div class="angka-ket">satu putaran penuh, 4 worker</div></div>
 </div>
-<p>Hasil di atas berasal dari basis commit <code>c58b49c</code>, 5 November 2026. Suite terdiri dari 291 test ditambah 1 langkah login: 174 test API, 95 test UI desktop, dan 22 test UI HP.</p>
-<p>Kepekaan suite juga sudah diuji dengan sengaja merusak empat aturan di kode aplikasi, lalu memulihkannya: laporan selesai bisa dibuka kembali, API akun tanpa pemeriksaan hak akses, klaim tanpa nama, dan kirim laporan tanpa foto. Keempatnya ditangkap suite.</p>
-<div class="tolak"><b>Hijau bukan berarti bebas bug.</b> Ada 12 bug nyata yang masih terbuka, tiga di antaranya berat: lihat <a href="#temuan">bagian 7</a>. Suite tetap hijau karena bug itu ditandai sebagai <em>known issue</em>.</div>
+<p>Hasil di atas berasal dari kode aplikasi pada commit <code>46b6818</code>, 10 Desember 2026. Suite terdiri dari 300 test ditambah 1 langkah login: 181 test API, 96 test UI desktop, dan 23 test UI HP. Playwright menghitung yang gagal sesuai harapan sebagai lulus, jadi ringkasan akhirnya menulis <code>301 passed</code>.</p>
+<p>Kepekaan suite pernah diuji pada commit <code>c58b49c</code>, sebelum petugas punya akun, dengan sengaja merusak empat aturan di kode aplikasi, lalu memulihkannya: laporan selesai bisa dibuka kembali, API akun tanpa pemeriksaan hak akses, klaim tanpa nama, dan kirim laporan tanpa foto. Keempatnya ditangkap suite. Percobaan itu tidak diulang untuk edisi ini.</p>
+<div class="tolak"><b>Hijau bukan berarti bebas bug.</b> Ada <span class="internal">12 </span>bug nyata yang masih terbuka<span class="internal">, tiga di antaranya berat</span>: lihat <a href="#temuan">bagian 7</a>. Suite tetap hijau karena bug itu ditandai sebagai <em>known issue</em>.</div>
 <div class="catatan"><b>Foto bukti tidak pernah ditolak AI.</b> Setelah foto diambil, petugas melihat foto dan deskripsinya, lalu memilih Foto ulang atau Kirim. Hanya Kirim yang menutup laporan. Kirim tetap bisa ditekan walaupun deskripsinya lambat atau gagal. Test case yang menjelaskan perilaku lama (TC-KLH-018 s.d. 026, TC-KLH-046, TC-NFR-004) berstatus "Tidak berlaku" di sheet manual. Supervisor bisa membuka kembali laporan yang keliru ditutup, dan alur itu juga diuji.</div>
 
 <h2 id="jalan">2. Cara menjalankan</h2>
@@ -84,7 +84,7 @@ npx playwright install chromium</code></pre>
 <table>
   <tr><th>Perintah</th><th>Kegunaan</th></tr>
   <tr><td><code>npm run test:e2e</code></td><td>Semua test. Jalankan ini sebelum merge atau deploy.</td></tr>
-  <tr><td><code>npm run test:e2e:api</code></td><td>Test API saja, tanpa browser. Sekitar 20 detik, cocok saat mengubah <code>src/</code>.</td></tr>
+  <tr><td><code>npm run test:e2e:api</code></td><td>Test API saja, tanpa browser. Cocok saat mengubah <code>src/</code>.</td></tr>
   <tr><td><code>npm run test:e2e:smoke</code></td><td>Satu perjalanan penuh: pelapor, petugas, supervisor.</td></tr>
   <tr><td><code>npm run test:e2e:ui</code></td><td>Mode interaktif Playwright, paling enak untuk menulis dan menelusuri test.</td></tr>
   <tr><td><code>npm run test:e2e:headed</code></td><td>Browser terlihat, satu per satu.</td></tr>
@@ -115,7 +115,8 @@ npx playwright install chromium</code></pre>
   <tr><td>LLM teks dan visi</td><td>Mock di <code>e2e/support/mock-llm.mjs</code>. <code>--var</code> menimpa URL dan kunci dari <code>.dev.vars</code>.</td><td>Gratis, pasti sama hasilnya, dan kegagalan model bisa dipicu. Satu test memastikan Worker hanya memakai kunci palsu.</td></tr>
   <tr><td>Kamera</td><td>Kamera sintetis Chromium (<code>--use-fake-device-for-media-stream</code>).</td><td>Foto hanya bisa diambil dari kamera live di halaman, jadi kameranya yang dipalsukan, bukan unggahannya.</td></tr>
   <tr><td>GPS</td><td>Geolocation Playwright: pusat kampus, Jakarta, atau izin ditolak.</td><td>Mencakup ketiga status lokasi tanpa pergi ke lapangan.</td></tr>
-  <tr><td>Supervisor</td><td><code>admin</code> / <code>Admin123!</code> dari migrasi (temuan T-04).</td><td>Hanya berlaku di database uji yang baru dibuat.</td></tr>
+  <tr><td>Akun</td><td>Supervisor bawaan dari migrasi. Petugas dibuat tiap test dengan <code>newStaff()</code>, lalu masuk dengan akunnya sendiri.</td><td>Petugas wajib login. Semua akun ini hanya ada di database uji yang baru dibuat.</td></tr>
+  <tr class="internal"><td>Username dan password</td><td>Supervisor <code>admin</code> / <code>Admin123!</code> (temuan T-04). Petugas <code>namadepan@upi.edu</code> dengan password awal <code>123456</code> (<code>STAFF_PASSWORD</code>).</td><td>Sama dengan nilai bawaan di migrasi dan <code>user-service.ts</code>.</td></tr>
 </table>
 <h3>Penanda perilaku mock LLM</h3>
 <p>Perilaku mock diatur lewat teks keluhan atau pertanyaan, jadi test tidak perlu saluran kontrol terpisah.</p>
@@ -125,7 +126,7 @@ npx playwright install chromium</code></pre>
   <tr><td><code>sedikit</code>, <code>debu</code></td><td>Prioritas rendah</td></tr>
   <tr><td>teks lain</td><td>Prioritas sedang, kategori kebersihan</td></tr>
   <tr><td><code>[llm:error]</code></td><td>Model teks membalas HTTP 500</td></tr>
-  <tr><td><code>[llm:fail-once]</code></td><td>Gagal sekali, berhasil pada analisis ulang</td></tr>
+  <tr><td><code>[llm:fail-once]</code></td><td>Analisis pertama gagal, berhasil pada analisis ulang</td></tr>
   <tr><td><code>[llm:not-json]</code></td><td>Balasan bukan JSON</td></tr>
   <tr><td><code>[llm:odd]</code></td><td>Kategori dan prioritas karangan, yang harus dinormalkan Worker</td></tr>
   <tr><td><code>[llm:slow]</code></td><td>Analisis butuh 3 detik</td></tr>
@@ -137,77 +138,96 @@ npx playwright install chromium</code></pre>
 <h2 id="struktur">5. Struktur berkas</h2>
 <pre><code>playwright.config.ts        proyek api, setup, desktop, mobile
 e2e/
-  fixtures.ts               helper bersama: Api, newStaff, reporter, pick, takePhoto, knownIssue
+  fixtures.ts               helper bersama: Api, newStaff, asStaff, signIn, reporter,
+                            pick, takePhoto, unique, knownIssue
   support/
     start-stack.mjs         menyiapkan database, mock, dan Worker
     mock-llm.mjs            tiruan penyedia LLM
-  api/                      174 test tanpa browser
+  api/                      181 test tanpa browser
     auth.spec.ts            registrasi, login, sesi, cookie
     access.spec.ts          matriks hak akses tiap endpoint
     reports.spec.ts         laporan, analisis AI, status, foto bukti, papan publik, peringkat
     cleaning.spec.ts        tugas harian, GPS, pemakaian ulang foto, rekap
     uploads.spec.ts         format, ukuran, folder, path traversal
-    users.spec.ts           kelola akun petugas dan supervisor
+    users.spec.ts           kelola akun petugas dan supervisor, login petugas, uraian tugas
     insight.spec.ts         isolasi, ringkasan, grafik, Kato Bot
-  ui/                       117 eksekusi di browser
+  ui/                       119 eksekusi di browser, ditambah 1 langkah login
     auth.setup.ts           menyimpan sesi supervisor
     home.spec.ts            beranda, tautan lama, bahasa, tema, lebar layar, login
     report.spec.ts          form laporan, kamera, halaman status
-    staff.spec.ts           klaim, ambil alih, foto bukti, enam tugas harian, GPS
+    staff.spec.ts           login petugas, klaim, ambil alih, foto bukti dan pratinjaunya,
+                            enam tugas harian, GPS
     public.spec.ts          papan publik, peringkat, Kato Bot
-    supervisor.spec.ts      lima tab dashboard
+    supervisor.spec.ts      tiga tab dashboard
     journey.spec.ts         perjalanan penuh (@smoke)</code></pre>
+<table>
+  <tr><th>Berkas</th><th class="n">API</th><th class="n">Desktop</th><th class="n">HP</th></tr>
+  <tr><td><code>access</code></td><td class="n">29</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>auth</code></td><td class="n">26</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>cleaning</code></td><td class="n">19</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>insight</code></td><td class="n">16</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>reports</code></td><td class="n">58</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>uploads</code></td><td class="n">11</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>users</code></td><td class="n">22</td><td class="n"></td><td class="n"></td></tr>
+  <tr><td><code>home</code></td><td class="n"></td><td class="n">29</td><td class="n">10</td></tr>
+  <tr><td><code>journey</code></td><td class="n"></td><td class="n">1</td><td class="n">1</td></tr>
+  <tr><td><code>public</code></td><td class="n"></td><td class="n">9</td><td class="n">3</td></tr>
+  <tr><td><code>report</code></td><td class="n"></td><td class="n">17</td><td class="n">4</td></tr>
+  <tr><td><code>staff</code></td><td class="n"></td><td class="n">20</td><td class="n">5</td></tr>
+  <tr><td><code>supervisor</code></td><td class="n"></td><td class="n">20</td><td class="n"></td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>181</b></td><td class="n"><b>96</b></td><td class="n"><b>23</b></td></tr>
+</table>
 <p>Test bertanda <code>@mobile</code> juga dijalankan pada emulasi Pixel 7, karena pelapor dan petugas terutama memakai HP.</p>
 
 <h2 id="cakupan">6. Cakupan</h2>
-<p>Judul setiap test memuat ID dari <code>docs/qa/test-case-manual-kato-report.xlsx</code>, sehingga bisa ditelusuri dua arah. Suite ini menyentuh <b>228 dari 538 test case manual yang masih berlaku</b>, termasuk <b>157 dari 230 yang berprioritas P1</b>.</p>
+<p>Sebagian besar judul test memuat ID dari <code>docs/qa/test-case-manual-kato-report.xlsx</code>, sehingga bisa ditelusuri dua arah. Sebagian test, terutama untuk pratinjau foto bukti dan akun petugas, belum memuat ID dan tidak ikut dihitung di sini. Suite ini menyentuh <b>227 dari 555 test case manual yang masih berlaku</b>, termasuk <b>157 dari 247 yang berprioritas P1</b>. Angka ini menghitung setiap ID yang muncul di <code>e2e/**/*.spec.ts</code>, di judul maupun komentar, tanpa test case yang berstatus "Tidak berlaku".</p>
 <div class="catatan">"Tersentuh" berarti ada test otomatis untuk skenario itu, tidak selalu seluruh langkah manualnya. Suite ini <b>tidak menggantikan</b> sheet manual: kolom statusnya tetap perlu diisi penguji untuk bagian yang tercantum di <a href="#batas">bagian 8</a>.</div>
 <table>
   <tr><th>Modul</th><th class="n">Tersentuh</th><th class="n">Total</th><th>Catatan</th></tr>
-  <tr><td>A. Beranda &amp; Navigasi</td><td class="n">4</td><td class="n">14</td><td></td></tr>
-  <tr><td>B. Registrasi, Login &amp; Sesi</td><td class="n">29</td><td class="n">49</td><td></td></tr>
+  <tr><td>A. Beranda &amp; Navigasi</td><td class="n">4</td><td class="n">15</td><td></td></tr>
+  <tr><td>B. Registrasi, Login &amp; Sesi</td><td class="n">29</td><td class="n">53</td><td></td></tr>
   <tr><td>C. Lokasi, QR &amp; Tautan Lama</td><td class="n">12</td><td class="n">29</td><td></td></tr>
   <tr><td>D. Pelaporan oleh Pelapor</td><td class="n">23</td><td class="n">37</td><td></td></tr>
   <tr><td>E. Kamera</td><td class="n">3</td><td class="n">13</td><td>Sisanya butuh perangkat asli</td></tr>
   <tr><td>F. Halaman Status Laporan</td><td class="n">3</td><td class="n">15</td><td></td></tr>
-  <tr><td>G. Analisis AI Keluhan</td><td class="n">4</td><td class="n">22</td><td>Kualitas jawaban model butuh LLM asli</td></tr>
+  <tr><td>G. Analisis AI Keluhan</td><td class="n">4</td><td class="n">23</td><td>Kualitas jawaban model butuh LLM asli</td></tr>
   <tr><td>H. Papan Laporan Publik</td><td class="n">11</td><td class="n">26</td><td></td></tr>
   <tr><td>I. Papan Peringkat</td><td class="n">5</td><td class="n">11</td><td></td></tr>
-  <tr><td>J. Petugas: Keluhan</td><td class="n">25</td><td class="n">37</td><td></td></tr>
-  <tr><td>K. Petugas: Tugas Harian</td><td class="n">23</td><td class="n">57</td><td></td></tr>
+  <tr><td>J. Petugas: Keluhan</td><td class="n">24</td><td class="n">39</td><td></td></tr>
+  <tr><td>K. Petugas: Tugas Harian</td><td class="n">23</td><td class="n">59</td><td></td></tr>
   <tr><td>L. Supervisor: Daftar Keluhan</td><td class="n">16</td><td class="n">33</td><td></td></tr>
-  <tr><td>M. Supervisor: Rekap Kebersihan</td><td class="n">4</td><td class="n">22</td><td>Prioritas berikutnya untuk ditambah</td></tr>
-  <tr><td>N. Supervisor: Ringkasan &amp; Grafik</td><td class="n">7</td><td class="n">22</td><td></td></tr>
-  <tr><td>O. Supervisor: Log</td><td class="n">4</td><td class="n">15</td><td></td></tr>
-  <tr><td>P. Supervisor: Kelola Akun</td><td class="n">21</td><td class="n">32</td><td></td></tr>
+  <tr><td>M. Supervisor: Rekap Kebersihan</td><td class="n">4</td><td class="n">21</td><td>Prioritas berikutnya untuk ditambah</td></tr>
+  <tr><td>N. Supervisor: Ringkasan &amp; Grafik</td><td class="n">7</td><td class="n">28</td><td></td></tr>
+  <tr><td>O. Supervisor: Log</td><td class="n">4</td><td class="n">12</td><td></td></tr>
+  <tr><td>P. Supervisor: Kelola Akun</td><td class="n">21</td><td class="n">35</td><td></td></tr>
   <tr><td>Q. Supervisor: QR Lokasi</td><td class="n">4</td><td class="n">10</td><td>Pemindaian dan cetak fisik manual</td></tr>
-  <tr><td>R. Kato Bot</td><td class="n">9</td><td class="n">36</td><td>Injeksi prompt butuh LLM asli</td></tr>
+  <tr><td>R. Kato Bot</td><td class="n">9</td><td class="n">37</td><td>Injeksi prompt butuh LLM asli</td></tr>
   <tr><td>S. Unggah &amp; Sajikan Foto</td><td class="n">11</td><td class="n">14</td><td></td></tr>
-  <tr><td>T. Hak Akses &amp; Keamanan</td><td class="n">4</td><td class="n">11</td><td></td></tr>
+  <tr><td>T. Hak Akses &amp; Keamanan</td><td class="n">4</td><td class="n">12</td><td></td></tr>
   <tr><td>U. Antarmuka Umum</td><td class="n">6</td><td class="n">21</td><td></td></tr>
   <tr><td>V. Non-Fungsional</td><td class="n">0</td><td class="n">12</td><td>Butuh lingkungan produksi atau staging</td></tr>
-  <tr><td><b>Total</b></td><td class="n"><b>228</b></td><td class="n"><b>538</b></td><td></td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>227</b></td><td class="n"><b>555</b></td><td></td></tr>
 </table>
 
 <h2 id="temuan">7. Bug yang masih terbuka</h2>
-<p>Test berikut menyatakan perilaku yang benar, lalu ditandai <code>knownIssue()</code> karena aplikasinya belum seperti itu. Semua perilaku di tabel ini terbukti lewat putaran suite, bukan hanya dari membaca kode. Keparahan mengikuti sheet "Temuan Awal".</p>
+<p>Test berikut menyatakan perilaku yang benar, lalu ditandai <code>knownIssue()</code> karena aplikasinya belum seperti itu. Semua perilaku di tabel ini terbukti lewat putaran suite, bukan hanya dari membaca kode. Keparahan mengikuti sheet "Temuan Awal". Temuan yang menyangkut keamanan hanya dirinci di dokumen internal.</p>
 <table>
   <tr><th>Temuan</th><th>Keparahan</th><th>Test case</th><th>Harapan</th><th>Hasil saat ini</th></tr>
-  <tr><td><b>T-01</b> Foto bisa dihapus tanpa login</td><td>Tinggi</td><td>TC-THR-046</td><td>Foto tetap ada (200)</td><td>Foto terhapus (404)</td></tr>
-  <tr><td><b>T-02</b> Foto bukti laporan lain bisa dipakai ulang</td><td>Tinggi</td><td>TC-KLH-045</td><td>Ditolak (400)</td><td>Diterima (200)</td></tr>
-  <tr><td><b>T-03</b> Sesi supervisor tidak bisa dicabut</td><td>Tinggi</td><td>TC-AUT-043</td><td>Sesi lama ditolak (401)</td><td>Tetap berlaku (200)</td></tr>
-  <tr><td><b>T-06</b> Teks asli keluhan terbuka untuk publik</td><td>Sedang</td><td>TC-PUB-025</td><td>Teks asli tidak ikut terkirim</td><td>Ikut terkirim</td></tr>
-  <tr><td><b>T-07</b> Laporan diterima dengan foto fiktif atau foto laporan lain</td><td>Sedang</td><td>TC-LAP-029, TC-LAP-030</td><td>400</td><td>201</td></tr>
-  <tr><td><b>T-08</b> Status bisa mundur ke "baru"</td><td>Sedang</td><td>TC-KLH-044</td><td>Ditolak</td><td>200</td></tr>
-  <tr><td><b>T-09</b> Percobaan login tidak dibatasi</td><td>Sedang</td><td>TC-AUT-033</td><td>429 dalam 25 percobaan</td><td>Selalu 401</td></tr>
-  <tr><td><b>T-10</b> Isi berkas unggahan tidak diperiksa</td><td>Sedang</td><td>TC-UPL-011</td><td>415</td><td>201</td></tr>
-  <tr><td><b>T-25</b> Kata panjang tanpa spasi merusak halaman petugas</td><td>Sedang</td><td>TC-UIX-009</td><td>Halaman tidak melebar</td><td>Melebar ribuan piksel (terukur 6.494 px di HP, 7.254 px di desktop, untuk 1.000 karakter)</td></tr>
+  <tr class="internal"><td><b>T-01</b> Foto apa pun bisa dihapus lewat sesi petugas</td><td>Tinggi</td><td>TC-THR-046</td><td>Foto tetap ada (200)</td><td>Foto terhapus (404)</td></tr>
+  <tr class="internal"><td><b>T-02</b> Foto bukti laporan lain bisa dipakai ulang</td><td>Tinggi</td><td>TC-KLH-045</td><td>Ditolak (400)</td><td>Diterima (200)</td></tr>
+  <tr class="internal"><td><b>T-03</b> Sesi supervisor tidak bisa dicabut</td><td>Tinggi</td><td>TC-AUT-043</td><td>Sesi lama ditolak (401)</td><td>Tetap berlaku (200)</td></tr>
+  <tr class="internal"><td><b>T-06</b> Teks asli keluhan terbuka untuk publik</td><td>Sedang</td><td>TC-PUB-025</td><td>Teks asli tidak ikut terkirim</td><td>Ikut terkirim</td></tr>
+  <tr class="internal"><td><b>T-07</b> Laporan diterima dengan foto fiktif atau foto laporan lain</td><td>Sedang</td><td>TC-LAP-029, TC-LAP-030</td><td>400</td><td>201</td></tr>
+  <tr class="internal"><td><b>T-08</b> Status bisa mundur ke "baru"</td><td>Sedang</td><td>TC-KLH-044</td><td>Ditolak</td><td>200</td></tr>
+  <tr class="internal"><td><b>T-09</b> Percobaan login tidak dibatasi</td><td>Sedang</td><td>TC-AUT-033</td><td>429 dalam 25 percobaan</td><td>Selalu 401</td></tr>
+  <tr class="internal"><td><b>T-10</b> Isi berkas unggahan tidak diperiksa</td><td>Sedang</td><td>TC-UPL-011</td><td>415</td><td>201</td></tr>
+  <tr><td><b>T-25</b> Kata panjang tanpa spasi merusak halaman petugas</td><td>Sedang</td><td>TC-UIX-009</td><td>Halaman tidak melebar</td><td>Melebar ribuan piksel (terukur pada edisi 5 November 2026: 6.494 px di HP dan 7.254 px di desktop, untuk 1.000 karakter)</td></tr>
   <tr><td><b>T-15</b> Tanggal mustahil menimbulkan error server</td><td>Rendah</td><td>TC-SPR-008</td><td>400</td><td>500</td></tr>
-  <tr><td><b>T-17</b> Password pelapor bisa diubah lewat API kelola akun</td><td>Rendah</td><td>TC-AKN-029</td><td>404</td><td>200</td></tr>
+  <tr class="internal"><td><b>T-17</b> Password pelapor bisa diubah lewat API kelola akun</td><td>Rendah</td><td>TC-AKN-029</td><td>404</td><td>200</td></tr>
   <tr><td><b>T-20</b> Foto terpakai untuk tugas lain dibalas sukses</td><td>Rendah</td><td>TC-THR-051</td><td>422</td><td>200</td></tr>
 </table>
-<div class="catatan"><b>Tentang T-25.</b> Temuan ini muncul saat suite ini dibuat. Keluhan boleh berisi 1.000 karakter apa saja, dan siapa pun bisa mengirimnya tanpa login. Kartu keluhan di <code>web/src/components/ComplaintCard.tsx</code> tidak memotong kata panjang, dan halaman petugas menampilkan semua keluhan terbuka. Jadi satu keluhan seperti ini merusak tampilan untuk semua petugas sampai laporannya ditutup atau dihapus. Pada emulasi HP, tombol kartu lain sampai tertimpa sehingga tidak bisa diklik. Kelas CSS seperti <code>break-words</code> pada teks kartu kemungkinan cukup untuk memperbaikinya. Tempat lain yang menampilkan teks yang sama belum diperiksa.</div>
-<p>Temuan lain di sheet tidak punya test di sini: T-04 (perlu dicek di produksi), T-11, T-12, T-13, T-14, T-16, T-18, T-19, dan T-21 sampai T-24. T-14, misalnya, baru terlihat kalau datanya melebihi batas 200 baris, sedangkan suite ini sengaja menjaga datanya tetap sedikit.</p>
+<div class="catatan"><b>Tentang T-25.</b> Temuan ini muncul saat suite ini dibuat. <span class="internal">Keluhan boleh berisi 1.000 karakter apa saja, dan siapa pun bisa mengirimnya tanpa login. </span>Kartu keluhan di <code>web/src/components/ComplaintCard.tsx</code> tidak memotong kata panjang, dan halaman petugas menampilkan semua keluhan terbuka. <span class="internal">Jadi satu keluhan seperti ini merusak tampilan untuk semua petugas sampai laporannya ditutup atau dihapus. </span>Pada emulasi HP, tombol kartu lain sampai tertimpa sehingga tidak bisa diklik. Kelas CSS seperti <code>break-words</code> pada teks kartu kemungkinan cukup untuk memperbaikinya. Tempat lain yang menampilkan teks yang sama belum diperiksa.</div>
+<p>Temuan lain di sheet tidak punya test di sini: <span class="internal">T-04 (perlu dicek di produksi), </span>T-12, T-13, T-14, T-16, T-18, T-19, dan T-21 sampai T-24. T-14, misalnya, baru terlihat kalau datanya melebihi batas 200 baris, sedangkan suite ini sengaja menjaga datanya tetap sedikit.</p>
 
 <h2 id="batas">8. Yang tidak diotomasi</h2>
 <table>
@@ -232,16 +252,18 @@ test('TC-AIA-019 layanan LLM gagal: laporan tetap ada', async ({ api }) => {
   <li><b>Impor dari <code>e2e/fixtures.ts</code></b>, bukan langsung dari <code>@playwright/test</code>.</li>
   <li><b>Mulai judul dengan ID test case</b>, tambahkan <code>@mobile</code> kalau alurnya dipakai di HP, dan <code>@smoke</code> hanya untuk alur paling inti.</li>
   <li><b>Buat data sendiri dengan <code>unique()</code>.</b> Test berjalan paralel pada satu database, dan teks yang sama di lokasi yang sama dianggap laporan kembar selama dua menit. Jangan menghitung baris global: test lain mungkin sedang menambah data.</li>
-  <li><b>Pakai <code>newStaff()</code></b> agar nama petugas tidak bentrok, dan <code>api.report()</code> karena laporannya dibersihkan otomatis saat test selesai.</li>
+  <li><b>Pakai <code>newStaff()</code></b> untuk mendapat petugas baru yang akunnya sudah masuk. Kirim permintaan API atas namanya dengan <code>asStaff(staff.id, request)</code>, dan masukkan ia ke halaman dengan <code>signIn(page, staff)</code>. Pakai <code>api.report()</code> untuk keluhan, karena laporannya dibersihkan otomatis saat test selesai.</li>
   <li><b>Cari elemen seperti pengguna:</b> <code>getByRole</code>, <code>getByLabel</code>, lalu teks. Jangan memakai kelas Tailwind. Antarmuka pengujian memakai bahasa Indonesia (<code>locale: id-ID</code>).</li>
   <li><b>Pakai helper yang ada:</b> <code>pick()</code> untuk dropdown (<code>Select.tsx</code> bukan <code>&lt;select&gt;</code> biasa) dan <code>takePhoto()</code> untuk kamera.</li>
   <li><b>Jangan membiarkan data yang merusak tampilan di database bersama.</b> Suntikkan lewat <code>page.route()</code> untuk halaman itu saja, seperti test TC-UIX-009.</li>
 </ol>
 <h3>Mencatat bug yang belum diperbaiki</h3>
 <p>Tulis test untuk perilaku yang <em>benar</em>, lalu panggil <code>knownIssue()</code> tepat sebelum assertion yang menunjukkan bug-nya. Kegagalan langkah persiapan di atasnya tetap terbaca sebagai kegagalan biasa.</p>
-<pre><code>const res = await request.patch(`/api/reports/${id}`, { data: { status: 'new', staff_id: staff.id } });
-knownIssue('T-08', 'status bisa mundur lewat API');
-expect(res.status()).not.toBe(200);</code></pre>
+<pre><code>const res = await asStaff(staff.id, request).post('/api/cleaning/reports', {
+  data: { area_id: 'C-2', tasks: [{ task: 'tidy', photo_key: photo }] },
+});
+knownIssue('T-20', 'dibalas 200 duplicate:true, bukan 422');
+expect(res.status()).toBe(422);</code></pre>
 <p>Begitu bug diperbaiki, test ini lulus dan Playwright melaporkannya sebagai kegagalan. Itulah tanda untuk menghapus baris <code>knownIssue</code>, sehingga test berubah menjadi penjaga regresi.</p>
 
 <h2 id="masalah">10. Mengatasi masalah</h2>
@@ -250,7 +272,7 @@ expect(res.status()).not.toBe(200);</code></pre>
   <tr><td><code>Executable doesn't exist</code></td><td>Browser belum terpasang: <code>npx playwright install chromium</code>.</td></tr>
   <tr><td><code>http://127.0.0.1:8788 is already used</code></td><td>Stack dari putaran sebelumnya masih hidup. Cari dengan <code>lsof -nP -iTCP:8788 -sTCP:LISTEN</code>, lalu hentikan prosesnya. Atau pakai port lain: <code>E2E_PORT=8790 E2E_MOCK_PORT=8800</code>.</td></tr>
   <tr><td>Stack gagal menyala atau timeout</td><td>Jalankan <code>node e2e/support/start-stack.mjs</code> langsung untuk melihat keluarannya, biasanya migrasi atau seed yang gagal.</td></tr>
-  <tr><td>Semua test UI <em>skipped</em></td><td>Proyek <code>setup</code> gagal, biasanya karena login admin. Kalau password di migrasi diganti (T-04), perbarui <code>ADMIN</code> di <code>e2e/fixtures.ts</code>.</td></tr>
+  <tr><td>Semua test UI <em>skipped</em></td><td>Proyek <code>setup</code> gagal, biasanya karena login supervisor. Pastikan akun uji di <code>e2e/fixtures.ts</code> masih cocok dengan migrasi.<span class="internal"> Kalau password di migrasi diganti (T-04), perbarui <code>ADMIN</code> di berkas itu.</span></td></tr>
   <tr><td>Kamera tidak siap, tombol potret tetap nonaktif</td><td>Bendera kamera sintetis hanya ada di Chromium. Pastikan proyek yang dijalankan <code>desktop</code> atau <code>mobile</code>.</td></tr>
   <tr><td>Kato Bot membalas 429</td><td>Kuota harian habis, biasanya saat memakai <code>E2E_REUSE=1</code>. Nyalakan ulang stack agar databasenya bersih.</td></tr>
   <tr><td>Test gagal setelah mengubah teks UI</td><td>Test membaca teks dari <code>web/src/lib/i18n.tsx</code>. Kalau perubahannya disengaja, sesuaikan test-nya.</td></tr>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="2080" viewBox="0 0 2480 2080" font-family="Arial, Helvetica, sans-serif" fill="#333333">
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="2010" viewBox="0 0 2480 2010" font-family="Arial, Helvetica, sans-serif" fill="#333333">
 <defs><filter id="bayang" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.22"/></filter><radialGradient id="bola" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E4E4"/></radialGradient><linearGradient id="kotak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E9E9"/></linearGradient><marker id="panah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
-<rect width="2480" height="2080" fill="#FFFFFF"/>
+<rect width="2480" height="2010" fill="#FFFFFF"/>
 <text x="1240.0" y="44" font-size="26" font-weight="bold" text-anchor="middle">DFD Level 1 — Kato Report</text>
 <text x="1240.0" y="70" font-size="14" fill="#666" text-anchor="middle">Notasi Yourdon/DeMarco · persegi = entitas eksternal · lingkaran = proses · kotak terbuka = data store · garis tegak ganda / garis miring di sudut = salinan simbol yang sama</text>
 <polyline points="245.0,311.0 539.0,311.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
@@ -21,7 +21,7 @@
 <polyline points="499.0,809.0 245.0,809.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="571.0,672.0 571.0,759.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="549.0,759.0 549.0,672.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="939.5,682.0 618.3,798.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="946.2,662.0 617.4,796.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="621.0,831.0 905.0,831.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="905.0,809.0 621.0,809.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="872.3,1018.0 616.7,845.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
@@ -29,53 +29,61 @@
 <polyline points="515.3,862.9 332.9,1038.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="571.0,881.0 571.0,1033.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="549.0,1033.0 549.0,881.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1060.5,682.0 1381.7,798.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1053.8,662.0 1382.6,796.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1379.0,809.0 1095.0,809.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1095.0,831.0 1379.0,831.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1440.0,882.0 1440.0,1018.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1440.0,672.0 1440.0,758.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1440.0,662.0 1440.0,758.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1500.8,808.0 1874.0,662.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1813.6,662.0 1492.8,787.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1825.0,900.8 1501.9,823.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1496.8,844.9 1825.0,923.4" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="245.0,1341.0 499.0,1341.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="499.0,1319.0 245.0,1319.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1827.2,918.0 1501.7,826.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1495.7,847.2 1825.0,940.2" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="245.0,1260.6 498.2,1325.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="503.6,1304.2 245.0,1237.9" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="245.0,1397.7 501.9,1351.6" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="498.0,1330.0 245.0,1375.4" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="218.1,1683.0 524.3,1380.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="508.8,1365.0 186.8,1683.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="621.0,1341.0 905.0,1341.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="905.0,1319.0 621.0,1319.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="679.5,1202.0 602.3,1284.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="517.9,1284.5 330.4,1082.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="245.0,1726.0 499.0,1726.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="499.0,1704.0 245.0,1704.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="958.6,1497.0 614.4,1685.3" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="949.4,1582.0 621.0,1704.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="613.4,1683.4 886.2,1582.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="880.0,1666.4 621.3,1705.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="880.0,1725.0 622.0,1716.9" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="916.5,1793.0 620.6,1728.3" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="616.6,1740.2 925.6,1878.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1485.0 690.0,1485.0 590.5,1661.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1565.0 690.0,1565.0 600.6,1668.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1642.0 690.0,1642.0 614.1,1684.6" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1790.0 690.0,1790.0 613.7,1746.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="590.0,1769.3 690.0,1950.0 900.0,1950.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1726.0 621.0,1726.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="621.0,1704.0 900.0,1704.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="900.0,1861.6 696.0,1852.0 603.7,1759.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="593.4,1767.2 672.0,1890.0 900.0,1876.3" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1095.0,1330.0 1378.0,1330.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1144.0,1182.0 1384.5,1302.3" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1440.0,1182.0 1440.0,1268.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <polyline points="1736.0,1182.0 1495.5,1302.3" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1500.3,1344.4 1825.0,1422.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1825.0,1457.5 1492.8,1587.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1500.8,1608.0 1848.4,1472.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1339.3,1858.0 1415.8,1677.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1916.0,1858.0 1495.5,1647.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1591.4,1858.0 1465.7,1676.4" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1483.8,1663.9 1618.1,1858.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1498.2,1641.3 1825.0,1698.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1825.0,1675.8 1502.0,1619.6" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1280.1,1532.0 1382.5,1596.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1394.3,1578.1 1321.3,1532.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2136.7,1272.0 2181.9,1420.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2338.0,1342.0 2243.8,1436.2" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2346.6,1588.0 2249.9,1516.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2144.3,1507.2 1925.0,1668.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="1962.2,1668.0 2157.3,1525.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2187.0,1540.6 2144.7,1738.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
-<polyline points="2220.6,1538.5 2322.3,1828.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1500.1,1345.4 1795.0,1420.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1795.0,1462.5 1530.8,1584.4" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1540.0,1604.4 1826.9,1472.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1341.8,1878.0 1450.7,1674.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1876.2,1878.0 1532.0,1653.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1569.5,1878.0 1492.1,1680.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1512.5,1672.8 1593.2,1878.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1537.6,1643.0 1795.0,1695.8" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1795.0,1673.4 1542.0,1621.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1317.3,1522.0 1423.4,1594.6" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1435.9,1576.5 1356.2,1522.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2028.2,1272.0 2160.5,1432.2" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2008.0,1392.0 2143.6,1454.2" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2153.4,1182.0 2190.4,1418.7" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2314.4,1242.0 2226.9,1424.1" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2315.0,1431.6 2257.1,1455.9" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2322.4,1538.0 2256.0,1506.5" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2143.1,1504.7 1898.2,1668.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="1937.8,1668.0 2155.3,1523.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2183.2,1539.7 2116.2,1778.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
+<polyline points="2231.5,1533.4 2317.0,1678.0" fill="none" stroke="#555555" stroke-width="1.4" marker-end="url(#panah)"/>
 <rect x="95.0" y="268.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="170.0" y="294.9" font-size="15" text-anchor="middle">Pelapor</text>
 <text x="170.0" y="314.1" font-size="15" text-anchor="middle">(siapa saja)</text>
@@ -128,11 +136,11 @@
 <line x1="470.0" y1="628.0" x2="470.0" y2="672.0" stroke="#333333" stroke-width="1.5"/>
 <text x="490.0" y="655.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
 <text x="519.0" y="655.0" font-size="13.5">Laporan (reports)</text>
-<g filter="url(#bayang)"><rect x="905.0" y="638.0" width="190.0" height="44" fill="url(#kotak)"/></g>
-<path d="M1095.0,638.0 H905.0 V682.0 H1095.0" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="951.0" y1="638.0" x2="951.0" y2="682.0" stroke="#333333" stroke-width="1.5"/>
-<text x="928.0" y="665.0" font-size="14" font-weight="bold" text-anchor="middle">D1</text>
-<text x="961.0" y="665.0" font-size="13.5">Pengguna (users)</text>
+<g filter="url(#bayang)"><rect x="905.0" y="618.0" width="190.0" height="44" fill="url(#kotak)"/></g>
+<path d="M1095.0,618.0 H905.0 V662.0 H1095.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="951.0" y1="618.0" x2="951.0" y2="662.0" stroke="#333333" stroke-width="1.5"/>
+<text x="928.0" y="645.0" font-size="14" font-weight="bold" text-anchor="middle">D1</text>
+<text x="961.0" y="645.0" font-size="13.5">Pengguna (users)</text>
 <g filter="url(#bayang)"><rect x="905.0" y="798.0" width="190.0" height="44" fill="url(#kotak)"/></g>
 <path d="M1095.0,798.0 H905.0 V842.0 H1095.0" fill="none" stroke="#333333" stroke-width="1.5"/>
 <line x1="951.0" y1="798.0" x2="951.0" y2="842.0" stroke="#333333" stroke-width="1.5"/>
@@ -160,25 +168,29 @@
 <text x="1440" y="807.6" font-size="13.5" text-anchor="middle" font-weight="bold">5.0</text>
 <text x="1440" y="824.5" font-size="13.5" text-anchor="middle">Laporkan</text>
 <text x="1440" y="841.4" font-size="13.5" text-anchor="middle">Tugas Harian</text>
-<g filter="url(#bayang)"><rect x="1321.2" y="628.0" width="237.7" height="44" fill="url(#kotak)"/></g>
-<path d="M1558.8,628.0 H1321.2 V672.0 H1558.8" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="1367.2" y1="628.0" x2="1367.2" y2="672.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="1328.2" y1="628.0" x2="1328.2" y2="672.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1348.2" y="655.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
-<text x="1377.2" y="655.0" font-size="13.5">Lokasi (cleaning_areas)</text>
+<g filter="url(#bayang)"><rect x="1321.2" y="618.0" width="237.7" height="44" fill="url(#kotak)"/></g>
+<path d="M1558.8,618.0 H1321.2 V662.0 H1558.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1367.2" y1="618.0" x2="1367.2" y2="662.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1328.2" y1="618.0" x2="1328.2" y2="662.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1348.2" y="645.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
+<text x="1377.2" y="645.0" font-size="13.5">Lokasi (cleaning_areas)</text>
 <g filter="url(#bayang)"><rect x="1759.3" y="618.0" width="281.4" height="44" fill="url(#kotak)"/></g>
 <path d="M2040.7,618.0 H1759.3 V662.0 H2040.7" fill="none" stroke="#333333" stroke-width="1.5"/>
 <line x1="1805.3" y1="618.0" x2="1805.3" y2="662.0" stroke="#333333" stroke-width="1.5"/>
 <text x="1782.3" y="645.0" font-size="14" font-weight="bold" text-anchor="middle">D4</text>
 <text x="1815.3" y="645.0" font-size="13.5">Kebersihan (cleaning_reports)</text>
-<rect x="1825.0" y="898.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="1959.0" y1="962.0" x2="1975.0" y2="946.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1900.0" y="924.9" font-size="15" text-anchor="middle">Petugas</text>
-<text x="1900.0" y="944.1" font-size="15" text-anchor="middle">Kebersihan</text>
-<rect x="95.0" y="1298.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="229.0" y1="1362.0" x2="245.0" y2="1346.0" stroke="#333333" stroke-width="1.5"/>
-<text x="170.0" y="1324.9" font-size="15" text-anchor="middle">Pelapor</text>
-<text x="170.0" y="1344.1" font-size="15" text-anchor="middle">(siapa saja)</text>
+<rect x="1825.0" y="918.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="1959.0" y1="982.0" x2="1975.0" y2="966.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1900.0" y="944.9" font-size="15" text-anchor="middle">Petugas</text>
+<text x="1900.0" y="964.1" font-size="15" text-anchor="middle">Kebersihan</text>
+<rect x="95.0" y="1198.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="229.0" y1="1262.0" x2="245.0" y2="1246.0" stroke="#333333" stroke-width="1.5"/>
+<text x="170.0" y="1224.9" font-size="15" text-anchor="middle">Pelapor</text>
+<text x="170.0" y="1244.1" font-size="15" text-anchor="middle">(siapa saja)</text>
+<rect x="95.0" y="1368.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="229.0" y1="1432.0" x2="245.0" y2="1416.0" stroke="#333333" stroke-width="1.5"/>
+<text x="170.0" y="1394.9" font-size="15" text-anchor="middle">Petugas</text>
+<text x="170.0" y="1414.1" font-size="15" text-anchor="middle">Kebersihan</text>
 <rect x="95.0" y="1683.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="170.0" y="1719.5" font-size="15" text-anchor="middle">Supervisor</text>
 <circle cx="560" cy="1330" r="62" fill="url(#bola)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
@@ -189,48 +201,60 @@
 <text x="560" y="1702.6" font-size="13.5" text-anchor="middle" font-weight="bold">8.0</text>
 <text x="560" y="1719.5" font-size="13.5" text-anchor="middle">Pantau &amp;</text>
 <text x="560" y="1736.4" font-size="13.5" text-anchor="middle">Kelola Laporan</text>
+<g filter="url(#bayang)"><rect x="581.2" y="1158.0" width="237.7" height="44" fill="url(#kotak)"/></g>
+<path d="M818.8,1158.0 H581.2 V1202.0 H818.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="627.2" y1="1158.0" x2="627.2" y2="1202.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="588.2" y1="1158.0" x2="588.2" y2="1202.0" stroke="#333333" stroke-width="1.5"/>
+<text x="608.2" y="1185.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
+<text x="637.2" y="1185.0" font-size="13.5">Lokasi (cleaning_areas)</text>
 <g filter="url(#bayang)"><rect x="905.0" y="1308.0" width="190.0" height="44" fill="url(#kotak)"/></g>
 <path d="M1095.0,1308.0 H905.0 V1352.0 H1095.0" fill="none" stroke="#333333" stroke-width="1.5"/>
 <line x1="951.0" y1="1308.0" x2="951.0" y2="1352.0" stroke="#333333" stroke-width="1.5"/>
 <line x1="912.0" y1="1308.0" x2="912.0" y2="1352.0" stroke="#333333" stroke-width="1.5"/>
 <text x="932.0" y="1335.0" font-size="14" font-weight="bold" text-anchor="middle">D1</text>
 <text x="961.0" y="1335.0" font-size="13.5">Pengguna (users)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1453.0" width="237.7" height="44" fill="url(#kotak)"/></g>
-<path d="M1117.7,1453.0 H880.0 V1497.0 H1117.7" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1453.0" x2="926.0" y2="1497.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1453.0" x2="887.0" y2="1497.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1480.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
-<text x="936.0" y="1480.0" font-size="13.5">Lokasi (cleaning_areas)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1538.0" width="193.9" height="44" fill="url(#kotak)"/></g>
-<path d="M1073.9,1538.0 H880.0 V1582.0 H1073.9" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1538.0" x2="926.0" y2="1582.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1538.0" x2="887.0" y2="1582.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1565.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
-<text x="936.0" y="1565.0" font-size="13.5">Laporan (reports)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1623.0" width="281.4" height="44" fill="url(#kotak)"/></g>
-<path d="M1161.4,1623.0 H880.0 V1667.0 H1161.4" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1623.0" x2="926.0" y2="1667.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1623.0" x2="887.0" y2="1667.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1650.0" font-size="14" font-weight="bold" text-anchor="middle">D4</text>
-<text x="936.0" y="1650.0" font-size="13.5">Kebersihan (cleaning_reports)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1708.0" width="317.9" height="44" fill="url(#kotak)"/></g>
-<path d="M1197.9,1708.0 H880.0 V1752.0 H1197.9" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1708.0" x2="926.0" y2="1752.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1708.0" x2="887.0" y2="1752.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1735.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
-<text x="936.0" y="1735.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1793.0" width="274.1" height="44" fill="url(#kotak)"/></g>
-<path d="M1154.1,1793.0 H880.0 V1837.0 H1154.1" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1793.0" x2="926.0" y2="1837.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1793.0" x2="887.0" y2="1837.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1820.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
-<text x="936.0" y="1820.0" font-size="13.5">Log Aktivitas (activity_log)</text>
-<g filter="url(#bayang)"><rect x="880.0" y="1878.0" width="190.0" height="44" fill="url(#kotak)"/></g>
-<path d="M1070.0,1878.0 H880.0 V1922.0 H1070.0" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="926.0" y1="1878.0" x2="926.0" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="887.0" y1="1878.0" x2="887.0" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
-<text x="907.0" y="1905.0" font-size="14" font-weight="bold" text-anchor="middle">D8</text>
-<text x="936.0" y="1905.0" font-size="13.5">Foto (R2 bucket)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1463.0" width="190.0" height="44" fill="url(#kotak)"/></g>
+<path d="M1090.0,1463.0 H900.0 V1507.0 H1090.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1463.0" x2="946.0" y2="1507.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1463.0" x2="907.0" y2="1507.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1490.0" font-size="14" font-weight="bold" text-anchor="middle">D1</text>
+<text x="956.0" y="1490.0" font-size="13.5">Pengguna (users)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1543.0" width="237.7" height="44" fill="url(#kotak)"/></g>
+<path d="M1137.7,1543.0 H900.0 V1587.0 H1137.7" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1543.0" x2="946.0" y2="1587.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1543.0" x2="907.0" y2="1587.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1570.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
+<text x="956.0" y="1570.0" font-size="13.5">Lokasi (cleaning_areas)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1620.0" width="281.4" height="44" fill="url(#kotak)"/></g>
+<path d="M1181.4,1620.0 H900.0 V1664.0 H1181.4" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1620.0" x2="946.0" y2="1664.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1620.0" x2="907.0" y2="1664.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1647.0" font-size="14" font-weight="bold" text-anchor="middle">D4</text>
+<text x="956.0" y="1647.0" font-size="13.5">Kebersihan (cleaning_reports)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1693.0" width="193.9" height="44" fill="url(#kotak)"/></g>
+<path d="M1093.9,1693.0 H900.0 V1737.0 H1093.9" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1693.0" x2="946.0" y2="1737.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1693.0" x2="907.0" y2="1737.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1720.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
+<text x="956.0" y="1720.0" font-size="13.5">Laporan (reports)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1768.0" width="317.9" height="44" fill="url(#kotak)"/></g>
+<path d="M1217.9,1768.0 H900.0 V1812.0 H1217.9" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1768.0" x2="946.0" y2="1812.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1768.0" x2="907.0" y2="1812.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1795.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
+<text x="956.0" y="1795.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1846.0" width="274.1" height="44" fill="url(#kotak)"/></g>
+<path d="M1174.1,1846.0 H900.0 V1890.0 H1174.1" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1846.0" x2="946.0" y2="1890.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1846.0" x2="907.0" y2="1890.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1873.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
+<text x="956.0" y="1873.0" font-size="13.5">Log Aktivitas (activity_log)</text>
+<g filter="url(#bayang)"><rect x="900.0" y="1928.0" width="190.0" height="44" fill="url(#kotak)"/></g>
+<path d="M1090.0,1928.0 H900.0 V1972.0 H1090.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="946.0" y1="1928.0" x2="946.0" y2="1972.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="907.0" y1="1928.0" x2="907.0" y2="1972.0" stroke="#333333" stroke-width="1.5"/>
+<text x="927.0" y="1955.0" font-size="14" font-weight="bold" text-anchor="middle">D8</text>
+<text x="956.0" y="1955.0" font-size="13.5">Foto (R2 bucket)</text>
 <circle cx="1440" cy="1330" r="62" fill="url(#bola)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="1440" y="1317.6" font-size="13.5" text-anchor="middle" font-weight="bold">7.0</text>
 <text x="1440" y="1334.5" font-size="13.5" text-anchor="middle">Sajikan</text>
@@ -253,67 +277,85 @@
 <line x1="1692.0" y1="1138.0" x2="1692.0" y2="1182.0" stroke="#333333" stroke-width="1.5"/>
 <text x="1712.0" y="1165.0" font-size="14" font-weight="bold" text-anchor="middle">D8</text>
 <text x="1741.0" y="1165.0" font-size="13.5">Foto (R2 bucket)</text>
-<rect x="1825.0" y="1408.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="1959.0" y1="1472.0" x2="1975.0" y2="1456.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1900.0" y="1434.9" font-size="15" text-anchor="middle">Pelapor</text>
-<text x="1900.0" y="1454.1" font-size="15" text-anchor="middle">(siapa saja)</text>
-<circle cx="1440" cy="1620" r="62" fill="url(#bola)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<text x="1440" y="1607.6" font-size="13.5" text-anchor="middle" font-weight="bold">9.0</text>
-<text x="1440" y="1624.5" font-size="13.5" text-anchor="middle">Kato Bot</text>
-<text x="1440" y="1641.4" font-size="13.5" text-anchor="middle">(Tanya Data)</text>
-<g filter="url(#bayang)"><rect x="1233.0" y="1858.0" width="193.9" height="44" fill="url(#kotak)"/></g>
-<path d="M1427.0,1858.0 H1233.0 V1902.0 H1427.0" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="1279.0" y1="1858.0" x2="1279.0" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="1240.0" y1="1858.0" x2="1240.0" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1260.0" y="1885.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
-<text x="1289.0" y="1885.0" font-size="13.5">Laporan (reports)</text>
-<g filter="url(#bayang)"><rect x="1482.9" y="1858.0" width="274.1" height="44" fill="url(#kotak)"/></g>
-<path d="M1757.1,1858.0 H1482.9 V1902.0 H1757.1" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="1528.9" y1="1858.0" x2="1528.9" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="1489.9" y1="1858.0" x2="1489.9" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1509.9" y="1885.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
-<text x="1538.9" y="1885.0" font-size="13.5">Log Aktivitas (activity_log)</text>
-<g filter="url(#bayang)"><rect x="1801.1" y="1858.0" width="317.9" height="44" fill="url(#kotak)"/></g>
-<path d="M2118.9,1858.0 H1801.1 V1902.0 H2118.9" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="1847.1" y1="1858.0" x2="1847.1" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="1808.1" y1="1858.0" x2="1808.1" y2="1902.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1828.1" y="1885.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
-<text x="1857.1" y="1885.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
-<rect x="1825.0" y="1668.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="1959.0" y1="1732.0" x2="1975.0" y2="1716.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1900.0" y="1694.9" font-size="15" text-anchor="middle">LLM Teks</text>
-<text x="1900.0" y="1714.1" font-size="15" text-anchor="middle">(Gemini)</text>
-<rect x="1175.0" y="1468.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="1309.0" y1="1532.0" x2="1325.0" y2="1516.0" stroke="#333333" stroke-width="1.5"/>
-<text x="1250.0" y="1504.5" font-size="15" text-anchor="middle">Supervisor</text>
+<rect x="1795.0" y="1408.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="1929.0" y1="1472.0" x2="1945.0" y2="1456.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1870.0" y="1434.9" font-size="15" text-anchor="middle">Pelapor</text>
+<text x="1870.0" y="1454.1" font-size="15" text-anchor="middle">(siapa saja)</text>
+<circle cx="1480" cy="1620" r="62" fill="url(#bola)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<text x="1480" y="1607.6" font-size="13.5" text-anchor="middle" font-weight="bold">9.0</text>
+<text x="1480" y="1624.5" font-size="13.5" text-anchor="middle">Kato Bot</text>
+<text x="1480" y="1641.4" font-size="13.5" text-anchor="middle">(Tanya Data)</text>
+<g filter="url(#bayang)"><rect x="1233.0" y="1878.0" width="193.9" height="44" fill="url(#kotak)"/></g>
+<path d="M1427.0,1878.0 H1233.0 V1922.0 H1427.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1279.0" y1="1878.0" x2="1279.0" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1240.0" y1="1878.0" x2="1240.0" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1260.0" y="1905.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
+<text x="1289.0" y="1905.0" font-size="13.5">Laporan (reports)</text>
+<g filter="url(#bayang)"><rect x="1452.9" y="1878.0" width="274.1" height="44" fill="url(#kotak)"/></g>
+<path d="M1727.1,1878.0 H1452.9 V1922.0 H1727.1" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1498.9" y1="1878.0" x2="1498.9" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1459.9" y1="1878.0" x2="1459.9" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1479.9" y="1905.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
+<text x="1508.9" y="1905.0" font-size="13.5">Log Aktivitas (activity_log)</text>
+<g filter="url(#bayang)"><rect x="1751.1" y="1878.0" width="317.9" height="44" fill="url(#kotak)"/></g>
+<path d="M2068.9,1878.0 H1751.1 V1922.0 H2068.9" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1797.1" y1="1878.0" x2="1797.1" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1758.1" y1="1878.0" x2="1758.1" y2="1922.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1778.1" y="1905.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
+<text x="1807.1" y="1905.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
+<rect x="1795.0" y="1668.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="1929.0" y1="1732.0" x2="1945.0" y2="1716.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1870.0" y="1694.9" font-size="15" text-anchor="middle">LLM Teks</text>
+<text x="1870.0" y="1714.1" font-size="15" text-anchor="middle">(Gemini)</text>
+<rect x="1215.0" y="1458.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="1349.0" y1="1522.0" x2="1365.0" y2="1506.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1290.0" y="1494.5" font-size="15" text-anchor="middle">Supervisor</text>
 <circle cx="2200" cy="1480" r="62" fill="url(#bola)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
 <text x="2200" y="1467.6" font-size="13.5" text-anchor="middle" font-weight="bold">6.0</text>
 <text x="2200" y="1484.5" font-size="13.5" text-anchor="middle">Buat Ringkasan</text>
 <text x="2200" y="1501.4" font-size="13.5" text-anchor="middle">Harian</text>
-<g filter="url(#bayang)"><rect x="2033.0" y="1228.0" width="193.9" height="44" fill="url(#kotak)"/></g>
-<path d="M2227.0,1228.0 H2033.0 V1272.0 H2227.0" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="2079.0" y1="1228.0" x2="2079.0" y2="1272.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="2040.0" y1="1228.0" x2="2040.0" y2="1272.0" stroke="#333333" stroke-width="1.5"/>
-<text x="2060.0" y="1255.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
-<text x="2089.0" y="1255.0" font-size="13.5">Laporan (reports)</text>
-<rect x="2295.0" y="1278.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<text x="2370.0" y="1304.9" font-size="15" text-anchor="middle">Penjadwal</text>
-<text x="2370.0" y="1324.1" font-size="15" text-anchor="middle">(Cron 17.00)</text>
-<rect x="2315.0" y="1588.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
-<line x1="2449.0" y1="1652.0" x2="2465.0" y2="1636.0" stroke="#333333" stroke-width="1.5"/>
-<text x="2390.0" y="1624.5" font-size="15" text-anchor="middle">Supervisor</text>
-<g filter="url(#bayang)"><rect x="1981.1" y="1738.0" width="317.9" height="44" fill="url(#kotak)"/></g>
-<path d="M2298.9,1738.0 H1981.1 V1782.0 H2298.9" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="2027.1" y1="1738.0" x2="2027.1" y2="1782.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="1988.1" y1="1738.0" x2="1988.1" y2="1782.0" stroke="#333333" stroke-width="1.5"/>
-<text x="2008.1" y="1765.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
-<text x="2037.1" y="1765.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
-<g filter="url(#bayang)"><rect x="2192.9" y="1828.0" width="274.1" height="44" fill="url(#kotak)"/></g>
-<path d="M2467.1,1828.0 H2192.9 V1872.0 H2467.1" fill="none" stroke="#333333" stroke-width="1.5"/>
-<line x1="2238.9" y1="1828.0" x2="2238.9" y2="1872.0" stroke="#333333" stroke-width="1.5"/>
-<line x1="2199.9" y1="1828.0" x2="2199.9" y2="1872.0" stroke="#333333" stroke-width="1.5"/>
-<text x="2219.9" y="1855.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
-<text x="2248.9" y="1855.0" font-size="13.5">Log Aktivitas (activity_log)</text>
+<g filter="url(#bayang)"><rect x="1915.0" y="1228.0" width="190.0" height="44" fill="url(#kotak)"/></g>
+<path d="M2105.0,1228.0 H1915.0 V1272.0 H2105.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1961.0" y1="1228.0" x2="1961.0" y2="1272.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1922.0" y1="1228.0" x2="1922.0" y2="1272.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1942.0" y="1255.0" font-size="14" font-weight="bold" text-anchor="middle">D1</text>
+<text x="1971.0" y="1255.0" font-size="13.5">Pengguna (users)</text>
+<g filter="url(#bayang)"><rect x="1841.2" y="1348.0" width="237.7" height="44" fill="url(#kotak)"/></g>
+<path d="M2078.8,1348.0 H1841.2 V1392.0 H2078.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1887.2" y1="1348.0" x2="1887.2" y2="1392.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1848.2" y1="1348.0" x2="1848.2" y2="1392.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1868.2" y="1375.0" font-size="14" font-weight="bold" text-anchor="middle">D2</text>
+<text x="1897.2" y="1375.0" font-size="13.5">Lokasi (cleaning_areas)</text>
+<g filter="url(#bayang)"><rect x="2053.0" y="1138.0" width="193.9" height="44" fill="url(#kotak)"/></g>
+<path d="M2247.0,1138.0 H2053.0 V1182.0 H2247.0" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="2099.0" y1="1138.0" x2="2099.0" y2="1182.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="2060.0" y1="1138.0" x2="2060.0" y2="1182.0" stroke="#333333" stroke-width="1.5"/>
+<text x="2080.0" y="1165.0" font-size="14" font-weight="bold" text-anchor="middle">D3</text>
+<text x="2109.0" y="1165.0" font-size="13.5">Laporan (reports)</text>
+<g filter="url(#bayang)"><rect x="2184.3" y="1198.0" width="281.4" height="44" fill="url(#kotak)"/></g>
+<path d="M2465.7,1198.0 H2184.3 V1242.0 H2465.7" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="2230.3" y1="1198.0" x2="2230.3" y2="1242.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="2191.3" y1="1198.0" x2="2191.3" y2="1242.0" stroke="#333333" stroke-width="1.5"/>
+<text x="2211.3" y="1225.0" font-size="14" font-weight="bold" text-anchor="middle">D4</text>
+<text x="2240.3" y="1225.0" font-size="13.5">Kebersihan (cleaning_reports)</text>
+<rect x="2315.0" y="1368.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<text x="2390.0" y="1394.9" font-size="15" text-anchor="middle">Penjadwal</text>
+<text x="2390.0" y="1414.1" font-size="15" text-anchor="middle">(Cron 17.00)</text>
+<rect x="2315.0" y="1538.0" width="150.0" height="64" fill="url(#kotak)" stroke="#333333" stroke-width="1.5" filter="url(#bayang)"/>
+<line x1="2449.0" y1="1602.0" x2="2465.0" y2="1586.0" stroke="#333333" stroke-width="1.5"/>
+<text x="2390.0" y="1574.5" font-size="15" text-anchor="middle">Supervisor</text>
+<g filter="url(#bayang)"><rect x="1951.1" y="1778.0" width="317.9" height="44" fill="url(#kotak)"/></g>
+<path d="M2268.9,1778.0 H1951.1 V1822.0 H2268.9" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="1997.1" y1="1778.0" x2="1997.1" y2="1822.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="1958.1" y1="1778.0" x2="1958.1" y2="1822.0" stroke="#333333" stroke-width="1.5"/>
+<text x="1978.1" y="1805.0" font-size="14" font-weight="bold" text-anchor="middle">D6</text>
+<text x="2007.1" y="1805.0" font-size="13.5">Ringkasan Harian (daily_summaries)</text>
+<g filter="url(#bayang)"><rect x="2192.9" y="1678.0" width="274.1" height="44" fill="url(#kotak)"/></g>
+<path d="M2467.1,1678.0 H2192.9 V1722.0 H2467.1" fill="none" stroke="#333333" stroke-width="1.5"/>
+<line x1="2238.9" y1="1678.0" x2="2238.9" y2="1722.0" stroke="#333333" stroke-width="1.5"/>
+<line x1="2199.9" y1="1678.0" x2="2199.9" y2="1722.0" stroke="#333333" stroke-width="1.5"/>
+<text x="2219.9" y="1705.0" font-size="14" font-weight="bold" text-anchor="middle">D7</text>
+<text x="2248.9" y="1705.0" font-size="13.5">Log Aktivitas (activity_log)</text>
 <text x="392.0" y="329.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi, keluhan,</text>
 <text x="392.0" y="345.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto kondisi, ID keluhan</text>
 <text x="392.0" y="279.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ID &amp; status keluhan</text>
@@ -331,21 +373,22 @@
 <text x="1483.6" y="207.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah analisis ulang</text>
 <text x="1593.0" y="329.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">teks keluhan + lokasi</text>
 <text x="1593.0" y="279.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hasil klasifikasi (JSON)</text>
-<text x="372.0" y="849.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">filter lokasi, nama, klaim /</text>
+<text x="372.0" y="849.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi, filter lokasi, klaim /</text>
 <text x="372.0" y="865.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ambil alih, foto bukti</text>
-<text x="372.0" y="783.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan terbuka,</text>
-<text x="372.0" y="799.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">status keluhan</text>
+<text x="372.0" y="783.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan terbuka, status</text>
+<text x="372.0" y="799.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan, deskripsi foto</text>
 <text x="631.0" y="704.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan terbuka,</text>
 <text x="631.0" y="720.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pemegang klaim,</text>
 <text x="631.0" y="736.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi &amp; keluhan</text>
 <text x="468.8" y="704.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">klaim, status, data</text>
 <text x="468.8" y="720.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">bukti, deskripsi foto,</text>
 <text x="468.8" y="736.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buka kembali</text>
-<text x="766.4" y="710.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar petugas aktif</text>
-<text x="763.0" y="849.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto bukti</text>
-<text x="763.0" y="799.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto ada?, berkas foto</text>
-<text x="737.3" y="872.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah</text>
-<text x="737.3" y="888.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buka kembali</text>
+<text x="770.0" y="704.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas aktif?</text>
+<text x="763.0" y="849.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto bukti, deskripsi foto</text>
+<text x="763.0" y="783.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto ada?, berkas foto,</text>
+<text x="763.0" y="799.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">deskripsi tersimpan</text>
+<text x="768.0" y="893.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah</text>
+<text x="768.0" y="909.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buka kembali</text>
 <text x="695.2" y="971.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">konfirmasi /</text>
 <text x="695.2" y="987.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">penolakan</text>
 <text x="375.6" y="888.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log klaim / status /</text>
@@ -356,69 +399,92 @@
 <text x="617.5" y="977.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan</text>
 <text x="512.6" y="953.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">deskripsi</text>
 <text x="512.6" y="969.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto</text>
-<text x="1231.3" y="717.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas aktif?</text>
+<text x="1235.3" y="684.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas aktif?,</text>
+<text x="1235.3" y="700.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">area tanggung jawab</text>
 <text x="1237.0" y="783.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto tugas /</text>
 <text x="1237.0" y="799.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hapus bila terlalu lama</text>
 <text x="1237.0" y="849.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">waktu terima foto</text>
 <text x="1493.2" y="946.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log laporan /</text>
 <text x="1493.2" y="962.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">di luar kampus</text>
-<text x="1390.1" y="711.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi aktif,</text>
-<text x="1390.1" y="727.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar tugas</text>
-<text x="1671.7" y="691.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
-<text x="1671.7" y="707.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+ foto per tugas</text>
-<text x="1668.9" y="761.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cek foto dipakai /</text>
-<text x="1668.9" y="777.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kembar</text>
-<text x="1671.9" y="823.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi, foto tugas,</text>
-<text x="1671.9" y="839.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">posisi GPS, catatan</text>
-<text x="1653.1" y="913.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">status lokasi,</text>
-<text x="1653.1" y="929.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pesan penolakan</text>
-<text x="372.0" y="1359.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data registrasi &amp; login</text>
-<text x="372.0" y="1309.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi</text>
-<text x="425.0" y="1582.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kredensial, data akun</text>
-<text x="425.0" y="1598.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; petugas, perintah hapus</text>
-<text x="311.3" y="1491.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar akun, sesi</text>
-<text x="763.0" y="1359.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data pengguna</text>
+<text x="1489.9" y="706.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi aktif,</text>
+<text x="1489.9" y="722.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar tugas</text>
+<text x="1703.1" y="771.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
+<text x="1703.1" y="787.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+ foto per tugas</text>
+<text x="1637.5" y="681.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cek foto dipakai /</text>
+<text x="1637.5" y="697.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kembar</text>
+<text x="1676.5" y="825.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi, lokasi, foto tugas,</text>
+<text x="1676.5" y="841.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">posisi GPS, catatan</text>
+<text x="1646.7" y="930.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi &amp; tugas, area</text>
+<text x="1646.7" y="946.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">tanggung jawab, status</text>
+<text x="1646.7" y="962.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi, pesan penolakan</text>
+<text x="350.5" y="1319.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data registrasi</text>
+<text x="350.5" y="1335.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; login</text>
+<text x="352.7" y="1252.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi</text>
+<text x="352.7" y="1403.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">username &amp;</text>
+<text x="352.7" y="1419.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">password</text>
+<text x="305.4" y="1352.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sesi</text>
+<text x="425.7" y="1575.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kredensial, data akun,</text>
+<text x="425.7" y="1591.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">uraian tugas &amp; area</text>
+<text x="425.7" y="1607.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas, perintah hapus</text>
+<text x="275.1" y="1511.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar akun, akun</text>
+<text x="275.1" y="1527.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">baru, sesi</text>
+<text x="763.0" y="1359.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data pengguna,</text>
+<text x="763.0" y="1375.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">uraian tugas &amp; area</text>
 <text x="763.0" y="1293.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hash sandi,</text>
 <text x="763.0" y="1309.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jumlah riwayat</text>
+<text x="670.9" y="1275.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi aktif</text>
 <text x="401.2" y="1209.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log akun</text>
-<text x="372.0" y="1744.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">filter waktu,</text>
-<text x="372.0" y="1760.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah hapus</text>
+<text x="372.0" y="1744.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">filter waktu, petugas,</text>
+<text x="372.0" y="1760.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">gedung, perintah hapus</text>
 <text x="372.0" y="1662.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">dashboard, statistik,</text>
-<text x="372.0" y="1678.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan + deskripsi</text>
-<text x="372.0" y="1694.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto, log, QR</text>
-<text x="741.2" y="1594.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi</text>
-<text x="858.4" y="1643.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan</text>
-<text x="835.3" y="1574.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hapus keluhan</text>
-<text x="792.9" y="1707.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
-<text x="789.2" y="1742.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan harian</text>
-<text x="808.0" y="1797.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log aktivitas</text>
-<text x="806.5" y="1859.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hapus foto</text>
+<text x="372.0" y="1678.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">berkas ekspor, laporan</text>
+<text x="372.0" y="1694.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+ deskripsi foto, log, QR</text>
+<text x="795.0" y="1475.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas aktif, area</text>
+<text x="795.0" y="1555.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi</text>
+<text x="795.0" y="1632.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
+<text x="795.0" y="1780.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan harian</text>
+<text x="795.0" y="1940.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hapus foto</text>
+<text x="794.0" y="1744.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan</text>
+<text x="794.0" y="1694.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hapus keluhan</text>
+<text x="798.8" y="1845.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log aktivitas</text>
+<text x="787.1" y="1905.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">salinan + log hapus</text>
 <text x="1236.5" y="1348.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">nama pelapor</text>
-<text x="1258.8" y="1189.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan (tanpa</text>
-<text x="1258.8" y="1205.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data pribadi)</text>
-<text x="1522.0" y="1221.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
-<text x="1522.0" y="1237.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(tanpa nama &amp; GPS)</text>
-<text x="1607.1" y="1229.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto</text>
-<text x="1671.1" y="1416.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan publik,</text>
-<text x="1671.1" y="1432.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan peringkat</text>
-<text x="1649.5" y="1503.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
-<text x="1682.7" y="1565.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
-<text x="1319.5" y="1790.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data agregat</text>
-<text x="1808.5" y="1762.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan tersimpan</text>
-<text x="1458.2" y="1766.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kuota pertanyaan</text>
-<text x="1591.6" y="1737.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log pertanyaan</text>
-<text x="1656.6" y="1695.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan +</text>
-<text x="1656.6" y="1711.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hasil agregat</text>
-<text x="1666.6" y="1634.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
-<text x="1314.9" y="1594.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
-<text x="1371.3" y="1538.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
-<text x="2216.7" y="1333.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan hari ini</text>
-<text x="2260.7" y="1363.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pemicu harian</text>
-<text x="2275.2" y="1580.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah</text>
-<text x="2275.2" y="1596.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buat ulang</text>
-<text x="2004.6" y="1543.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">daftar ringkasan</text>
-<text x="2004.6" y="1559.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan</text>
-<text x="2088.4" y="1640.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">paragraf ringkasan</text>
-<text x="2230.4" y="1678.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan &amp; sorotan</text>
-<text x="2333.9" y="1714.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log ringkasan</text>
+<text x="1233.7" y="1269.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan (tanpa</text>
+<text x="1233.7" y="1285.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data pribadi)</text>
+<text x="1506.8" y="1212.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan kebersihan</text>
+<text x="1506.8" y="1228.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(tanpa nama &amp; GPS)</text>
+<text x="1624.3" y="1263.8" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">foto</text>
+<text x="1670.7" y="1350.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan publik,</text>
+<text x="1670.7" y="1366.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">papan peringkat</text>
+<text x="1651.4" y="1503.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
+<text x="1693.2" y="1563.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
+<text x="1345.3" y="1779.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data agregat</text>
+<text x="1746.9" y="1855.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan tersimpan</text>
+<text x="1498.3" y="1811.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kuota</text>
+<text x="1498.3" y="1827.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
+<text x="1601.2" y="1776.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log</text>
+<text x="1601.2" y="1792.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
+<text x="1685.9" y="1701.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan +</text>
+<text x="1685.9" y="1717.1" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hasil agregat</text>
+<text x="1672.2" y="1633.7" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
+<text x="1352.5" y="1588.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pertanyaan</text>
+<text x="1410.7" y="1532.3" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jawaban</text>
+<text x="2021.5" y="1314.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">petugas</text>
+<text x="2021.5" y="1330.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; area</text>
+<text x="2063.3" y="1455.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lokasi aktif</text>
+<text x="2204.8" y="1279.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan</text>
+<text x="2204.8" y="1295.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hari ini</text>
+<text x="2326.0" y="1314.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laporan</text>
+<text x="2326.0" y="1330.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kebersihan</text>
+<text x="2326.0" y="1346.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">hari ini</text>
+<text x="2275.0" y="1413.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pemicu</text>
+<text x="2275.0" y="1429.9" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">harian</text>
+<text x="2304.2" y="1487.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">perintah</text>
+<text x="2304.2" y="1503.2" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">buat ulang</text>
+<text x="1994.4" y="1543.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">keluhan + rekap</text>
+<text x="1994.4" y="1559.4" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">kerja petugas</text>
+<text x="2072.3" y="1638.6" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">paragraf ringkasan</text>
+<text x="2104.9" y="1668.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ringkasan</text>
+<text x="2104.9" y="1684.5" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">&amp; sorotan</text>
+<text x="2241.6" y="1649.0" font-size="12.5" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">log ringkasan</text>
 </svg>

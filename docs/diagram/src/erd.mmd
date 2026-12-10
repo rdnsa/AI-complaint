@@ -1,0 +1,110 @@
+---
+title: "Entity Relationship Diagram: Basis Data D1 Kato Report"
+---
+erDiagram
+  buildings ||--o{ cleaning_areas : "memiliki"
+  buildings ||--o{ toilets : "memiliki (data lama)"
+  cleaning_areas |o--o{ reports : "lokasi keluhan"
+  cleaning_areas ||--o{ staff_areas : "ditugaskan"
+  users ||--o{ staff_areas : "area tugas"
+  toilets |o--o{ reports : "lokasi keluhan lama"
+  users |o--o{ reports : "pelapor berakun"
+  cleaning_areas ||--o{ cleaning_reports : "lokasi tugas"
+  users ||--o{ cleaning_reports : "petugas"
+  cleaning_reports ||--|{ cleaning_report_tasks : "memuat"
+  users ||--o{ staff_duties : "uraian tugas"
+  reports |o..o{ activity_log : "dicatat (tanpa foreign key)"
+
+  buildings {
+    TEXT code PK
+    TEXT name
+    INTEGER sort_order
+  }
+  cleaning_areas {
+    TEXT id PK
+    TEXT name
+    TEXT building_code FK
+    INTEGER floor
+    TEXT tasks "JSON"
+    INTEGER sort_order
+    INTEGER active
+  }
+  users {
+    TEXT id PK
+    TEXT username UK
+    TEXT name
+    TEXT role "supervisor, staff, reporter"
+    TEXT password_hash
+    TEXT password_salt
+    TEXT job_title
+    TEXT assignment
+    INTEGER active
+  }
+  staff_duties {
+    TEXT staff_id PK,FK
+    INTEGER position PK
+    TEXT text
+  }
+  staff_areas {
+    TEXT staff_id PK,FK
+    TEXT area_id PK,FK
+  }
+  reports {
+    TEXT id PK
+    TEXT area_id FK
+    TEXT toilet_id FK "data lama"
+    TEXT reporter_id FK
+    TEXT description
+    TEXT photo_key
+    TEXT status "new, in_progress, resolved"
+    TEXT staff_name
+    TEXT resolved_at
+    TEXT ai_status "pending, ok, failed"
+    TEXT categories "JSON"
+    TEXT priority "low, medium, high"
+    TEXT summary
+    TEXT recommendation
+    TEXT proof_photo_key
+    TEXT proof_reason "deskripsi foto bukti"
+    TEXT created_at
+  }
+  cleaning_reports {
+    TEXT id PK
+    TEXT area_id FK
+    TEXT staff_id FK
+    TEXT staff_name
+    TEXT note
+    REAL latitude
+    REAL longitude
+    REAL distance_m
+    TEXT location_status "ok, far, unknown"
+    TEXT created_at
+  }
+  cleaning_report_tasks {
+    TEXT report_id PK,FK
+    TEXT task PK
+    TEXT photo_key UK
+    TEXT photo_at
+  }
+  toilets {
+    TEXT id PK
+    TEXT building_code FK
+    INTEGER floor
+    TEXT type
+    INTEGER active
+  }
+  daily_summaries {
+    TEXT date PK
+    INTEGER report_count
+    TEXT summary
+    TEXT highlights "JSON"
+  }
+  activity_log {
+    INTEGER id PK
+    TEXT created_at
+    TEXT action
+    TEXT report_id
+    TEXT actor
+    TEXT summary
+    TEXT details "JSON"
+  }

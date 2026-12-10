@@ -239,6 +239,7 @@ test.describe('Log, rekap, ringkasan, QR', () => {
     await page.goto('/supervisor');
     await page.getByRole('button', { name: 'Buat ulang' }).click();
     await expect(page.getByText('Ringkasan harian tiruan dari LLM.')).toBeVisible();
+    await page.getByRole('button', { name: 'Selengkapnya' }).click();
     await expect(page.getByText('Sorotan tiruan pertama')).toBeVisible();
   });
 

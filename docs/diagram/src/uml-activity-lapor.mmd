@@ -1,0 +1,26 @@
+---
+title: "UML Activity Diagram: Pelapor Mengirim Keluhan"
+---
+flowchart TD
+  start((" ")) --> how{"Ada stiker QR?"}
+  how -- Ya --> scan["Pindai QR, lokasi langsung terisi"]
+  how -- Tidak --> pick["Pilih gedung, lalu lantai atau halamannya"]
+  scan --> write["Tulis keluhan dengan kata-kata sendiri"]
+  pick --> write
+  write --> camera["Buka kamera dan ambil foto keadaan"]
+  camera --> allowed{"Kamera diizinkan?"}
+  allowed -- Tidak --> permit["Izinkan kamera di browser"]
+  permit --> camera
+  allowed -- Ya --> send["Tekan Kirim laporan"]
+  send --> valid{"Isian lengkap?"}
+  valid -- Tidak --> fix["Lengkapi sesuai pesan di layar"]
+  fix --> send
+  valid -- Ya --> received["Lihat halaman status: Laporan kamu sudah masuk"]
+  received --> ai{"Analisis AI berhasil?"}
+  ai -- Ya --> result["Baca kategori, prioritas, dan tindakan untuk petugas"]
+  ai -- Tidak --> plain["Laporan tetap tercatat tanpa hasil analisis"]
+  result --> follow["Pantau status sampai Selesai ditangani"]
+  plain --> follow
+  follow --> finish(((" ")))
+  style start fill:#111,stroke:#111
+  style finish fill:#111,stroke:#fff

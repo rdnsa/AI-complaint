@@ -21,6 +21,8 @@ classDiagram
     -passwordHash : String
     -passwordSalt : String
     +active : Boolean
+    +jobTitle : String
+    +assignment : String
     +createdAt : DateTime
     +login(username, password) Session
     +registerReporter(username, name, password)
@@ -28,6 +30,17 @@ classDiagram
     +addSupervisor(username, name, password)
     +updateAccount(data)
     +deleteAccount(id)
+    +dutiesOf(id)
+    +saveDuties(id, jobTitle, assignment, duties, areas)
+  }
+  class StaffDuty {
+    +staffId : String «PK, FK»
+    +position : Integer «PK»
+    +text : String
+  }
+  class StaffArea {
+    +staffId : String «PK, FK»
+    +areaId : String «PK, FK»
   }
   class Report {
     +id : String «PK»
@@ -52,6 +65,7 @@ classDiagram
     +createdAt : DateTime
     +submit(areaId, description, photoKey)
     +runAnalysis()
+    +previewProof(photoKey) String
     +runProofDescription(photoKey)
     +changeStatus(status, staff, proofPhotoKey)
     +canResolve(status, proofPhoto) Boolean$
@@ -108,11 +122,15 @@ classDiagram
 
   note "Daftar nilai tetap (enumeration)<br/>Role: supervisor | staff | reporter<br/>ReportStatus: new | in_progress | resolved<br/>Priority: low | medium | high<br/>Category: cleanliness | supplies | damage | odor | flooding | other<br/>ProofVerdict (data lama): clean | dirty | wrong_place<br/>AiStatus: pending | ok | failed<br/>CleaningTask: sweep_mop | glass | toilet | trash | gallon | tidy<br/>(data lama: sweep, mop)<br/>LocationStatus: ok | far | unknown"
 
+  User "1" *-- "0..60" StaffDuty : uraian tugas (petugas)
+  User "1" *-- "0..*" StaffArea : memegang area (petugas)
+  User "0..1" <-- "0..*" Report : dibuat oleh (pelapor)
+  User "1" <-- "0..*" CleaningReport : dilaporkan oleh<br/>(petugas)
+  CleaningArea "1" <-- "0..*" StaffArea : area
   CleaningArea "1" <-- "0..*" CleaningReport : dikerjakan di
-  User "1" <-- "0..*" CleaningReport : dilaporkan oleh (petugas)
-  CleaningReport "1" *-- "1..6" CleaningReportTask : memuat
   CleaningArea "1" <-- "0..*" Report : dilaporkan pada
   Toilet "0..1" <-- "0..*" Report : dilaporkan pada (data lama)
-  User "0..1" <-- "0..*" Report : dibuat oleh (pelapor)
+  CleaningReport "1" *-- "1..6" CleaningReportTask : memuat
+  CleaningReport <.. DailySummary : merangkum
+  Report <.. DailySummary : merangkum
   Report "0..1" <.. "0..*" ActivityLog : mencatat
-  DailySummary ..> Report : merangkum

@@ -1,3 +1,5 @@
+import { cpSync } from 'node:fs';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -14,6 +16,16 @@ export default defineConfig({
   plugins: [
     react(),
     { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL) },
+    {
+      name: 'docs-page',
+      apply: 'build',
+      // Serves the documentation at /docs/. Rebuild it with `npm run docs`.
+      closeBundle() {
+        for (const path of ['index.html', 'pdf', 'diagram', 'bpmn', 'layar', 'video']) {
+          cpSync(`${rootDir}docs/${path}`, `${rootDir}dist/docs/${path}`, { recursive: true, filter: (from) => basename(from) !== 'src' });
+        }
+      },
+    },
   ],
   // The Tailwind/PostCSS config lives at the repo root, not inside web/.
   css: { postcss: rootDir },

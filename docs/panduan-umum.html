@@ -50,9 +50,13 @@
   .kaki { margin-top: 10mm; padding-top: 3mm; border-top: 1px solid #EFE4D6;
           font-size: 8.5pt; color: #7A3628; }
   .pecah { page-break-before: always; }
+  .shots { display: flex; gap: 6mm; margin: 4mm 0 5mm; }
+  .shot { margin: 0; width: 52mm; break-inside: avoid; }
+  .shot img { width: 100%; display: block; border: 0.3mm solid #ccc; border-radius: 2mm; }
+  .shot figcaption { font-size: 8.5pt; margin-top: 1.5mm; }
 </style></head><body>
 <div class="sampul">
-  <span class="lencana">Panduan untuk Pengguna &amp; Pimpinan &middot; Edisi 5 November 2026</span>
+  <span class="lencana">Panduan untuk Pengguna &amp; Pimpinan &middot; Edisi 10 Desember 2026</span>
   <h1>Kato Report</h1>
   <p class="sub">Sistem pelaporan kebersihan kampus &middot; UPI Kampus Tasikmalaya &middot; Jln. Dadaha No. 18<br>
   Dokumen ini menjelaskan apa yang sudah dibuat dan cara memakainya, tanpa istilah teknis.</p>
@@ -110,7 +114,7 @@ halaman Gedung A sampai I, serta Lapang Voli.</p>
   </div>
   <div class="kartu">
     <div class="angka">0 akun</div>
-    <div class="angka-ket">yang dibutuhkan pelapor untuk melapor dan petugas untuk bekerja; hanya SPV yang wajib login</div>
+    <div class="angka-ket">yang dibutuhkan pelapor untuk melapor; petugas dan SPV masuk dengan akunnya masing-masing</div>
   </div>
 </div>
 
@@ -119,11 +123,11 @@ halaman Gedung A sampai I, serta Lapang Voli.</p>
   <tr><th>Tahap</th><th>Siapa</th><th>Apa yang terjadi</th></tr>
   <tr><td>Masuk</td><td>Pelapor</td><td>Pindai QR di lokasi (atau pilih lokasi sendiri), tulis keluhan, ambil foto dengan kamera, kirim. Langsung muncul halaman &ldquo;Laporan kamu sudah masuk&rdquo;.</td></tr>
   <tr><td>Dipahami AI</td><td>Kecerdasan buatan (teks)</td><td>Beberapa detik setelah terkirim: jenis masalah, tingkat prioritas, ringkasan rapi, dan perintah kerja untuk petugas.</td></tr>
-  <tr><td>Dikerjakan</td><td>Petugas</td><td>Di tab <strong>Keluhan</strong>, petugas melihat semua keluhan yang belum selesai, yang mendesak lebih dulu. Ia menekan <span class="tombol netral">Saya kerjakan sekarang</span> lalu memilih namanya; pelapor melihat statusnya berubah. Bila petugas itu tidak sempat menyelesaikannya, petugas lain boleh menekan <span class="tombol netral">Ambil alih</span>.</td></tr>
-  <tr><td>Foto bukti</td><td>Petugas</td><td>Setelah dibereskan, petugas menekan <span class="tombol">Sudah selesai &mdash; foto buktinya</span>, memilih namanya, lalu memotret lokasinya dengan kamera. Foto ini wajib. AI tidak memutuskan apa pun soal foto ini.</td></tr>
+  <tr><td>Dikerjakan</td><td>Petugas</td><td>Di tab <strong>Keluhan</strong>, petugas yang sudah masuk dengan akunnya melihat semua keluhan yang belum selesai, yang mendesak lebih dulu. Ia menekan <span class="tombol netral">Saya kerjakan sekarang</span>; namanya langsung tercatat, dan pelapor melihat statusnya berubah. Bila petugas itu tidak sempat menyelesaikannya, petugas lain boleh menekan <span class="tombol netral">Ambil alih</span>.</td></tr>
+  <tr><td>Foto bukti</td><td>Petugas</td><td>Setelah dibereskan, petugas menekan <span class="tombol">Sudah selesai &mdash; foto buktinya</span>, memotret lokasinya dengan kamera, memeriksa hasil fotonya, lalu menekan <span class="tombol">Kirim</span>. Foto ini wajib. AI menuliskan apa yang terlihat pada foto, tetapi tidak memutuskan apa pun.</td></tr>
   <tr><td>Selesai</td><td>Sistem</td><td>Begitu foto bukti terkirim, laporan berstatus selesai. Foto tampil di papan umum berbingkai hijau dengan tulisan &ldquo;Selesai ditangani&rdquo;. Nama, jam, dan foto laporan yang sudah selesai tidak bisa diubah; hanya SPV yang bisa membukanya kembali, bila penyelesaiannya keliru.</td></tr>
   <tr><td>Dipantau</td><td>SPV</td><td>Di dashboard terlihat semua laporan dengan jam masuk dan jam selesainya, siapa yang menanganinya, dan foto buktinya. Di bawah foto bukti, AI menuliskan apa yang terlihat (&ldquo;Deskripsi AI&rdquo;). SPV sebaiknya memeriksa sebagian foto bukti secara acak.</td></tr>
-  <tr><td>Direkap</td><td>Sistem</td><td>Setiap pukul 17.00 WIB, satu paragraf ringkasan hari itu untuk pimpinan.</td></tr>
+  <tr><td>Direkap</td><td>Sistem</td><td>Setiap pukul 17.00 WIB, satu paragraf ringkasan keluhan dan kerja petugas hari itu untuk pimpinan.</td></tr>
 </table>
 <p>Selain keluhan, petugas mengirim <strong>tugas harian</strong>: menyapu &amp; mengepel, mengelap kaca jendela,
 membersihkan toilet, membuang sampah, mengisi ulang galon, dan merapikan ruangan, masing-masing dengan satu foto yang
@@ -133,17 +137,17 @@ menutup keluhan pelapor; keluhan hanya selesai lewat tombol foto bukti pada kelu
 <h2>3. Cara kecerdasan buatan (AI) dipakai</h2>
 <p>Sistem memakai <strong>kecerdasan buatan (AI)</strong> Gemini dari Google untuk dua pekerjaan terpisah.
 <strong>Gemini teks</strong> membaca tulisan: <strong>memahami keluhan</strong>, <strong>membuat ringkasan harian</strong>, dan <strong>Kato Bot</strong> yang menjawab
-pertanyaan tentang data laporan. <strong>Gemini foto</strong> melihat satu jenis foto saja: foto bukti keluhan, lalu menuliskan apa yang terlihat untuk dibaca SPV.
+pertanyaan tentang data laporan. <strong>Gemini foto</strong> melihat satu jenis foto saja: foto bukti keluhan, lalu menuliskan apa yang terlihat untuk dibaca petugas sebelum mengirim dan SPV sesudahnya.
 Tempat yang memakai AI ditandai jelas di aplikasi: &ldquo;Hasil analisis&rdquo; pada laporan, &ldquo;Jawaban Kato Bot&rdquo; pada jawaban chat,
-dan &ldquo;Deskripsi AI&rdquo; di bawah foto bukti pada dashboard SPV.</p>
+dan &ldquo;Deskripsi AI&rdquo; di bawah foto bukti, di halaman petugas sebelum foto dikirim dan di dashboard SPV.</p>
 <table>
   <tr><th></th><th>Gemini teks</th><th>Gemini foto</th></tr>
-  <tr><td>Yang dibaca</td><td>Tulisan pelapor, dan angka-angka data laporan. Tidak pernah foto</td><td>Foto bukti keluhan, ditambah nama lokasi dan tulisan keluhannya sebagai konteks</td></tr>
+  <tr><td>Yang dibaca</td><td>Tulisan pelapor, angka-angka data laporan, dan angka kerja petugas untuk ringkasan harian. Tidak pernah foto</td><td>Foto bukti keluhan, ditambah nama lokasi dan tulisan keluhannya sebagai konteks</td></tr>
   <tr><td>Tugasnya</td><td><strong>Memahami keluhan</strong> (menggolongkan jenis masalah, menentukan prioritas, menyusun ringkasan dan perintah kerja), <strong>membuat ringkasan harian</strong>, dan menjadi otak <strong>Kato Bot</strong></td><td>Menuliskan <strong>satu atau dua kalimat tentang apa yang terlihat</strong> pada foto. Tidak menilai dan tidak pernah menolak foto</td></tr>
-  <tr><td>Kapan bekerja</td><td>Setiap ada laporan masuk, setiap sore pukul 17.00 WIB (atau saat SPV menekan &ldquo;Buat ulang&rdquo;), dan setiap ada pertanyaan ke Kato Bot</td><td>Sekali setiap keluhan ditutup, sesudah keluhan itu berstatus selesai</td></tr>
-  <tr><td>Kalau layanannya sedang gangguan</td><td>Laporan tetap masuk dan tetap tampil, hanya tanpa label; SPV bisa menekan &ldquo;Analisis ulang&rdquo;. Kato Bot menjawab bahwa ia tidak dapat menjawab saat ini. Petugas tetap bisa menutup keluhan</td><td>Keluhan tetap selesai, hanya fotonya tanpa deskripsi. Log aktivitas mencatat &ldquo;Deskripsi foto gagal&rdquo;</td></tr>
+  <tr><td>Kapan bekerja</td><td>Setiap ada laporan masuk, setiap sore pukul 17.00 WIB (atau saat SPV menekan &ldquo;Buat ulang&rdquo;), dan setiap ada pertanyaan ke Kato Bot</td><td>Setiap kali petugas mengambil foto bukti, sebelum foto itu dikirim; foto yang diulang dibaca lagi. Bila deskripsinya belum ada saat keluhan ditutup, dicoba sekali lagi sesudahnya</td></tr>
+  <tr><td>Kalau layanannya sedang gangguan</td><td>Laporan tetap masuk dan tetap tampil, hanya tanpa label; SPV bisa menekan &ldquo;Analisis ulang&rdquo;. Kato Bot menjawab bahwa ia tidak dapat menjawab saat ini. Petugas tetap bisa menutup keluhan</td><td>Petugas tetap bisa mengirim fotonya dan keluhan tetap selesai, hanya tanpa deskripsi. Log aktivitas mencatat &ldquo;Deskripsi foto gagal&rdquo;</td></tr>
 </table>
-<p><strong>AI tidak memutuskan apakah keluhan selesai.</strong> Keluhan selesai begitu foto buktinya terkirim. Deskripsi AI ditulis sesudahnya, sebagai bantuan bagi SPV, dan bisa saja keliru.
+<p><strong>AI tidak memutuskan apakah keluhan selesai.</strong> Keluhan selesai begitu petugas mengirim foto buktinya, apa pun isi Deskripsi AI. Tulisan itu hanya bantuan bagi petugas dan SPV, dan bisa saja keliru.
 Foto dari pelapor dan foto tugas harian tidak dikirim ke AI mana pun.
 Foto tugas harian dijaga oleh aturan lain (foto dari kamera langsung, batas umur foto, GPS; lihat bagian 6B).
 Foto bukti keluhan dijaga dengan cara lain lagi: tampil terbuka, tercatat, dan bisa ditindaklanjuti SPV (lihat bagian 11).
@@ -175,8 +179,8 @@ dan dalam beberapa detik Kato Bot menjawab dengan angka nyata dari data laporan,
 <p>Ada tiga pihak: <strong>pelapor</strong>, <strong>petugas kebersihan</strong>, dan <strong>SPV</strong> (pengawas). Di halaman depan,
 pelapor dan petugas punya pintu masing-masing: kartu <span class="tombol netral">Saya pelapor</span> dan kartu
 <span class="tombol netral">Saya petugas</span>. SPV masuk lewat tombol <span class="tombol netral">Masuk</span> di bagian atas halaman depan.
-<strong>Hanya SPV yang wajib login.</strong> Pelapor boleh membuat akun, tetapi hanya untuk ikut papan peringkat.
-Petugas tidak pernah login, cukup memilih namanya dari daftar.</p>
+<strong>Petugas dan SPV wajib login.</strong> Akun petugas dibuatkan SPV. Pelapor boleh membuat akun sendiri, tetapi hanya untuk ikut papan peringkat.
+Pintu yang sama juga ada di bilah menu halaman depan: <em>Laporan Petugas</em> dan <em>Lapor Keluhan</em>.</p>
 <table>
   <tr><th>Peran</th><th>Perlu login?</th><th>Bisa melakukan apa</th></tr>
   <tr>
@@ -186,18 +190,18 @@ Petugas tidak pernah login, cukup memilih namanya dari daftar.</p>
   </tr>
   <tr>
     <td><strong>Petugas kebersihan</strong></td>
-    <td><strong>Tidak pernah.</strong> SPV menambahkan namanya; petugas memilih namanya dari daftar saat bertindak</td>
-    <td>Mengerjakan <strong>Keluhan</strong> (mengklaim, mengambil alih, menyelesaikan dengan foto bukti dari kamera) dan mengirim <strong>Tugas harian</strong> (enam tugas, masing-masing dengan foto)</td>
+    <td>Ya, dengan akun yang dibuatkan SPV</td>
+    <td>Mengerjakan <strong>Keluhan</strong> (mengklaim, mengambil alih, menyelesaikan dengan foto bukti dari kamera) mengirim <strong>Tugas harian</strong> (enam tugas, masing-masing dengan foto), dan melihat area tanggung jawabnya</td>
   </tr>
   <tr>
     <td><strong>SPV</strong><br>(pengawas)</td>
     <td>Ya, dengan username dan password. Satu akun bawaan sudah tersedia; SPV dapat menambah akun SPV lain</td>
-    <td>Memantau semua laporan dan pekerjaan petugas, membaca grafik dan log, mengekspor data ke Excel, mengelola nama petugas dan akun SPV, mencetak stiker QR, menghapus laporan spam, meminta analisis ulang, membuka kembali laporan yang sudah selesai</td>
+    <td>Memantau semua laporan dan pekerjaan petugas, membaca grafik dan log, mengekspor data ke Excel, CSV, atau PDF, mengelola akun petugas dan SPV (termasuk mengatur password baru), mengisi uraian tugas dan area tanggung jawab tiap petugas, mencetak stiker QR, menghapus laporan spam, meminta analisis ulang, membuka kembali laporan yang sudah selesai</td>
   </tr>
   <tr>
     <td><strong>Pimpinan</strong></td>
     <td>Memakai akun SPV</td>
-    <td>Membaca ringkasan harian, grafik tab Ringkasan, rekap kebersihan per area, dan log aktivitas</td>
+    <td>Membaca ringkasan harian, grafik di tab Dashboard, rekap kebersihan per area, dan log aktivitas</td>
   </tr>
   <tr>
     <td><strong>Umum</strong></td>
@@ -207,7 +211,7 @@ Petugas tidak pernah login, cukup memilih namanya dari daftar.</p>
 </table>
 <div class="catatan">
   Alamat sistem: <strong>ai-complaint.yvrtz.workers.dev</strong>. Halaman petugas ada di
-  <strong>/staff</strong>, dashboard SPV di <strong>/supervisor</strong>. Tidak ada aplikasi yang perlu dipasang; semuanya dibuka lewat browser ponsel
+  <strong>/staff</strong>, dashboard SPV di <strong>/supervisor</strong>; keduanya baru terbuka setelah masuk. Tidak ada aplikasi yang perlu dipasang; semuanya dibuka lewat browser ponsel
   atau komputer. Di bagian atas setiap halaman ada tombol bahasa <span class="tombol netral">ID</span> <span class="tombol netral">EN</span> untuk mengganti
   tampilan antara Indonesia dan Inggris, dan sakelar bulat bergambar matahari/bulan untuk mengganti tema terang atau gelap.
   <strong>Tema gelap adalah bawaan</strong>; tema terang dipakai bila dipilih lewat sakelar itu, dan pilihan bahasa serta tema diingat di browser yang sama.
@@ -233,7 +237,7 @@ Petugas tidak pernah login, cukup memilih namanya dari daftar.</p>
   <div>
     <h3>Pastikan lokasinya benar</h3>
     <p>Periksa dua pilihan: <em>Gedung</em> dan <em>Lantai / Halaman</em>. Satu QR mewakili satu lantai, satu halaman, satu gedung utuh,
-    atau satu tempat seperti Lapang Voli. Bila yang terbuka justru halaman petugas (misalnya HP milik petugas), ketuk
+    atau satu tempat seperti Lapang Voli. Bila yang terbuka justru halaman petugas (karena di HP itu ada petugas yang sedang masuk), ketuk
     <span class="tombol netral">Saya pelapor</span> di bagian atas halaman. Bila muncul &ldquo;QR tidak dikenal. Pilih lokasi di atas.&rdquo;, pilih lokasinya sendiri.</p>
   </div>
 </div>
@@ -286,6 +290,11 @@ Petugas tidak pernah login, cukup memilih namanya dari daftar.</p>
   </div>
 </div>
 
+<div class="shots">
+  <figure class="shot"><img src="layar/formulir-keluhan.png" alt="Formulir pelapor dengan gedung, lantai, isi keluhan, dan tombol Buka kamera"><figcaption>Formulir pelapor: pilih lokasi, tulis keluhan, lalu foto keadaannya.</figcaption></figure>
+  <figure class="shot"><img src="layar/status-laporan.png" alt="Halaman status laporan dengan foto keadaan dan urutan status penanganan"><figcaption>Halaman status: laporan ini sudah selesai ditangani.</figcaption></figure>
+</div>
+
 <h3>Akun (tidak wajib)</h3>
 <p>Di halaman depan ada tombol <span class="tombol netral">Masuk</span> dan <span class="tombol">Daftar</span>.
 Mendaftar di halaman <em>Daftar Akun Pelapor</em> hanya butuh <em>Username</em> (huruf, angka, titik, garis bawah, atau strip; minimal 3 karakter),
@@ -302,13 +311,17 @@ diterima dan ditangani sama cepatnya, hanya tidak diperingkat.</p>
 </ul>
 
 <h2 class="pecah">6. Panduan petugas kebersihan</h2>
-<p>Petugas <strong>tidak perlu login dan tidak perlu password</strong>. Semuanya dikerjakan dari HP. Halaman petugas punya dua tab
-di bagian atas: <span class="tombol netral">Keluhan</span> (menangani laporan dari pelapor) dan <span class="tombol netral">Tugas harian</span>
+<p>Petugas masuk dengan <strong>akunnya sendiri</strong>. Username dan password awal diberikan SPV. <span class="internal">Username berbentuk nama depan di upi.edu, misalnya <em>dimas@upi.edu</em> (diberi angka bila sudah terpakai: <em>dimas2@upi.edu</em>), dan password awalnya <em>123456</em>. </span>Semuanya dikerjakan dari HP. Halaman petugas punya dua tab: <span class="tombol netral">Keluhan</span> (menangani laporan dari pelapor) dan <span class="tombol netral">Tugas harian</span>
 (enam tugas rutin per lokasi).</p>
 
 <div class="alur">
-  Buka halaman petugas &rarr; pilih tab <em>Keluhan</em> atau <em>Tugas harian</em> &rarr; kerjakan &rarr;
-  foto dengan kamera &rarr; selesai.
+  Buka halaman petugas &rarr; masuk dengan akunmu &rarr; pilih tab <em>Keluhan</em> atau <em>Tugas harian</em> &rarr; kerjakan &rarr;
+  foto dengan kamera &rarr; kirim.
+</div>
+
+<div class="shots">
+  <figure class="shot"><img src="layar/keluhan-petugas.png" alt="Daftar keluhan petugas dengan tombol Sudah selesai dan Ambil alih"><figcaption>Tab Keluhan: keluhan yang belum selesai, beserta nama yang mengerjakannya.</figcaption></figure>
+  <figure class="shot"><img src="layar/tugas-harian.png" alt="Tab Tugas harian dengan area tanggung jawab dan pilihan lokasi"><figcaption>Tab Tugas harian: area tanggung jawab dan pilihan lokasi.</figcaption></figure>
 </div>
 
 <h3>Membuka halaman petugas</h3>
@@ -316,9 +329,13 @@ di bagian atas: <span class="tombol netral">Keluhan</span> (menangani laporan da
   <li><strong>Dari alamat sistem:</strong> di halaman depan tekan kartu <span class="tombol netral">Saya petugas</span> (&ldquo;Selesaikan keluhan dan tugas harian.&rdquo;).</li>
   <li><strong>Dari QR di lokasi:</strong> pindai QR, lalu tekan <span class="tombol netral">Saya petugas</span> pada sakelar di bagian atas (sakelar ini sama untuk pelapor dan petugas).
   Halaman terbuka dengan lokasi sudah terpilih; tab <em>Keluhan</em> yang dibuka bila ada keluhan menunggu di lokasi itu, selain itu tab <em>Tugas harian</em>.
-  Setelah kamu memilih namamu sekali, HP mengingatnya: lain kali, begitu memindai QR, halaman petugas langsung terbuka.</li>
+  Selama kamu masih masuk di HP itu, memindai QR langsung membuka halaman petugas.</li>
+  <li><strong>Masuk:</strong> bila kamu belum masuk, halaman <em>Masuk</em> terbuka lebih dulu. Isi <em>Username atau email petugas</em> dan <em>Password</em>, tekan <span class="tombol">Masuk</span>,
+  dan halaman petugas terbuka, dengan lokasi dari QR tetap terpilih. Bila tertulis &ldquo;Username atau password salah&rdquo;, periksa lagi ketikanmu atau minta SPV mengatur password baru.</li>
+  <li><strong>Sesudah masuk:</strong> namamu tertulis di kartu <em>&ldquo;Masuk sebagai petugas&rdquo;</em> di bagian atas, dengan tombol <span class="tombol netral">Keluar</span>. Kamu perlu masuk lagi setelah 12 jam.
+  Bila HP dipakai bergantian, tekan <em>Keluar</em> sebelum menyerahkannya.</li>
 </ul>
-<p>Namamu tidak ada di daftar? Minta SPV menambahkannya. Sistem tidak mengirim notifikasi; cara mengetahui ada keluhan baru
+<p>Belum punya akun? Minta SPV membuatkannya. Sistem tidak mengirim notifikasi; cara mengetahui ada keluhan baru
 adalah membuka halaman petugas.</p>
 
 <h3>A. Keluhan</h3>
@@ -338,8 +355,8 @@ adalah membuka halaman petugas.</p>
   <div class="nomor">2</div>
   <div>
     <h3>Tekan <span class="tombol netral">Saya kerjakan sekarang</span></h3>
-    <p>Kartu kini hanya menampilkan pilihan nama serta tombol lanjut dan batal. Pilih namamu (nama terakhir di HP ini sudah terisi), lalu tekan
-    <span class="tombol">Ya, saya yang kerjakan</span>. Pelapor melihat &ldquo;Sedang dikerjakan petugas&rdquo; beserta namamu. Kartu menampilkan
+    <p>Sekali tekan, keluhan itu langsung tercatat atas namamu, tanpa pertanyaan lagi.
+    Pelapor melihat &ldquo;Sedang dikerjakan petugas&rdquo; beserta namamu. Kartu menampilkan
     &ldquo;Kamu yang mengerjakan ini&rdquo;. Langkah ini boleh dilewati kalau langsung selesai.</p>
   </div>
 </div>
@@ -350,7 +367,7 @@ adalah membuka halaman petugas.</p>
     <h3>Sudah ada yang mengerjakan? Tekan <span class="tombol netral">Ambil alih</span></h3>
     <p>Pada kartu tertulis <em>&ldquo;Sedang dikerjakan (nama)&rdquo;</em> dan <em>&ldquo;Belum ada foto bukti. Siapa pun boleh mengambil alih sampai selesai.&rdquo;</em>
     Mengerjakan keluhan bukan kunci: selama belum selesai dengan foto bukti, petugas lain boleh menekan <span class="tombol netral">Ambil alih</span>,
-    memilih namanya, lalu <span class="tombol">Ya, saya ambil alih</span>. Pengambilalihan tercatat di log aktivitas
+    lalu <span class="tombol">Ya, saya ambil alih</span> (atau <span class="tombol netral">Batal</span>). Pengambilalihan tercatat di log aktivitas
     (&ldquo;X mengambil alih laporan di &hellip; dari Y&rdquo;). Gunanya supaya keluhan tidak mengendap pada orang yang belum sempat mengerjakannya.</p>
   </div>
 </div>
@@ -367,21 +384,32 @@ adalah membuka halaman petugas.</p>
   <div class="nomor">5</div>
   <div>
     <h3>Tekan <span class="tombol">Sudah selesai &mdash; foto buktinya</span></h3>
-    <p>Kartu kini hanya menampilkan pilihan nama, <span class="tombol">Lanjut foto bukti</span>, dan <span class="tombol netral">Batal</span>. Pilih namamu, tekan <span class="tombol">Lanjut foto bukti</span>, lalu kamera terbuka.
+    <p>Kamera langsung terbuka.
     Foto tempat yang <em>sudah</em> bersih, bagian yang dikeluhkan terlihat jelas, lampu menyala, <strong>tanpa orang</strong>. Tekan
-    <span class="tombol">Ambil foto</span>. Tunggu sebentar: tulisan pada tombol berubah menjadi &ldquo;Mengunggah&hellip;&rdquo;.</p>
+    <span class="tombol">Ambil foto</span>.</p>
   </div>
 </div>
 
 <div class="langkah">
   <div class="nomor">6</div>
   <div>
+    <h3>Periksa fotonya, lalu tekan <span class="tombol">Kirim</span></h3>
+    <p>Foto tampil di kartu dan langsung diunggah; selama itu tombol kirim bertuliskan &ldquo;Mengunggah&hellip;&rdquo;. Di bawah foto tertulis <em>&ldquo;AI sedang membaca foto&hellip;&rdquo;</em>,
+    lalu <em>&ldquo;Deskripsi AI: &hellip;&rdquo;</em>, yaitu apa yang terlihat pada fotomu. Bila tulisan itu tidak datang dalam 15 detik, muncul <em>&ldquo;Deskripsi AI belum tersedia. Foto tetap bisa dikirim.&rdquo;</em>
+    Kamu tidak perlu menunggunya. Fotonya kurang jelas? Tekan <span class="tombol netral">Foto ulang</span>. Sudah bagus? Tekan <span class="tombol">Kirim</span>.
+    <strong>Keluhan baru selesai setelah <em>Kirim</em> ditekan.</strong></p>
+  </div>
+</div>
+
+<div class="langkah">
+  <div class="nomor">7</div>
+  <div>
     <h3>Lihat hasilnya</h3>
     <p><strong>Berhasil:</strong> muncul <em>&ldquo;Laporan selesai. Terima kasih!&rdquo;</em> dan beberapa detik kemudian keluhan hilang dari daftar. Nama, jam, dan foto laporan yang sudah selesai tidak bisa diubah lagi oleh petugas;
     kalau ternyata keliru, beri tahu SPV, karena hanya SPV yang bisa.<br>
-    <strong>Gagal:</strong> muncul kotak merah berisi pesan kesalahannya, misalnya <em>&ldquo;Gagal menghubungi server&rdquo;</em>. Bila sinyal putus, pesannya bisa berupa tulisan dari browser, kadang berbahasa Inggris. Laporan tetap terbuka. Periksa sinyal, lalu tekan lagi
-    <em>Sudah selesai &mdash; foto buktinya</em>. Kalau terus begitu, beri tahu SPV.<br>
-    <strong>Fotonya dilihat orang.</strong> AI tidak memutuskan apa pun soal fotomu: ia hanya menuliskan apa yang terlihat untuk dibaca SPV. Foto itu tampil terbuka di papan umum dan tersimpan bersama namamu, dan fotonya juga dikirim ke layanan AI, jadi cukup perlihatkan tempatnya dan hindari memotret orang. SPV bisa memeriksanya dan mengembalikan keluhan ke daftar;
+    <strong>Gagal:</strong> muncul kotak merah berisi pesan kesalahannya, misalnya <em>&ldquo;Gagal menghubungi server&rdquo;</em>. Bila sinyal putus, pesannya bisa berupa tulisan dari browser, kadang berbahasa Inggris. Laporan tetap terbuka. Periksa sinyal, lalu tekan
+    <em>Kirim</em> sekali lagi. Bila <em>Kirim</em> tidak bisa ditekan, fotonya belum terunggah: tekan <em>Foto ulang</em>. Kalau terus begitu, beri tahu SPV.<br>
+    <strong>Fotonya dilihat orang.</strong> AI tidak memutuskan apa pun soal fotomu: ia hanya menuliskan apa yang terlihat untuk dibaca olehmu dan SPV. Foto yang kamu kirim tampil terbuka di papan umum dan tersimpan bersama namamu. Setiap foto bukti yang kamu ambil, termasuk yang diulang, juga dikirim ke layanan AI, jadi cukup perlihatkan tempatnya dan hindari memotret orang. SPV bisa memeriksanya dan mengembalikan keluhan ke daftar;
     bila itu terjadi, keluhan muncul lagi sebagai keluhan baru dan dikerjakan seperti biasa.</p>
   </div>
 </div>
@@ -391,10 +419,10 @@ adalah membuka halaman petugas.</p>
 <div class="langkah">
   <div class="nomor">1</div>
   <div>
-    <h3>Pilih tab <span class="tombol netral">Tugas harian</span>, namamu, dan lokasinya</h3>
-    <p>Di kotak <em>&ldquo;Siapa kamu?&rdquo;</em> pilih <em>&ldquo;&mdash; Pilih namamu &mdash;&rdquo;</em> lalu namamu (HP mengingatnya; pastikan namamu sendiri yang terpilih, terutama
-    bila HP dipakai bergantian). Lalu pilih <em>Gedung</em> dan <em>Lantai / Halaman</em>. Bila belum dipilih, tertulis &ldquo;Pilih lokasi dulu.&rdquo;
-    Kamu boleh mengirim di lokasi mana pun; petugas tidak punya lokasi tetap.</p>
+    <h3>Pilih tab <span class="tombol netral">Tugas harian</span> dan lokasinya</h3>
+    <p>Bila SPV sudah menetapkan area untukmu, kartu <em>&ldquo;Tanggung jawab Anda&rdquo;</em> tampil di tab ini: daftar areamu, yang bisa diketuk untuk langsung mulai di sana, dan tugas di setiap area.
+    Untuk lokasi lain, pilih <em>Gedung</em> dan <em>Lantai / Halaman</em>. Bila belum dipilih, tertulis &ldquo;Pilih lokasi dulu.&rdquo;
+    Kartu itu hanya petunjuk: kamu boleh mengirim di lokasi mana pun, dan semuanya tetap dihitung. Bila kartunya tidak ada, SPV belum menetapkan area untukmu.</p>
   </div>
 </div>
 
@@ -442,8 +470,9 @@ adalah membuka halaman petugas.</p>
 </div>
 
 <div class="catatan">
-  <strong>Pakai namamu sendiri.</strong> Semua yang kamu kerjakan tercatat atas nama yang dipilih, lengkap dengan
-  foto dan jamnya. Pada keluhan, nama ditanyakan setiap kali kamu bertindak (mengklaim, mengambil alih, menyelesaikan), dengan nama terakhir di HP sebagai isian awal; periksa sebelum menekan tombol konfirmasi.
+  <strong>Pakai akunmu sendiri.</strong> Semua yang kamu kerjakan tercatat atas nama akun yang sedang masuk, lengkap dengan
+  foto dan jamnya. Jangan meminjamkan password. Sebelum mulai bekerja dengan HP yang dipakai bergantian, periksa nama di kartu &ldquo;Masuk sebagai petugas&rdquo;.
+  Password tidak bisa diganti dari halaman petugas; minta SPV menggantinya, terutama bila kamu masih memakai password awal.
 </div>
 
 <h2 class="pecah">7. Panduan SPV (pengawas)</h2>
@@ -451,7 +480,7 @@ adalah membuka halaman petugas.</p>
 di dashboard tidak ada tombol untuk menandai laporan selesai. Sebaliknya, hanya SPV yang bisa <strong>membuka kembali</strong> laporan yang sudah selesai (dijelaskan di bawah).</p>
 
 <h3>Masuk</h3>
-<p>Di halaman depan tekan <span class="tombol netral">Masuk</span>, isi <em>Username</em> dan <em>Password</em>, tekan
+<p>Di halaman depan tekan <span class="tombol netral">Masuk</span>, isi <em>Username atau email petugas</em> (untuk SPV: username) dan <em>Password</em>, tekan
 <span class="tombol">Masuk</span>. SPV langsung dibawa ke <strong>Dashboard Supervisor</strong>. Sesi berlaku 12 jam, lalu perlu masuk kembali. Tombol
 <span class="tombol netral">Keluar</span> ada di kanan atas. Selama masih login, halaman depan menampilkan tombol &ldquo;Buka dashboard supervisor&rdquo;.</p>
 
@@ -459,24 +488,28 @@ di dashboard tidak ada tombol untuk menandai laporan selesai. Sebaliknya, hanya 
   <div class="nomor">1</div>
   <div>
     <h3>Ganti password bawaan, segera</h3>
-    <p>Akun bawaan adalah <em>admin</em> dengan password <em>Admin123!</em>, dan password itu tertulis di berkas migrasi yang ada di kode program.
-    Di tab <strong>Petugas &amp; Supervisor</strong>, tekan <span class="tombol netral">Ubah</span> pada akun admin,
+    <p>Username dan password awal akun SPV bawaan diberikan pengelola sistem. <span class="internal">Akun bawaan adalah <em>admin</em> dengan password <em>Admin123!</em>, dan password itu tertulis di berkas migrasi yang ada di kode program. </span>Ganti password itu sebelum sistem dipakai.
+    Di tab <strong>Pengelolaan</strong> &rarr; <em>Petugas &amp; Supervisor</em>, tekan <span class="tombol netral">Ubah</span> pada akun itu,
     isi <em>Password baru</em> (minimal 8 karakter), tekan <span class="tombol">Simpan</span>.</p>
   </div>
 </div>
 
-<h3>Lima tab di Dashboard Supervisor</h3>
+<h3>Tiga tab di Dashboard Supervisor</h3>
 <table>
   <tr><th>Tab</th><th>Isinya</th></tr>
-  <tr><td><strong>Ringkasan</strong></td><td>Halaman awal, satu halaman penuh: pilihan tanggal, angka utama, lalu bagian Laporan Petugas dan bagian Keluhan yang dibuka dengan ringkasan AI (dibahas di bagian 8).</td></tr>
+  <tr><td><strong>Dashboard</strong></td><td>Halaman awal, dengan tiga tampilan: <em>Ringkasan</em> (ringkasan AI dan angka utama), <em>Laporan Petugas</em>, dan <em>Keluhan</em>. Tanggal, petugas, dan gedung bisa disaring, dan datanya bisa diekspor (dibahas di bagian 8).</td></tr>
   <tr><td><strong>Laporan</strong></td><td>Dua bagian, dipilih dengan sakelar kecil: <em>Kebersihan</em> (paling kiri dan terbuka lebih dulu; rekap harian dan foto tugas harian petugas) dan <em>Keluhan</em> (daftar laporan dari pelapor). Angka merah pada tab dan pada pilihan <em>Kebersihan</em> menandai laporan kebersihan hari ini yang dikirim dari luar kampus atau tanpa GPS.</td></tr>
-  <tr><td><strong>Log aktivitas</strong></td><td>Jejak semua kejadian yang tidak bisa dihapus.</td></tr>
-  <tr><td><strong>Petugas &amp; Supervisor</strong></td><td>Menambah, mengubah, menonaktifkan, dan menghapus nama petugas serta akun SPV.</td></tr>
-  <tr><td><strong>QR lokasi</strong></td><td>Mencetak atau mengunduh stiker QR setiap lokasi.</td></tr>
+  <tr><td><strong>Pengelolaan</strong></td><td>Tiga bagian, dipilih dengan sakelar kecil: <em>Log aktivitas</em> (jejak semua kejadian, tidak bisa dihapus), <em>Petugas &amp; Supervisor</em> (akun petugas dan SPV, uraian tugas, dan area tanggung jawab), dan <em>QR lokasi</em> (mencetak atau mengunduh stiker QR setiap lokasi).</td></tr>
 </table>
-<p>Kedua daftar di tab Laporan menyegarkan diri tiap 30 detik; daftar Keluhan berhenti menyegarkan saat tab browser tidak sedang dilihat. Log aktivitas diperbarui saat tabnya dibuka atau saringannya diubah. <strong>Kato Bot</strong> tidak ada di dashboard sebagai tab;
-ia ikon melayang yang ada di setiap halaman (bagian 9). Bila SPV sedang masuk, Kato Bot boleh menjawab per nama petugas, misalnya
+<p>Di komputer ketiga tab ada di bagian atas halaman, di ponsel di bilah bawah layar.
+Kedua daftar di tab Laporan menyegarkan diri tiap 30 detik; daftar Keluhan berhenti menyegarkan saat tab browser tidak sedang dilihat. Log aktivitas diperbarui saat bagiannya dibuka atau saringannya diubah. <strong>Kato Bot</strong> tidak ada di dashboard sebagai tab;
+ia ikon melayang yang ada di setiap halaman (bagian 9). Bila SPV atau petugas sedang masuk, Kato Bot boleh menjawab per nama petugas, misalnya
 <em>&ldquo;Petugas siapa yang paling banyak menyelesaikan laporan minggu ini?&rdquo;</em>.</p>
+
+<div class="shots">
+  <figure class="shot"><img src="layar/ringkasan-supervisor.png" alt="Dashboard supervisor dengan rentang tanggal, saringan, tombol Ekspor, dan angka hari ini"><figcaption>Tab Dashboard: rentang tanggal, saringan, Ekspor, dan angka hari ini.</figcaption></figure>
+  <figure class="shot"><img src="layar/daftar-keluhan-supervisor.png" alt="Daftar keluhan supervisor dengan prioritas, isi laporan asli, dan tindakan yang disarankan AI"><figcaption>Tab Laporan: kartu keluhan dengan prioritas dan saran tindakan dari AI.</figcaption></figure>
+</div>
 
 <h3>Tab Laporan &rarr; Keluhan</h3>
 <ul>
@@ -501,13 +534,13 @@ ia ikon melayang yang ada di setiap halaman (bagian 9). Bila SPV sedang masuk, K
   <tr><td>Foto</td><td>Foto keadaan dari pelapor; setelah selesai, foto bukti berbingkai hijau dengan tulisan &ldquo;Bukti penyelesaian&rdquo;.</td></tr>
   <tr><td>&ldquo;Deskripsi AI: &hellip;&rdquo;</td><td>Satu atau dua kalimat dari AI tentang apa yang terlihat pada foto bukti, tepat di bawah foto itu (dijelaskan di bawah tabel ini).</td></tr>
   <tr><td>&ldquo;Ditangani: nama&rdquo;</td><td>Nama petugas yang terakhir mengklaim atau menyelesaikan laporan itu.</td></tr>
-  <tr><td><span class="tombol netral">Analisis ulang</span></td><td>Hanya muncul bila analisis otomatis gagal. Tekan sekali; hasilnya muncul beberapa detik kemudian.</td></tr>
+  <tr><td><span class="tombol netral">Analisis ulang</span></td><td>Muncul selama analisis otomatis belum berhasil, karena gagal atau macet di tengah jalan. Pada laporan yang baru masuk, tunggu beberapa detik dulu. Tekan sekali; hasilnya muncul beberapa detik kemudian.</td></tr>
   <tr><td><span class="tombol netral">Buka kembali</span></td><td>Hanya muncul pada laporan yang sudah selesai. Mengembalikan laporan ke daftar petugas; ada konfirmasi (dijelaskan di bawah tabel ini).</td></tr>
   <tr><td><span class="tombol netral">Hapus</span></td><td>Untuk laporan yang jelas spam atau tidak pantas, karena daftar laporan terbuka untuk umum dan tidak ada pembatas jumlah kiriman. Ada konfirmasi. Penghapusan <strong>tercatat permanen</strong> beserta isi laporannya dan nama SPV; pakai hanya bila memang perlu.</td></tr>
 </table>
 
 <h3>Membaca &ldquo;Deskripsi AI&rdquo;</h3>
-<p>Setelah keluhan selesai, AI melihat foto buktinya dan menulis apa yang terlihat, misalnya tempat atau benda dan keadaannya. Tulisan ini hanya tampil di dashboard SPV, tidak di papan umum.</p>
+<p>Saat petugas mengambil foto bukti, AI melihat foto itu dan menulis apa yang terlihat, misalnya tempat atau benda dan keadaannya. Petugas membacanya sebelum menekan <em>Kirim</em>. Sesudah keluhan selesai, tulisan ini hanya tampil di dashboard SPV, tidak di papan umum.</p>
 <ul>
   <li><strong>Ini bantuan, bukan keputusan.</strong> AI tidak menyatakan pekerjaan benar atau salah, dan keluhan tetap selesai apa pun isi tulisannya. AI juga bisa keliru, jadi selalu lihat fotonya sendiri.</li>
   <li><strong>Pakai untuk memilih yang perlu diperiksa.</strong> Bandingkan tulisan itu dengan keluhan dan lokasinya. Bila yang tertulis tidak nyambung, lihat fotonya, tanyakan ke petugas yang namanya tercatat, lalu buka kembali laporannya bila memang janggal.</li>
@@ -521,14 +554,14 @@ ia ikon melayang yang ada di setiap halaman (bagian 9). Bila SPV sedang masuk, K
 Muncul konfirmasi: <em>&ldquo;Buka kembali laporan ini? Laporan kembali ke daftar petugas sebagai laporan baru, dan foto buktinya tidak lagi tampil di papan publik.&rdquo;</em> Setelah disetujui:</p>
 <ul>
   <li>Laporan berstatus <em>baru</em> dan kembali ke daftar petugas. Nama penangan dan jam selesai dikosongkan. Di halaman status, pelapor melihat &ldquo;Laporan diterima&rdquo; lagi.</li>
-  <li>Foto bukti tidak lagi tampil pada kartu laporan maupun di papan umum. <strong>Lihat fotonya sebelum menekan tombol</strong>, karena sesudahnya foto itu dan Deskripsi AI-nya tidak bisa dibuka lagi dari aplikasi. Berkasnya tetap tersimpan dan rujukannya ada di data log, tetapi tidak ditampilkan di tab Log aktivitas.</li>
+  <li>Foto bukti tidak lagi tampil pada kartu laporan maupun di papan umum. <strong>Lihat fotonya sebelum menekan tombol</strong>, karena sesudahnya foto itu dan Deskripsi AI-nya tidak bisa dibuka lagi dari aplikasi. Berkasnya tetap tersimpan dan rujukannya ada di data log, tetapi tidak ditampilkan di Log aktivitas.</li>
   <li>Log aktivitas mencatat &ldquo;Dibuka kembali&rdquo;, dengan nama SPV yang membuka dan nama petugas yang tadinya menutup.</li>
   <li>Laporan itu tidak lagi terhitung selesai pada angka dan grafik.</li>
 </ul>
 <p>Bila muncul pesan merah di bawah tombol, misalnya &ldquo;Gagal menghubungi server&rdquo;, tekan sekali lagi. Bila tertulis &ldquo;Laporan ini belum selesai.&rdquo;, laporan itu sudah dibuka kembali, misalnya oleh SPV lain. Petugas tidak punya tombol ini.</p>
 
 <div class="catatan">
-  <strong>Periksa foto bukti secara acak.</strong> Menutup keluhan tidak melewati pemeriksaan otomatis: siapa pun yang memilih nama petugas bisa menutup keluhan dengan foto apa pun, dan Deskripsi AI tidak menghalanginya.
+  <strong>Periksa foto bukti secara acak.</strong> Menutup keluhan tidak melewati pemeriksaan otomatis: petugas mana pun bisa menutup keluhan dengan foto apa pun, dan Deskripsi AI tidak menghalanginya.
   Pemeriksaan oleh SPV-lah yang menjaganya. Caranya: saring tab Laporan &rarr; Keluhan ke status <em>selesai</em> dan pilih rentang Waktu (saringan ini mengikuti jam laporan masuk, bukan jam selesai), lalu bandingkan foto bukti dan Deskripsi AI-nya dengan foto keadaan dari pelapor dan keluhannya.
   Bila ada yang tidak cocok, tanyakan ke petugas yang namanya tercatat dan buka kembali laporannya.
 </div>
@@ -539,22 +572,22 @@ Pilih harinya dengan tanggal atau tombol panah (hari ini adalah yang terbaru). Y
 <ul>
   <li><strong>Rekap harian</strong>: tiga angka (<em>Tugas terlaksana</em>, <em>Laporan masuk</em>, <em>Ditandai</em>), lalu tabel semua lokasi dan tugas. Tanda &#10003; dengan jam pertama dilaporkan dan nama yang mengerjakan (&times;n bila dilaporkan lebih dari sekali),
   &#10007; berarti belum dilaporkan, dan &ldquo;&ndash;&rdquo; untuk yang bukan tugas di lokasi itu. Sel kuning = hanya dilaporkan dari luar kampus atau tanpa GPS. Di bawah tabel ada daftar
-  <em>Yang dikerjakan petugas</em> (jumlah tugas dan area), tanpa target. Tombol <span class="tombol netral">Cetak rekap</span> mencetak halaman rekap; di ponsel tombol ini hanya berupa ikon pencetak.</li>
+  <em>Yang dikerjakan petugas</em> (jumlah tugas dan area), tanpa target; target ada di tab Dashboard. Tombol <span class="tombol netral">Cetak rekap</span> mencetak halaman rekap; di ponsel tombol ini hanya berupa ikon pencetak.</li>
   <li><strong>Laporan &amp; foto</strong>: setiap kiriman beserta foto tiap tugasnya, jam foto, nama petugas, dan status lokasi: &ldquo;Di kampus&rdquo;, &ldquo;n m dari kampus&rdquo;, atau &ldquo;Tanpa GPS&rdquo;
   (dengan tautan &ldquo;Lihat di peta&rdquo; bila posisinya terbaca), serta catatan petugas bila ada. Bisa disaring per petugas (&ldquo;Semua petugas&rdquo;) dan dengan kotak <em>Hanya yang ditandai</em>.</li>
-  <li><strong>Dibuka dari gelembung petugas di tab Ringkasan</strong>: <em>Laporan &amp; foto</em> langsung tersaring ke nama itu dan ke tanggal yang dipilih di Ringkasan (paling banyak 500 kiriman). Rentangnya tampil sebagai label di tempat pilihan hari, misalnya &ldquo;1 Okt 2026 &ndash; 30 Okt 2026&rdquo;.
+  <li><strong>Dibuka dari gelembung petugas di tab Dashboard</strong>: <em>Laporan &amp; foto</em> langsung tersaring ke nama itu dan ke tanggal yang dipilih di sana (paling banyak 500 kiriman). Rentangnya tampil sebagai label di tempat pilihan hari, misalnya &ldquo;1 Okt 2026 &ndash; 30 Okt 2026&rdquo;.
   Tanda &times; pada label menghapus rentang itu, dan daftar kembali ke satu hari; nama petugas tetap tersaring sampai diganti. <em>Rekap harian</em> tetap satu hari. Pindah tab, atau beralih ke <em>Keluhan</em>, mengembalikan semuanya ke tampilan biasa.</li>
   <li><strong>Pita merah di atas</strong> (&ldquo;n laporan dikirim di luar kampus atau tanpa GPS&rdquo;) menghitung hari yang dipilih dan membuka daftar yang ditandai dengan satu ketukan. Pita ini disembunyikan selama label rentang tampil, karena hitungannya hanya untuk satu hari.
   <em>Cara menangani</em>: lihat fotonya dan petanya, tanyakan ke petugasnya, dan catat. Sistem tidak menolak kiriman itu, hanya menandainya.</li>
 </ul>
 <div class="catatan">
-  <strong>Petugas tidak punya lokasi tetap maupun target.</strong> Rekap disusun per lokasi, dengan siapa mengerjakan apa. Di lapangan siapa pun yang sempat boleh mengerjakan tugas di lokasi mana pun, dan laporannya mencatat siapa yang mengerjakan.
+  <strong>Area tanggung jawab bukan batas.</strong> SPV bisa menetapkan area tanggung jawab tiap petugas (lihat langkah 6 di bawah), tetapi siapa pun yang sempat tetap boleh mengerjakan tugas di lokasi mana pun, dan laporannya mencatat siapa yang mengerjakan. Rekap ini disusun per lokasi, bukan per orang.
   Karena itu &#10007; berarti lokasi itu belum dilaporkan, bukan kelalaian orang tertentu.
 </div>
 
-<h3>Tab Log aktivitas</h3>
+<h3>Tab Pengelolaan &rarr; Log aktivitas</h3>
 <p><strong>Log aktivitas</strong> adalah catatan urut waktu setiap kejadian, dengan jam persis (WIB) dan nama pelaku. Bisa disaring per jenis (<em>Semua aktivitas</em>) dan dengan saringan waktu; paling banyak 300 catatan tampil sekaligus.
-Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untuk tindakan petugas, yang tercatat adalah <strong>nama yang dipilih</strong>. Semua jenis di tabel ini ada di pilihan saringan, kecuali <em>Kelola akun</em>: catatannya tetap tampil di daftar, tetapi tidak bisa dipilih sendiri.</p>
+Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untuk tindakan petugas, yang tercatat adalah <strong>nama akun yang sedang masuk</strong>. Semua jenis di tabel ini ada di pilihan saringan, kecuali <em>Kelola akun</em>: catatannya tetap tampil di daftar, tetapi tidak bisa dipilih sendiri.</p>
 <table>
   <tr><th>Jenis catatan</th><th>Artinya</th></tr>
   <tr><td>Laporan masuk</td><td>Laporan baru diterima, dengan lokasinya. Teks keluhan ada pada kartu laporannya di tab Laporan &rarr; Keluhan.</td></tr>
@@ -567,21 +600,22 @@ Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untu
   <tr><td>Analisis / Analisis gagal</td><td>Hasil pemahaman otomatis, atau kegagalannya.</td></tr>
   <tr><td>Deskripsi foto gagal</td><td>AI gagal menuliskan apa yang terlihat pada foto bukti. Laporannya tetap selesai, hanya tanpa Deskripsi AI.</td></tr>
   <tr><td>Verifikasi gagal</td><td>Hanya catatan lama, seperti <em>Bukti ditolak</em>. Catatan baru tidak dibuat lagi.</td></tr>
-  <tr><td>Supervisor masuk</td><td>Siapa login ke dashboard dan kapan.</td></tr>
+  <tr><td>Supervisor masuk</td><td>SPV yang login ke dashboard, dan kapan. Petugas dan pelapor yang masuk tidak dicatat.</td></tr>
   <tr><td>Ringkasan harian</td><td>Ringkasan disusun (otomatis atau manual).</td></tr>
   <tr><td>Tanya data</td><td>Setiap pertanyaan ke Kato Bot. Data yang ditariknya ikut disimpan, tetapi tidak ditampilkan di tab ini.</td></tr>
-  <tr><td>Kelola akun</td><td>Nama petugas atau akun SPV ditambah, diubah, dinonaktifkan, atau dihapus.</td></tr>
+  <tr><td>Kelola akun</td><td>Akun petugas atau SPV ditambah, diubah (nama atau password), dinonaktifkan, atau dihapus, dan uraian tugas atau area seorang petugas diubah. Isi password tidak ikut tercatat.</td></tr>
 </table>
 
-<h3>Tab Petugas &amp; Supervisor</h3>
+<h3>Tab Pengelolaan &rarr; Petugas &amp; Supervisor</h3>
 
 <div class="langkah">
   <div class="nomor">1</div>
   <div>
-    <h3>Menambah petugas: cukup nama</h3>
-    <p>Pastikan pilihan di kanan atas formulir berisi <em>Petugas</em>, isi <em>Nama</em> (minimal 2 huruf), tekan <span class="tombol">Tambah petugas</span>. Tidak ada username atau password
-    (&ldquo;Petugas cukup nama, tanpa login.&rdquo;). Nama itu langsung muncul di pilihan nama pada halaman petugas. Pakai nama yang dikenali petugas sendiri, dan bedakan
-    nama yang mirip (misalnya &ldquo;Asep (Gedung C)&rdquo;).</p>
+    <h3>Menambah petugas: isi nama, akunnya dibuatkan sistem</h3>
+    <p>Pastikan pilihan di kanan atas formulir berisi <em>Petugas</em>, isi <em>Nama</em> (minimal 2 huruf), tekan <span class="tombol">Tambah petugas</span>.
+    Sistem membuat username dan password awal, lalu menampilkannya dalam tulisan hijau. Catat dan teruskan langsung ke petugasnya, lalu ganti password awal itu (langkah 3).
+    <span class="internal">Username dibuat dari nama depan di upi.edu, diberi angka bila sudah terpakai, dan password awal semua petugas sama, yaitu <em>123456</em>. Keduanya juga tertulis di atas formulir ini. </span>Pakai nama yang dikenali petugas sendiri, dan bedakan
+    nama yang mirip (misalnya &ldquo;Bayu (Gedung C)&rdquo;).</p>
   </div>
 </div>
 
@@ -597,10 +631,10 @@ Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untu
 <div class="langkah">
   <div class="nomor">3</div>
   <div>
-    <h3>Mengganti nama atau password</h3>
-    <p><span class="tombol netral">Ubah</span> pada baris orangnya, lalu <span class="tombol">Simpan</span> (<span class="tombol netral">Batal</span> untuk membatalkan). Untuk petugas hanya namanya
-    yang bisa diganti. Untuk SPV, kosongkan kolom password bila hanya mengganti nama. Tidak ada alur &ldquo;lupa password&rdquo;
-    otomatis; SPV lain yang mengatur password baru di sini.</p>
+    <h3>Mengganti nama atau mengatur password baru</h3>
+    <p><span class="tombol netral">Ubah</span> pada baris orangnya, lalu <span class="tombol">Simpan</span> (<span class="tombol netral">Batal</span> untuk membatalkan). Isi <em>Password baru</em>
+    (minimal 6 karakter untuk petugas, 8 untuk SPV), atau kosongkan bila hanya mengganti nama. Mengganti nama tidak mengubah username. Tidak ada alur &ldquo;lupa password&rdquo;
+    otomatis: petugas yang lupa meminta password baru ke SPV, dan SPV yang lupa dibantu SPV lain di sini.</p>
   </div>
 </div>
 
@@ -608,7 +642,7 @@ Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untu
   <div class="nomor">4</div>
   <div>
     <h3>Berhenti bertugas: nonaktifkan</h3>
-    <p>Tekan <span class="tombol netral">Nonaktifkan</span>. Nama petugas hilang dari pilihan nama (akun SPV tidak bisa masuk lagi), tetapi namanya tetap tercantum di riwayat laporan dan log
+    <p>Tekan <span class="tombol netral">Nonaktifkan</span>. Orang itu tidak bisa masuk lagi, dan petugas yang masih masuk di HP-nya ditolak saat mencoba mengerjakan keluhan atau mengirim tugas. Namanya tetap tercantum di riwayat laporan dan log
     aktivitas. Tombol berubah menjadi <span class="tombol netral">Aktifkan</span> untuk mengembalikannya; baris yang nonaktif diberi tanda &ldquo;nonaktif&rdquo;.</p>
   </div>
 </div>
@@ -618,13 +652,27 @@ Tidak ada tombol untuk mengubah atau menghapus catatan ini, bagi siapa pun. Untu
   <div>
     <h3>Menghapus: hanya untuk akun yang belum punya riwayat</h3>
     <p>Tekan <span class="tombol netral">Hapus</span> dan setujui konfirmasi (&ldquo;Hapus (nama) secara permanen? Tindakan ini tidak bisa dibatalkan.&rdquo;). Aturannya:
-    akun yang <strong>sudah punya catatan</strong> (laporan atau pekerjaan) <strong>ditolak</strong> dengan pesan agar dinonaktifkan saja, supaya riwayatnya utuh; SPV <strong>tidak bisa menghapus atau menonaktifkan akunnya sendiri</strong>;
+    akun yang <strong>sudah punya catatan</strong> (pernah mengirim tugas harian) <strong>ditolak</strong> dengan pesan agar dinonaktifkan saja, supaya riwayatnya utuh; petugas yang baru pernah menangani keluhan masih bisa dihapus, dan namanya tetap tertulis pada keluhan itu; SPV <strong>tidak bisa menghapus atau menonaktifkan akunnya sendiri</strong>;
     SPV aktif <strong>yang terakhir tidak bisa dihapus</strong>. Setiap penambahan, perubahan, dan penghapusan tercatat di log aktivitas dengan nama SPV pelakunya.
     Untuk petugas yang sudah berhenti, cara yang tepat hampir selalu <em>Nonaktifkan</em>, bukan <em>Hapus</em>.</p>
   </div>
 </div>
 
-<h3>Tab QR lokasi: mencetak dan mengganti stiker</h3>
+<div class="langkah">
+  <div class="nomor">6</div>
+  <div>
+    <h3>Uraian tugas dan area tanggung jawab tiap petugas</h3>
+    <p>Tekan <span class="tombol netral">Uraian tugas</span> pada baris petugas. Isi <em>Jabatan</em> dan <em>Area penugasan</em>, lalu ketuk lantai atau halaman yang menjadi <em>Area tanggung jawab</em>-nya, dikelompokkan per gedung.
+    Daftar tugas dari surat penempatan bisa ditempel di kotak di bawahnya, satu tugas per baris (paling banyak 60). Tekan <span class="tombol">Simpan uraian tugas</span>.</p>
+    <ul>
+      <li><strong>Area tanggung jawab</strong> tampil di tab <em>Tugas harian</em> petugas itu sebagai petunjuk, dan menjadi dasar targetnya di tab Dashboard (bagian 8): jumlah tugas sistem di area-area itu untuk setiap hari kerja.</li>
+      <li><strong>Daftar tugas dari surat penempatan</strong> hanya referensi bagi SPV. Daftar ini tidak dipakai untuk target dan tidak tampil di halaman petugas.</li>
+      <li>Di samping nama tertulis, misalnya, &ldquo;4 area &middot; 24 tugas/hari&rdquo;, atau &ldquo;Belum ada area tanggung jawab&rdquo;.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Tab Pengelolaan &rarr; QR lokasi: mencetak dan mengganti stiker</h3>
 <p>Setiap lokasi punya satu stiker QR yang menuju halaman laporan lokasi itu. Daftar stiker dibuat otomatis dari daftar lokasi, jadi lokasi baru langsung muncul.</p>
 <ul>
   <li>Pilih <em>Semua lokasi</em> atau satu gedung; jumlahnya tertulis (&ldquo;n kode QR&rdquo;).</li>
@@ -640,34 +688,46 @@ Stiker yang dicetak untuk lokasi yang kemudian dihapus dari daftar akan memuncul
 <ul>
   <li><strong>Luar kampus / tanpa GPS</strong>: lihat pita merah di tab Laporan &rarr; Kebersihan (dijelaskan di atas). Yang ditandai tetap tersimpan dan tetap terhitung di rekap, dengan sel kuning.</li>
   <li><strong>Spam atau isi tidak pantas</strong>: tekan <span class="tombol netral">Hapus</span> pada kartu keluhan di tab Laporan &rarr; Keluhan. Isinya tetap tersimpan di log aktivitas.</li>
-  <li><strong>Analisis gagal</strong>: tekan <span class="tombol netral">Analisis ulang</span> pada kartunya.</li>
+  <li><strong>Analisis gagal atau macet</strong>: tekan <span class="tombol netral">Analisis ulang</span> pada kartunya.</li>
 </ul>
 
 <h2>8. Panduan pimpinan: membaca dashboard</h2>
-<p>Pimpinan memakai akun SPV. Halaman pertama dashboard, tab <strong>Ringkasan</strong>, menjawab pertanyaan pengelolaan, bukan sekadar menampilkan angka.
-Semuanya ada dalam satu halaman, tanpa sakelar: pilihan tanggal di paling atas, lalu angka utama, bagian <strong>Laporan Petugas</strong>, dan bagian <strong>Keluhan</strong>.
+<p>Pimpinan memakai akun SPV. Halaman pertama dashboard, tab <strong>Dashboard</strong>, menjawab pertanyaan pengelolaan, bukan sekadar menampilkan angka.
+Sakelar di paling atas memilih satu dari tiga tampilan: <strong>Ringkasan</strong> (kartu ringkasan AI dan angka utama), <strong>Laporan Petugas</strong>, dan <strong>Keluhan</strong> (masing-masing angka utama beserta semua grafiknya). Tampilan yang terakhir dibuka diingat selama tab browser itu terbuka.
 Halaman ini menyegarkan diri tiap menit selama dibuka.</p>
 
-<h3>Rentang tanggal, Ekspor Excel, dan angka utama</h3>
-<p>Di paling atas ada pilihan <strong>Dari tanggal</strong> dan <strong>Sampai tanggal</strong> (bawaannya 30 hari terakhir, maksimum 366 hari). Setelah tanggal diganti, muncul tautan <em>Hapus filter waktu</em> untuk kembali ke 30 hari terakhir.
+<h3>Rentang tanggal, saringan, ekspor, dan angka utama</h3>
+<p>Di bawah sakelar ada pilihan <strong>Dari tanggal</strong> dan <strong>Sampai tanggal</strong> (bawaannya 30 hari terakhir, maksimum 366 hari). Di sampingnya ada saringan <strong>Petugas</strong> dan <strong>Gedung</strong>. Setelah salah satunya diganti, muncul tautan <em>Hapus filter</em> untuk kembali ke 30 hari terakhir tanpa saringan.
 Bila tanggalnya tidak bisa dipakai, tertulis &ldquo;Tanggal awal tidak boleh setelah tanggal akhir.&rdquo; atau &ldquo;Rentang paling panjang 366 hari.&rdquo;
-<strong>Semua grafik mengikuti rentang ini, kecuali kartu ringkasan AI</strong>, yang selalu untuk satu hari; lihat tabel berikut agar tidak salah baca.</p>
-<p>Di samping tanggal ada tombol <span class="tombol netral">Ekspor Excel</span>. Berkas yang tersimpan memuat empat sheet untuk rentang yang sama: <em>Ringkasan</em> (angka di balik grafik keluhan), <em>Harian</em>,
-<em>Laporan</em> (setiap keluhan, termasuk tulisan asli pelapor dan nama petugas), dan <em>Kebersihan</em> (angka utama, jenis pekerjaan, jumlah per gedung, daftar area yang belum ada laporan, rincian per petugas, dan jumlah per hari). Foto tidak ikut.</p>
-<p>Di bawahnya, angka utama keduanya berdampingan: <strong>Laporan Petugas di kiri, Keluhan di kanan</strong> (bertumpuk bila layarnya sempit, seperti di ponsel). Panah persen membandingkan jumlah laporan dalam rentang dengan rentang sama panjang tepat sebelumnya, dan tidak tampil bila rentang sebelumnya kosong.
+<strong>Semua angka utama dan grafik mengikuti rentang dan saringan ini, kecuali kartu ringkasan AI</strong>, yang selalu untuk satu hari dan seluruh kampus.
+Pada keluhan, saringan Petugas berarti keluhan yang <em>ditangani</em> orang itu, jadi keluhan yang belum diambil siapa pun tidak terhitung.</p>
+<p>Tombol <span class="tombol netral">Ekspor</span> menawarkan tiga format dengan isi yang sama: <strong>Excel</strong> (beberapa sheet, untuk diolah), <strong>CSV</strong> (satu berkas teks, untuk diimpor ke program lain), dan <strong>PDF</strong> (A4 mendatar, untuk dicetak atau dibagikan).
+Isinya mengikuti rentang tanggal serta saringan petugas dan gedung, dalam empat bagian: <em>Ringkasan</em> (angka di balik grafik keluhan), <em>Harian</em>,
+<em>Laporan</em> (setiap keluhan, termasuk tulisan asli pelapor dan nama petugas), dan <em>Kebersihan</em> (angka utama, jenis pekerjaan, jumlah per gedung, daftar area yang belum ada laporan, rincian per petugas, dan jumlah per hari). Foto tidak ikut. Karena memuat tulisan asli pelapor dan nama petugas, bagikan berkasnya hanya kepada yang berkepentingan.</p>
+<p>Di tampilan Ringkasan, angka utama keduanya berdampingan: <strong>Laporan Petugas di kiri, Keluhan di kanan</strong> (bertumpuk bila layarnya sempit, seperti di ponsel). Panah persen membandingkan jumlah laporan dalam rentang dengan rentang sama panjang tepat sebelumnya, dan tidak tampil bila rentang sebelumnya kosong.
 Tanda <strong>&ldquo;!&rdquo;</strong> pada judul kartu <em>Gedung</em>, <em>Gedung &times; Masalah</em>, dan <em>Gedung &times; Pekerjaan</em> membuka daftar kode gedung
 (A, B, C, &hellip;) beserta namanya, supaya huruf pada grafik dapat dibaca.</p>
 
-<h3>Bagian Laporan Petugas</h3>
-<p>Laporan kerja petugas adalah fokus utama, jadi tampil lebih dulu; keluhan menyusul di halaman yang sama. Petugas tidak punya lokasi tetap maupun target, jadi tidak ada nilai per orang. Yang perlu ditindaklanjuti adalah lokasi yang belum ada laporannya. Urutan di tabel mengikuti urutan di layar.</p>
+<h3>Tampilan Ringkasan: kartu ringkasan AI</h3>
+<p>Judul kartu ini <em>Ringkasan hari ini</em> bila <em>Sampai tanggal</em> adalah hari ini; bila bukan, <em>Ringkasan</em> diikuti tanggalnya. Setiap pukul 17.00 WIB sistem menyusun satu paragraf tentang <strong>keluhan dan kerja petugas</strong> hari itu: berapa keluhan masuk, lokasi mana yang paling
+bermasalah, seberapa banyak area yang sudah dilaporkan dikerjakan, dan sampai empat tindakan paling mendesak. Yang tampil lebih dulu hanya dua baris; tekan <em>Selengkapnya</em> untuk membaca semuanya beserta daftar tindakan dan tiga lokasi yang paling banyak dikeluhkan hari itu. Tanda <strong>&ldquo;!&rdquo;</strong> kecil di samping judulnya
+menjelaskan jadwalnya (&ldquo;Diperbarui otomatis setiap hari pukul 17.00 WIB.&rdquo;).</p>
+<p>Ringkasan bisa disusun ulang kapan saja dengan tombol <span class="tombol netral">Buat ulang</span>. Bila gagal, tertulis &ldquo;Ringkasan gagal dibuat. Ringkasan sebelumnya tetap ditampilkan.&rdquo; Hari tanpa keluhan dan tanpa laporan petugas ditulis apa adanya. Bila tanggal itu belum punya ringkasan (misalnya hari ini sebelum pukul 17.00),
+kartu berisi &ldquo;Belum ada ringkasan. Dibuat otomatis pukul 17.00 WIB.&rdquo; Untuk tanggal yang sudah lewat, ringkasan tidak dibuat lagi secara otomatis, jadi tekan <em>Buat ulang</em>.</p>
+<p>Di bagian bawah kartu ada angka hari itu: keluhan <em>masuk</em>, <em>baru</em>, dan <em>prioritas tinggi</em>, serta <em>laporan</em>, <em>area</em>, dan <em>ditandai</em> dari petugas. Ketuk satu angka untuk membuka daftarnya di tab Laporan, tersaring ke hari itu.
+Angka ini selalu untuk satu hari dan seluruh kampus, apa pun rentang dan saringannya.</p>
+
+<h3>Tampilan Laporan Petugas</h3>
+<p>Dua hal yang dijawab tampilan ini: lokasi mana yang belum ada laporannya, dan berapa tugas yang dikerjakan tiap petugas dibandingkan targetnya. <strong>Target</strong> dihitung dari jumlah tugas sistem di area tanggung jawab petugas itu, dikali hari kerja (Senin sampai Sabtu) dalam rentang.
+Pekerjaan di lokasi lain ikut dihitung, jadi angkanya bisa lebih dari 100%. Petugas yang belum punya area tanggung jawab tidak punya target. Urutan di tabel mengikuti urutan di layar.</p>
 <table>
   <tr><th>Bagian</th><th>Pertanyaan yang dijawab</th><th>Mengikuti rentang?</th></tr>
   <tr><td>Lingkaran &ldquo;Terlapor&rdquo; (angka utama)</td><td>Berapa persen lokasi yang punya setidaknya satu laporan dalam rentang?</td><td>Ya</td></tr>
   <tr><td>Kartu &ldquo;Laporan kebersihan&rdquo;</td><td>Berapa kiriman tugas harian yang masuk; garis kecil menunjukkan tren harian, dan panah persen naik berwarna hijau.</td><td>Ya</td></tr>
   <tr><td>Kartu &ldquo;Area terlapor&rdquo;</td><td>Berapa lokasi yang sudah ada laporannya dari seluruh lokasi, misalnya 20/29.</td><td>Ya</td></tr>
-  <tr><td>Kartu &ldquo;Petugas melapor&rdquo;</td><td>Berapa orang yang mengirim laporan.</td><td>Ya</td></tr>
+  <tr><td>Kartu &ldquo;Petugas melapor&rdquo;</td><td>Berapa petugas yang tercatat dalam rentang. Petugas yang punya area tanggung jawab ikut terhitung walaupun belum mengirim laporan, jadi lihat gelembung per petugas untuk mengetahui siapa yang masih nol.</td><td>Ya</td></tr>
   <tr><td>Kartu &ldquo;Ditandai&rdquo;</td><td>Berapa laporan yang dikirim dari luar kampus atau tanpa GPS.</td><td>Ya</td></tr>
-  <tr><td>&ldquo;Dikerjakan per petugas&rdquo;</td><td>Siapa mengerjakan berapa tugas: makin besar gelembung makin banyak tugas, tanpa target. Lencana merah menghitung laporan yang ditandai. Ketuk gelembung untuk membuka laporan petugas itu (lihat di bawah tabel).</td><td>Ya</td></tr>
+  <tr><td>&ldquo;Dikerjakan per petugas&rdquo;</td><td>Siapa mengerjakan berapa tugas, ditulis sebagai tugas selesai / target beserta persennya (hijau mulai 100%; hanya tanda garis bila belum punya area). Makin besar gelembung makin banyak tugas. Lencana merah menghitung laporan yang ditandai. Ketuk gelembung untuk membuka laporan petugas itu (lihat di bawah tabel).</td><td>Ya</td></tr>
   <tr><td>&ldquo;Jenis pekerjaan&rdquo;</td><td>Jumlah dan porsi tiap tugas dari enam tugas harian.</td><td>Ya</td></tr>
   <tr><td>&ldquo;Peta area&rdquo;</td><td>Satu baris per gedung, satu kotak per lantai dan halaman (H); makin gelap makin banyak laporan. Kotak putus-putus berarti <em>belum ada laporan</em>. Arahkan kursor atau ketuk untuk melihat nama lokasinya.</td><td>Ya</td></tr>
   <tr><td>&ldquo;Lokasi saat melapor&rdquo;</td><td>Berapa laporan dari kampus, dari luar kampus, dan tanpa GPS.</td><td>Ya</td></tr>
@@ -675,17 +735,10 @@ Tanda <strong>&ldquo;!&rdquo;</strong> pada judul kartu <em>Gedung</em>, <em>Ged
   <tr><td>&ldquo;Jam masuk&rdquo;</td><td>Jam berapa dalam sehari (WIB) laporan petugas paling sering masuk.</td><td>Ya</td></tr>
   <tr><td>&ldquo;Gedung &times; Pekerjaan&rdquo;</td><td>Tugas apa yang dilaporkan di gedung mana.</td><td>Ya</td></tr>
 </table>
-<p>Bila tidak ada laporan dalam rentang, rincian di bawah angka utama diganti tulisan &ldquo;Belum ada laporan kebersihan.&rdquo;</p>
-<p><strong>Membuka laporan satu petugas.</strong> Ketuk gelembungnya: dashboard pindah ke tab Laporan &rarr; Kebersihan &rarr; <em>Laporan &amp; foto</em>, tersaring ke nama itu dan ke tanggal yang sedang dipilih di Ringkasan. Rinciannya ada di bagian 7.</p>
+<p>Bila tidak ada laporan dalam rentang, grafiknya tetap tampil sebagai bingkai kosong.</p>
+<p><strong>Membuka laporan satu petugas.</strong> Ketuk gelembungnya: dashboard pindah ke tab Laporan &rarr; Kebersihan &rarr; <em>Laporan &amp; foto</em>, tersaring ke nama itu dan ke rentang tanggal yang sedang dipilih. Rinciannya ada di bagian 7.</p>
 
-<h3>Bagian Keluhan</h3>
-<p><strong>Kartu ringkasan AI</strong> adalah kartu pertama bagian ini. Judulnya <em>Ringkasan hari ini</em> bila <em>Sampai tanggal</em> adalah hari ini; bila bukan, <em>Ringkasan</em> diikuti tanggalnya. Setiap pukul 17.00 WIB sistem menyusun satu paragraf: berapa laporan masuk, lokasi mana yang paling
-bermasalah, pola apa yang berulang, dan sampai empat tindakan paling mendesak. Tanda <strong>&ldquo;!&rdquo;</strong> kecil di samping judulnya
-menjelaskan jadwal itu (&ldquo;Diperbarui otomatis setiap hari pukul 17.00 WIB.&rdquo;). Bisa disusun ulang
-kapan saja dengan tombol <span class="tombol netral">Buat ulang</span>. Hari tanpa laporan ditulis apa adanya. Bila tanggal itu belum punya ringkasan (misalnya hari ini sebelum pukul 17.00),
-kartu berisi &ldquo;Belum ada ringkasan. Dibuat otomatis pukul 17.00 WIB.&rdquo; Untuk tanggal yang sudah lewat, ringkasan tidak dibuat lagi secara otomatis, jadi tekan <em>Buat ulang</em>.
-Ringkasan hanya mencakup keluhan pelapor, bukan tugas harian.</p>
-
+<h3>Tampilan Keluhan</h3>
 <table>
   <tr><th>Bagian</th><th>Pertanyaan yang dijawab</th><th>Mengikuti rentang?</th></tr>
   <tr><td>Lingkaran &ldquo;Selesai&rdquo; (angka utama)</td><td>Dari laporan yang masuk dalam rentang, berapa persen yang sudah selesai ditangani?</td><td>Ya</td></tr>
@@ -693,8 +746,6 @@ Ringkasan hanya mencakup keluhan pelapor, bukan tugas harian.</p>
   <tr><td>Kartu &ldquo;Prioritas tinggi&rdquo;</td><td>Berapa keluhan berprioritas tinggi; garis kecil menunjukkan tren harian.</td><td>Ya</td></tr>
   <tr><td>Kartu &ldquo;Belum selesai&rdquo;</td><td>Dari keluhan yang masuk dalam rentang, berapa yang masih terbuka.</td><td>Ya. Keluhan lebih lama yang masih terbuka tidak terhitung</td></tr>
   <tr><td>Kartu &ldquo;Waktu selesai&rdquo;</td><td>Rata-rata lama dari laporan masuk sampai selesai, dari keluhan dalam rentang yang sudah selesai; jumlahnya tertulis di bawah angka.</td><td>Ya</td></tr>
-  <tr><td>Kartu ringkasan AI</td><td>Apa yang terjadi pada satu hari (dijelaskan di atas).</td><td><strong>Tidak.</strong> Selalu satu hari, yaitu <em>Sampai tanggal</em></td></tr>
-  <tr><td>&ldquo;Lokasi terbanyak&rdquo; (di samping ringkasan AI)</td><td>Lima lokasi yang paling banyak dikeluhkan.</td><td>Ya: seluruh rentang, bukan hanya hari ringkasan</td></tr>
   <tr><td>Grafik &ldquo;(n) hari&rdquo;</td><td>Garis masuk dan selesai per hari; &ldquo;selesai&rdquo; berarti keluhan yang masuk pada hari itu dan kini sudah selesai. Bila garis selesai tertinggal jauh, tumpukan pekerjaan bertambah. Rentang satu hari tampil sebagai dua batang.</td><td>Ya</td></tr>
   <tr><td>Lingkaran &ldquo;Status&rdquo;</td><td>Berapa yang baru, diproses, dan selesai.</td><td>Ya</td></tr>
   <tr><td>&ldquo;Jam masuk&rdquo;</td><td>Jam berapa dalam sehari (24 jam, WIB) keluhan paling sering masuk.</td><td>Ya</td></tr>
@@ -709,13 +760,13 @@ Ringkasan hanya mencakup keluhan pelapor, bukan tugas harian.</p>
 </table>
 <p>Untuk melihat <strong>semua</strong> keluhan yang masih terbuka, termasuk yang lebih lama dari rentang, buka tab Laporan &rarr; Keluhan dengan saringan Waktu <em>Semua</em>; yang baru dan diproses tampil paling atas.</p>
 
-<h3>Tab Laporan dan tab Log aktivitas</h3>
+<h3>Tab Laporan dan Log aktivitas</h3>
 <p>Untuk melihat kerja rutin petugas, bukan hanya reaksi terhadap keluhan, buka <strong>Laporan &rarr; Kebersihan</strong>. Contoh pemakaian:</p>
 <ul>
   <li>Pilih hari ini pada <em>Rekap harian</em>: lokasi dan tugas yang belum terkirim (&#10007;) terlihat jelas, begitu juga siapa yang sudah mengerjakan apa.</li>
-  <li>Buka <em>Laporan &amp; foto</em> dan pilih satu nama, atau ketuk gelembungnya di tab Ringkasan untuk melihat rentang tanggal sekaligus: terlihat lokasi, tugas, jam foto, dan fotonya.</li>
+  <li>Buka <em>Laporan &amp; foto</em> dan pilih satu nama, atau ketuk gelembungnya di tab Dashboard untuk melihat rentang tanggal sekaligus: terlihat lokasi, tugas, jam foto, dan fotonya.</li>
   <li>Bandingkan dengan <em>Laporan &rarr; Keluhan</em>: lokasi yang sering dikeluhkan tetapi jarang tercatat dibersihkan menunjuk ke jadwal ronde yang perlu diubah.</li>
-  <li>Pakai tab <em>Log aktivitas</em> dengan saringan jenis dan jam untuk menelusuri satu kejadian: siapa mengambil alih, laporan mana yang dibuka kembali dan siapa yang tadinya menutupnya, laporan mana yang dihapus.</li>
+  <li>Pakai <em>Pengelolaan &rarr; Log aktivitas</em> dengan saringan jenis dan jam untuk menelusuri satu kejadian: siapa mengambil alih, laporan mana yang dibuka kembali dan siapa yang tadinya menutupnya, laporan mana yang dihapus.</li>
   <li>Minta SPV memeriksa sebagian foto bukti secara acak (bagian 7). Angka &ldquo;Selesai&rdquo; dan &ldquo;Waktu selesai&rdquo; hanya dapat dipercaya sejauh foto buktinya dapat dipercaya, karena penutupan keluhan tidak diperiksa otomatis (bagian 11).</li>
 </ul>
 
@@ -752,22 +803,26 @@ yang membuahkan perbaikan. Kampus dapat memakainya untuk apresiasi berkala.</p>
       <li><em>&ldquo;Gedung mana yang paling banyak laporan 30 hari terakhir?&rdquo;</em></li>
       <li><em>&ldquo;Berapa rata-rata waktu penyelesaian laporan prioritas tinggi?&rdquo;</em></li>
       <li><em>&ldquo;Jam berapa laporan paling sering masuk?&rdquo;</em></li>
-      <li><em>&ldquo;Berapa laporan yang sudah selesai ditangani minggu ini?&rdquo;</em> (bagi SPV yang login, contoh keempat bertanya per nama petugas)</li>
+      <li><em>&ldquo;Berapa laporan yang sudah selesai ditangani minggu ini?&rdquo;</em> (bagi SPV dan petugas yang login, contoh keempat bertanya per nama petugas)</li>
     </ul>
     <p>Bila kamu tidak menyebut rentang waktu, Kato Bot memakai 30 hari terakhir dan mengatakannya dalam jawaban. Ia menjawab dalam bahasa yang kamu pakai (Indonesia atau Inggris) dan mengingat enam pesan terakhir percakapan.</p>
   </div>
 </div>
+<div class="shots">
+  <figure class="shot"><img src="layar/kato-bot.png" alt="Percakapan Kato Bot tentang gedung dengan laporan terbanyak dalam 30 hari"><figcaption>Contoh jawaban Kato Bot. Angkanya data contoh.</figcaption></figure>
+</div>
+
 <h3>Batas pertanyaan</h3>
 <ul>
   <li><strong>50 pertanyaan per hari</strong> untuk seluruh kampus. Setelah jawaban pertama tertulis &ldquo;Sisa (n) pertanyaan hari ini&rdquo;. Batas dihitung ulang tiap hari (WIB).</li>
-  <li><strong>20 pertanyaan per hari dari satu perangkat</strong> bagi pengunjung tanpa akun SPV, supaya satu orang tidak menghabiskan jatah semua. Perangkat dikenali dari alamat internetnya, jadi perangkat yang memakai jaringan Wi-Fi yang sama bisa terhitung satu. SPV yang login tidak kena batas per perangkat, tetapi tetap memakai jatah 50 itu.</li>
+  <li><strong>20 pertanyaan per hari dari satu perangkat</strong> bagi pengunjung dan pelapor, supaya satu orang tidak menghabiskan jatah semua. Perangkat dikenali dari alamat internetnya, jadi perangkat yang memakai jaringan Wi-Fi yang sama bisa terhitung satu. SPV dan petugas yang login tidak kena batas per perangkat, tetapi tetap memakai jatah 50 itu.</li>
   <li>Bila batas tercapai, muncul &ldquo;Batas (n) pertanyaan per hari sudah tercapai.&rdquo; atau &ldquo;Batas 20 pertanyaan per hari dari perangkat ini sudah tercapai.&rdquo; Coba lagi besok.</li>
 </ul>
 <h3>Yang tidak bisa dijawab</h3>
 <ul>
-  <li>Hanya data <strong>keluhan pelapor</strong>: jumlah, tren, jam sibuk, waktu penyelesaian, daftar laporan, dan ringkasan harian. Tugas harian petugas <em>tidak</em> termasuk.</li>
+  <li>Hanya data <strong>keluhan pelapor</strong>: jumlah, tren, jam sibuk, waktu penyelesaian, daftar laporan, dan ringkasan harian. Tugas harian petugas <em>tidak</em> termasuk, kecuali yang disebut di ringkasan harian.</li>
   <li>Hal di luar urusan kebersihan dan fasilitas kampus dijawab bahwa ia hanya bisa menjawab soal laporan.</li>
-  <li><strong>Nama petugas</strong> hanya diberikan kepada SPV yang sedang login; pengunjung umum mendapat angka tanpa nama. Tulisan asli pelapor tidak pernah diberikan; Kato Bot hanya melihat ringkasan AI dan angka.</li>
+  <li><strong>Nama petugas</strong> hanya diberikan kepada SPV dan petugas yang sedang login; kepada pengunjung umum Kato Bot diperintahkan menjawab tanpa nama. Tulisan asli pelapor tidak pernah diberikan; Kato Bot hanya melihat ringkasan AI dan angka.</li>
   <li>Bila datanya tidak ada, ia berkata tidak ada. Ia tidak menebak angka. Bila layanan AI sedang gangguan, muncul &ldquo;Model tidak dapat menjawab saat ini. Coba lagi sebentar.&rdquo;</li>
   <li>Setiap pertanyaan tercatat di log aktivitas (&ldquo;Tanya data&rdquo;).</li>
 </ul>
@@ -781,12 +836,17 @@ yang membuahkan perbaikan. Kampus dapat memakainya untuk apresiasi berkala.</p>
     <td>Tulisan asli pelapor, foto keadaan dari pelapor, Deskripsi AI, dan nama petugas pada teks. Posisi GPS dan penandaan luar kampus hanya untuk SPV (catatan: foto tugas harian memuat cap nama dan koordinat di gambarnya; lihat bagian 12).</td></tr>
   <tr><td><strong>Papan Peringkat Pelapor</strong> (<em>/leaderboard</em>)</td><td>20 pelapor teratas dengan jumlah laporan dan jumlah selesai; pelapor yang login melihat posisinya sendiri.</td><td>Laporan tanpa akun.</td></tr>
   <tr><td><strong>Halaman status</strong> (<em>/reports/&hellip;</em>)</td><td>Satu laporan lengkap bagi pemegang tautannya, termasuk hasil analisis dan nama petugas yang menangani.</td><td>&mdash;</td></tr>
-  <tr><td><strong>Halaman Petugas</strong> (<em>/staff</em>)</td><td>Daftar nama petugas aktif, dan keluhan yang <strong>belum selesai</strong> lengkap dengan tulisan asli dan foto dari pelapor, serta nama petugas yang sedang mengerjakannya, karena petugas membutuhkannya untuk bekerja.</td><td>Keluhan yang sudah selesai; nama pelapor.</td></tr>
   <tr><td><strong>Halaman depan</strong>, <strong>Masuk</strong>, <strong>Daftar</strong></td><td>Pintu masuk, akun pelapor, dan daftar &ldquo;Laporan saya&rdquo; bagi pelapor yang login.</td><td>&mdash;</td></tr>
   <tr><td><strong>Kato Bot</strong> (ikon melayang di semua halaman)</td><td>Jawaban atas pertanyaan bebas tentang data keluhan.</td><td>Tulisan asli pelapor dan (bagi pengunjung umum) nama petugas. Ada batas pertanyaan harian (bagian 9).</td></tr>
 </table>
-<p>Menyelesaikan keluhan dan mengirim tugas harian bisa dilakukan dari halaman petugas tanpa login. Keluhan hanya selesai dengan foto bukti; tugas harian hanya diterima dengan foto baru dari kamera. Membuka kembali laporan yang sudah selesai, menghapus laporan, melihat rekap dan foto kebersihan lengkap, log aktivitas,
-dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi server, bukan sekadar tombol yang disembunyikan.</p>
+<p>Halaman Petugas (<em>/staff</em>) tidak termasuk: halaman itu baru terbuka setelah petugas masuk. Isinya keluhan yang <strong>belum selesai</strong>, lengkap dengan tulisan asli dan foto dari pelapor serta nama petugas yang sedang mengerjakannya, karena petugas membutuhkannya untuk bekerja; nama pelapor tidak tampil.
+<span class="internal">Yang dijaga login adalah halaman dan tindakannya; data keluhan yang belum selesai dan daftar nama petugas aktif masih dilayani server tanpa login. </span>Anggap tulisan dan foto di keluhan bisa dibaca orang lain, jadi jangan memuat hal yang rahasia.</p>
+<p>Mengerjakan dan menyelesaikan keluhan serta mengirim tugas harian membutuhkan login. Keluhan hanya selesai dengan foto bukti; tugas harian hanya diterima dengan foto baru dari kamera. Membuka kembali laporan yang sudah selesai, menghapus laporan, melihat rekap dan foto kebersihan lengkap, log aktivitas,
+dan mengelola akun petugas hanya bisa dilakukan SPV. Aturan tindakan itu dijaga di sisi server, bukan sekadar tombol yang disembunyikan.</p>
+
+<div class="shots">
+  <figure class="shot"><img src="layar/papan-laporan.png" alt="Papan laporan umum dengan pilihan Dari pelapor dan Dari petugas"><figcaption>Papan laporan yang bisa dibuka siapa saja.</figcaption></figure>
+</div>
 
 <h2>11. Pengaman agar laporan tidak menguap</h2>
 
@@ -817,8 +877,8 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 
 <div class="kartu">
   <h3>5. Log aktivitas yang tidak bisa dihapus</h3>
-  <p>Setiap pergerakan tercatat: laporan masuk, hasil analisis, perubahan status dan pengambilalihan, tugas harian (termasuk yang dikirim dari luar kampus), laporan yang dibuka kembali, deskripsi foto yang gagal, siapa yang login, perubahan akun, dan penghapusan. Tindakan petugas tercatat atas
-  <strong>nama yang dipilihnya</strong>, bersama jamnya. <strong>Bila sebuah laporan dihapus, seluruh isinya
+  <p>Setiap pergerakan tercatat: laporan masuk, hasil analisis, perubahan status dan pengambilalihan, tugas harian (termasuk yang dikirim dari luar kampus), laporan yang dibuka kembali, deskripsi foto yang gagal, SPV yang login, perubahan akun, dan penghapusan. Tindakan petugas tercatat atas
+  <strong>nama akunnya</strong>, bersama jamnya. <strong>Bila sebuah laporan dihapus, seluruh isinya
   tetap tersimpan di log</strong> lengkap dengan nama penghapus dan waktunya.</p>
 </div>
 
@@ -835,19 +895,19 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 </div>
 
 <div class="catatan">
-  <strong>Yang perlu diketahui dengan jujur: menutup keluhan tidak diperiksa otomatis.</strong> Siapa pun yang memilih nama petugas dapat menutup keluhan dengan foto apa pun; sistem tidak menilai apakah foto itu benar tempatnya atau sudah bersih. Deskripsi AI hanya menuliskan apa yang terlihat, sesudah keluhan selesai, dan bisa keliru.
+  <strong>Yang perlu diketahui dengan jujur: menutup keluhan tidak diperiksa otomatis.</strong> Petugas mana pun dapat menutup keluhan dengan foto apa pun; sistem tidak menilai apakah foto itu benar tempatnya atau sudah bersih. Deskripsi AI hanya menuliskan apa yang terlihat, dan bisa keliru.
   Pemeriksaan otomatis yang menolak foto sengaja tidak dipakai, karena membuat penutupan keluhan terlalu sulit dan menolak pekerjaan yang benar-benar sudah beres. Yang menjaga kejujuran: fotonya terbuka untuk umum, nama dan fotonya tercatat, dan SPV bisa membuka kembali laporannya.
   Penjagaan ini hanya berjalan bila ada yang melihat, jadi SPV sebaiknya memeriksa sebagian foto bukti secara acak (bagian 7).
 </div>
 
 <div class="catatan">
-  <strong>Yang perlu diketahui dengan jujur: petugas tidak login.</strong> Ini sengaja, karena banyak petugas tidak
-  terbiasa dengan akun dan password. Akibatnya, siapa pun yang membuka halaman petugas <strong>bisa memilih nama orang
-  lain</strong>. Sistem tidak dapat mencegahnya. Yang bisa dilakukan adalah <em>mengetahuinya</em>: setiap tindakan
-  tercatat atas nama yang dipilih, dengan jam tepatnya, di log aktivitas dan rekap kebersihan. SPV akan melihat
+  <strong>Yang perlu diketahui dengan jujur: nama petugas hanya sekuat password akunnya.</strong> Nama pada setiap tindakan diambil dari
+  akun yang sedang masuk, bukan dipilih. Tetapi bila password dipinjamkan, atau HP ditinggal dalam keadaan masih masuk, orang lain
+  <strong>bisa bekerja atas nama petugas itu</strong>. <span class="internal">Hal yang sama berlaku selama password awal belum diganti: password awal semua petugas sama, dan username-nya bisa ditebak dari nama depan. Sistem tidak memaksa petugas menggantinya. </span>Yang membantu SPV mengetahuinya: setiap tindakan
+  tercatat atas nama akunnya, dengan jam tepatnya, di log aktivitas dan rekap kebersihan. SPV akan melihat
   bila, misalnya, satu nama tercatat bekerja di dua gedung yang berjauhan dalam beberapa menit, atau bila seorang
-  petugas berkata &ldquo;itu bukan saya&rdquo;. Jaga daftar nama tetap rapi (nonaktifkan yang sudah berhenti), dan ingatkan
-  petugas untuk selalu memeriksa namanya sebelum menekan tombol konfirmasi.<br><br>
+  petugas berkata &ldquo;itu bukan saya&rdquo;. Atur password baru untuk setiap petugas, nonaktifkan akun yang sudah berhenti, dan ingatkan
+  petugas untuk menekan <em>Keluar</em> bila HP dipakai bergantian.<br><br>
   Juga perlu diketahui: sistem <strong>tidak membatasi jumlah laporan</strong> yang dikirim dari satu perangkat, sehingga laporan spam mungkin saja masuk;
   SPV membersihkannya dengan tombol <em>Hapus</em>.
 </div>
@@ -855,23 +915,24 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 <h2 class="pecah">12. Privasi dan data</h2>
 <table>
   <tr><th>Data</th><th>Disimpan?</th><th>Siapa yang bisa melihat</th></tr>
-  <tr><td>Teks keluhan asli</td><td>Ya</td><td>SPV, termasuk di berkas Ekspor Excel. Selama keluhan <strong>belum selesai</strong>, juga siapa saja yang membuka halaman petugas (tanpa login, karena petugas membutuhkannya), dan pemegang tautan laporan itu. Tidak tampil di papan umum.</td></tr>
-  <tr><td>Foto keadaan dari pelapor</td><td>Ya</td><td>SPV, pemegang tautan laporan itu, dan selama keluhan belum selesai juga siapa saja yang membuka halaman petugas. Tidak tampil di papan umum. Tidak dikirim ke AI.</td></tr>
-  <tr><td>Foto bukti penyelesaian keluhan</td><td>Ya</td><td>Siapa saja, di papan umum, dan SPV. <strong>Dikirim ke Google</strong> untuk dideskripsikan AI. Karena terbuka dan terkirim keluar, <strong>petugas sebaiknya tidak ikut memotret orang</strong>. Bila laporan dibuka kembali, foto tidak lagi tampil, tetapi berkasnya tetap tersimpan dan rujukannya ada di log.</td></tr>
-  <tr><td>Deskripsi AI atas foto bukti</td><td>Ya, sampai laporan dibuka kembali</td><td>Di layar hanya SPV. Tidak tampil di papan umum dan halaman status, tetapi ikut dalam data mentah halaman status, yang bisa dibaca pemegang tautan laporan itu.</td></tr>
+  <tr><td>Teks keluhan asli</td><td>Ya</td><td>SPV, termasuk di berkas hasil Ekspor, dan pemegang tautan laporan itu. Selama keluhan <strong>belum selesai</strong>, juga petugas di halamannya, dan data itu belum dikunci dengan login. Tidak tampil di papan umum, tetapi anggap orang lain bisa membacanya: jangan menulis hal yang rahasia di keluhan.</td></tr>
+  <tr><td>Foto keadaan dari pelapor</td><td>Ya</td><td>SPV, pemegang tautan laporan itu, dan selama keluhan belum selesai juga petugas di halamannya, dengan catatan yang sama seperti teks keluhan. Tidak tampil di papan umum. Tidak dikirim ke AI. Jangan memotret orang.</td></tr>
+  <tr><td>Foto bukti penyelesaian keluhan</td><td>Ya</td><td>Siapa saja, di papan umum, dan SPV. <strong>Dikirim ke Google</strong> untuk dideskripsikan AI begitu diambil, termasuk foto yang lalu diulang. Karena terbuka dan terkirim keluar, <strong>petugas sebaiknya tidak ikut memotret orang</strong>. Bila laporan dibuka kembali, foto tidak lagi tampil, tetapi berkasnya tetap tersimpan dan rujukannya ada di log.</td></tr>
+  <tr><td>Deskripsi AI atas foto bukti</td><td>Ya, sampai laporan dibuka kembali</td><td>Di layar hanya SPV, dan petugas yang mengambil fotonya sebelum mengirim. Tidak tampil di papan umum dan halaman status<span class="internal">, tetapi ikut dalam data mentah halaman status, yang bisa dibaca pemegang tautan laporan itu</span>.</td></tr>
   <tr><td>Foto tugas harian</td><td>Ya</td><td>SPV, dan di papan umum pada tab &ldquo;Dari petugas&rdquo;. Tidak dikirim ke AI. Foto ini dicap nama petugas, tugas, lokasi, jam, dan koordinat GPS <strong>di dalam gambarnya</strong>, jadi cap itu ikut terlihat oleh siapa pun yang membuka fotonya.</td></tr>
   <tr><td>Posisi GPS saat mengirim tugas harian (koordinat, ketelitian, jarak ke kampus)</td><td>Ya, hanya pada tugas harian</td><td>SPV (tab Laporan &rarr; Kebersihan). Tidak tampil di teks papan umum. Posisi pelapor keluhan tidak diminta sama sekali.</td></tr>
   <tr><td>Nama pelapor</td><td>Hanya bila melapor dengan akun</td><td>SPV; dan di papan peringkat.</td></tr>
-  <tr><td>Nama petugas</td><td>Ya, pada keluhan yang ditanganinya dan pada tugas harian yang dikirimnya</td><td>SPV, pelapor di halaman statusnya, dan halaman petugas (nama petugas yang mengerjakan). Tidak tampil sebagai teks di papan umum, dan tidak diberikan Kato Bot kepada pengunjung umum.</td></tr>
-  <tr><td>Nama petugas yang dipilih di sebuah HP</td><td>Hanya di HP itu sendiri</td><td>Pemakai HP itu. Hilang bila pilihan nama dikosongkan atau data browser dihapus.</td></tr>
-  <tr><td>Pertanyaan ke Kato Bot</td><td>Ya, di log aktivitas</td><td>SPV. Pengunjung tanpa akun SPV tercatat dengan sidik acak alamat internetnya (bukan alamat aslinya), hanya untuk membatasi jumlah pertanyaan.</td></tr>
-  <tr><td>Password (SPV dan akun pelapor)</td><td>Tidak, hanya sidik acaknya</td><td>Tidak seorang pun, termasuk SPV. Petugas tidak punya password.</td></tr>
+  <tr><td>Nama petugas</td><td>Ya, pada keluhan yang ditanganinya dan pada tugas harian yang dikirimnya</td><td>SPV, pelapor di halaman statusnya, dan halaman petugas (nama petugas yang mengerjakan). Tidak tampil sebagai teks di papan umum, dan Kato Bot diperintahkan tidak menyebutkannya kepada pengunjung umum.</td></tr>
+  <tr><td>Uraian tugas petugas (jabatan, area penugasan, daftar tugas, area tanggung jawab)</td><td>Ya, bila diisi SPV</td><td>SPV, dan petugas itu sendiri setelah masuk (di layar hanya area tanggung jawabnya).</td></tr>
+  <tr><td>Tanda bahwa sebuah perangkat sedang masuk</td><td>Hanya di browser perangkat itu</td><td>Pemakai perangkat itu. Berlaku 12 jam, dan hilang bila <em>Keluar</em> ditekan.</td></tr>
+  <tr><td>Pertanyaan ke Kato Bot</td><td>Ya, di log aktivitas</td><td>SPV. Pengunjung dan pelapor tercatat dengan sidik acak alamat internetnya (bukan alamat aslinya), hanya untuk membatasi jumlah pertanyaan.</td></tr>
+  <tr><td>Password (SPV, petugas, dan akun pelapor)</td><td>Tidak, hanya sidik acaknya</td><td>Tidak bisa dibaca kembali oleh siapa pun. SPV mengetahui password petugas yang ia atur sendiri, karena ia yang meneruskannya.</td></tr>
   <tr><td>Identitas perangkat</td><td>Tidak</td><td>&mdash;</td></tr>
 </table>
 <h3>Layanan luar yang menerima data</h3>
 <ul>
-  <li><strong>Google</strong> (model <em>Gemini</em>, untuk teks) menerima teks keluhan dan nama lokasi, tanpa nama pelapor; daftar ringkasan keluhan sehari untuk ringkasan harian; serta, untuk Kato Bot, pertanyaan penanya dan angka atau ringkasan hasil pencarian data (bagi SPV yang login termasuk nama petugas), bukan tulisan asli pelapor. Bagian ini tidak menerima foto.</li>
-  <li><strong>Google</strong> (model <em>Gemini</em>, untuk foto) menerima foto bukti keluhan, nama lokasi, dan tulisan keluhannya, tanpa nama pelapor. Foto dari pelapor dan foto tugas harian tidak dikirim. Menurut catatan pengembang, pada paket gratis Google teks dan foto yang dikirim dapat dipakai untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. <strong>Ini perlu diperiksa</strong> oleh pengelola: paket apa yang dipakai dan ketentuan Google yang berlaku (bagian 16).</li>
+  <li><strong>Google</strong> (model <em>Gemini</em>, untuk teks) menerima teks keluhan dan nama lokasi, tanpa nama pelapor; untuk ringkasan harian, daftar ringkasan keluhan sehari (atau tulisan aslinya bila belum dianalisis) dan angka kerja petugas, termasuk nama paling banyak tiga petugas yang paling aktif; serta, untuk Kato Bot, pertanyaan penanya dan angka atau ringkasan hasil pencarian data (bagi SPV dan petugas yang login termasuk nama petugas), bukan tulisan asli pelapor. Bagian ini tidak menerima foto.</li>
+  <li><strong>Google</strong> (model <em>Gemini</em>, untuk foto) menerima setiap foto bukti keluhan yang diambil petugas, termasuk yang diulang, beserta nama lokasi dan tulisan keluhannya, tanpa nama pelapor. Foto dari pelapor dan foto tugas harian tidak dikirim. Menurut catatan pengembang, pada paket gratis Google teks dan foto yang dikirim dapat dipakai untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. <strong>Ini perlu diperiksa</strong> oleh pengelola: paket apa yang dipakai dan ketentuan Google yang berlaku (bagian 16).</li>
   <li><strong>Cloudflare</strong> menjalankan aplikasi serta menyimpan data laporan (basis data) dan foto.</li>
 </ul>
 
@@ -881,7 +942,7 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 <p><strong>Kenapa tidak bisa memilih foto dari galeri?</strong> Supaya foto menunjukkan keadaan saat itu. Semua foto diambil dengan kamera langsung lewat tombol <em>Buka kamera</em>.</p>
 <p><strong>Kamera tidak mau terbuka.</strong> Izinkan kamera untuk situs ini di pengaturan browser lalu tekan <em>Coba lagi</em>; buka situs dengan Chrome (Android) atau Safari (iPhone) lewat alamat yang diawali https://; tutup aplikasi lain yang sedang memakai kamera. Lihat juga bagian 5 dan 14.</p>
 <p><strong>Apakah hanya toilet yang bisa dilaporkan?</strong> Tidak. Lantai gedung, halaman, selokan, taman, atau Lapang Voli juga bisa, selama lokasinya ada di daftar.</p>
-<p><strong>HP ini membuka halaman petugas padahal saya pelapor.</strong> HP itu pernah dipakai memilih nama petugas. Ketuk <em>Saya pelapor</em> di bagian atas halaman untuk melapor.</p>
+<p><strong>HP ini membuka halaman petugas padahal saya pelapor.</strong> Di HP itu ada petugas yang sedang masuk. Ketuk <em>Saya pelapor</em> di bagian atas halaman untuk melapor.</p>
 <p><strong>Laporan saya tidak muncul hasil analisisnya.</strong> Tunggu beberapa detik; halaman memperbarui sendiri. Bila tertulis &ldquo;Analisis otomatis gagal; laporan tetap tercatat.&rdquo;, laporan tetap masuk dan tetap dikerjakan petugas.</p>
 <p><strong>Saya kehilangan tautan laporan.</strong> Tanpa akun, tautan itu satu-satunya jalan kembali; tetapi kamu tetap bisa melihat statusnya (tanpa teks asli) di halaman <em>Laporan Masuk</em>. Dengan akun, semuanya ada di &ldquo;Laporan saya&rdquo;.</p>
 <p><strong>Bolehkah melapor lokasi yang sama lagi?</strong> Boleh, bila masalahnya masih ada atau berbeda. Hanya laporan dengan lokasi dan tulisan yang <em>sama persis</em> dalam dua menit yang digabung.</p>
@@ -891,33 +952,34 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
 <p><strong>Apa itu ikon gelembung chat yang melayang?</strong> Itu Kato Bot, tempat bertanya tentang data laporan dengan bahasa biasa. Lihat bagian 9.</p>
 
 <h3>Petugas</h3>
-<p><strong>Apakah saya perlu password?</strong> Tidak. Cukup pilih namamu saat bertindak. HP akan mengingatnya.</p>
-<p><strong>Nama saya tidak ada di daftar.</strong> Minta SPV menambahkan namamu. Setelah ditambahkan, muat ulang halamannya, lalu pilih namamu. Kalau tertulis &ldquo;Belum ada nama petugas.&rdquo;, artinya belum ada satu nama pun di daftar.</p>
+<p><strong>Apakah saya perlu password?</strong> Ya. Username dan password awal diberikan SPV. Setelah masuk, kamu tidak perlu memilih nama lagi; kamu perlu masuk lagi setelah 12 jam.</p>
+<p><strong>Saya belum punya akun, atau lupa password.</strong> Minta SPV membuatkan akun atau mengatur password baru. SPV tidak bisa melihat password lamamu.</p>
+<p><strong>Apa itu kartu &ldquo;Tanggung jawab Anda&rdquo;?</strong> Area yang ditetapkan SPV untukmu. Itu petunjuk, bukan batas: pekerjaan di area lain tetap bisa dikirim dan tetap dihitung.</p>
 <p><strong>Tombol &ldquo;Saya kerjakan sekarang&rdquo; hilang.</strong> Tombol itu hanya muncul pada keluhan yang berstatus <em>baru</em>. Bila sudah ada yang mengerjakan, tombolnya <em>Ambil alih</em>.</p>
-<p><strong>Apakah AI menilai foto bukti saya?</strong> Tidak. AI tidak bisa menolak foto dan tidak menentukan apakah keluhan selesai. Ia hanya menuliskan apa yang terlihat untuk dibaca SPV. Foto tetap dilihat orang, jadi potret tempatnya dengan jelas dan hindari memotret orang.</p>
+<p><strong>Apakah AI menilai foto bukti saya?</strong> Tidak. AI tidak bisa menolak foto dan tidak menentukan apakah keluhan selesai. Ia hanya menuliskan apa yang terlihat, dan tulisan itu kamu lihat sebelum menekan <em>Kirim</em>. Foto tetap dilihat orang, jadi potret tempatnya dengan jelas dan hindari memotret orang.</p>
 <p><strong>Ada petugas lain yang sudah menekan &ldquo;Saya kerjakan sekarang&rdquo; tetapi belum selesai-selesai.</strong> Tekan <em>Ambil alih</em>. Selama keluhan belum selesai dengan foto bukti, siapa pun boleh, dan pengambilalihan tercatat.</p>
-<p><strong>Foto bukti saya gagal terkirim.</strong> Baca pesan di kotak merah. Laporan tetap terbuka. Periksa sinyal, lalu tekan lagi <em>Sudah selesai &mdash; foto buktinya</em> dan ambil foto lagi.</p>
+<p><strong>Foto bukti saya gagal terkirim.</strong> Baca pesan di kotak merah. Laporan tetap terbuka. Periksa sinyal, lalu tekan <em>Kirim</em> sekali lagi. Bila <em>Kirim</em> tidak bisa ditekan, tekan <em>Foto ulang</em>.</p>
 <p><strong>Keluhan yang sudah saya selesaikan muncul lagi.</strong> SPV membukanya kembali. Tanyakan alasannya ke SPV, lalu kerjakan seperti keluhan baru. Petugas sendiri tidak bisa membuka kembali laporan yang sudah selesai.</p>
 <p><strong>Bolehkah memakai foto dari galeri?</strong> Tidak bisa. Foto hanya bisa diambil dengan kamera langsung, supaya yang terlihat memang tempat itu, saat itu.</p>
 <p><strong>Apakah tugas harian menutup keluhan?</strong> Tidak. Keluhan hanya selesai lewat <em>Sudah selesai &mdash; foto buktinya</em> pada kartu keluhan itu.</p>
 <p><strong>Saya di luar kampus, atau GPS tidak terbaca. Bisa mengirim?</strong> Bisa, lewat <em>Tetap kirim (supervisor diberi tahu)</em>, tetapi laporannya ditandai kepada SPV. Bila mungkin, nyalakan GPS dan coba lagi dari dalam kampus.</p>
 <p><strong>Foto tugas harian ditolak: &ldquo;sudah terlalu lama&rdquo; atau &ldquo;sudah pernah dipakai&rdquo;.</strong> Foto lebih dari 3 jam, atau foto yang sudah membuktikan tugas lain. Ambil foto baru.</p>
-<p><strong>Saya salah memilih nama.</strong> Catatan tidak bisa diubah. Beri tahu SPV agar tahu bahwa catatan itu bukan atas kerja orang tersebut.</p>
+<p><strong>Ternyata saya bekerja di HP yang masih masuk dengan akun teman.</strong> Catatannya tidak bisa diubah. Beri tahu SPV, tekan <em>Keluar</em>, lalu masuk dengan akunmu sendiri.</p>
 <p><strong>Kenapa ada keluhan tanpa prioritas?</strong> Analisis otomatisnya gagal. Kerjakan berdasarkan tulisan pelapor; SPV dapat meminta analisis ulang.</p>
 
 <h3>SPV dan pimpinan</h3>
 <p><strong>Kenapa tidak ada tombol &ldquo;Tandai selesai&rdquo; di dashboard?</strong> Karena keluhan harus diselesaikan di tempat, dengan foto dari kamera. SPV memantau; petugas menyelesaikan.</p>
-<p><strong>Apakah foto bukti diperiksa otomatis?</strong> Tidak. Siapa pun yang memilih nama petugas bisa menutup keluhan dengan foto apa pun. Pemeriksaan otomatis yang menolak foto tidak dipakai karena membuat penutupan terlalu sulit dan menolak pekerjaan yang benar-benar beres. Yang ada hanya Deskripsi AI, yang menuliskan apa yang terlihat sesudah keluhan selesai. Karena itu periksa sebagian foto bukti secara acak (bagian 7 dan 11).</p>
-<p><strong>Apa itu &ldquo;Deskripsi AI&rdquo;, dan bisakah dipercaya?</strong> Satu atau dua kalimat dari AI tentang apa yang terlihat pada foto bukti, hanya untuk SPV. Ini bantuan, bukan keputusan, dan bisa keliru. Bila terasa janggal, lihat fotonya sendiri lalu buka kembali laporannya bila perlu (bagian 7).</p>
+<p><strong>Apakah foto bukti diperiksa otomatis?</strong> Tidak. Petugas mana pun bisa menutup keluhan dengan foto apa pun. Pemeriksaan otomatis yang menolak foto tidak dipakai karena membuat penutupan terlalu sulit dan menolak pekerjaan yang benar-benar beres. Yang ada hanya Deskripsi AI, yang menuliskan apa yang terlihat. Karena itu periksa sebagian foto bukti secara acak (bagian 7 dan 11).</p>
+<p><strong>Apa itu &ldquo;Deskripsi AI&rdquo;, dan bisakah dipercaya?</strong> Satu atau dua kalimat dari AI tentang apa yang terlihat pada foto bukti, untuk petugas sebelum mengirim dan untuk SPV sesudahnya. Ini bantuan, bukan keputusan, dan bisa keliru. Bila terasa janggal, lihat fotonya sendiri lalu buka kembali laporannya bila perlu (bagian 7).</p>
 <p><strong>Kenapa ada laporan selesai tanpa Deskripsi AI?</strong> Tulisannya menyusul beberapa saat setelah laporan selesai, jadi mungkin belum sampai. Bila tetap tidak ada, layanannya gagal; laporan tetap selesai dan log aktivitas mencatat &ldquo;Deskripsi foto gagal&rdquo; (bagian 7 dan 14).</p>
 <p><strong>Laporan ditutup dengan foto yang tidak meyakinkan. Apa yang bisa dilakukan?</strong> Lihat fotonya, tanyakan ke petugas yang namanya tercatat, lalu tekan <em>Buka kembali</em> pada kartu laporan di tab Laporan &rarr; Keluhan. Laporan kembali ke daftar petugas sebagai laporan baru (bagian 7).</p>
-<p><strong>Bisakah seseorang memakai nama petugas lain?</strong> Bisa, karena petugas tidak login. Setiap tindakan tercatat atas nama yang dipilih bersama jamnya, sehingga SPV dapat menelusurinya (bagian 11).</p>
+<p><strong>Bisakah seseorang memakai nama petugas lain?</strong> Hanya bila ia memegang password petugas itu atau HP yang masih masuk. Setiap tindakan tercatat atas nama akunnya bersama jamnya, sehingga SPV dapat menelusurinya (bagian 11).</p>
 <p><strong>Bisakah jejak dihapus?</strong> Tidak. Petugas tidak bisa menghapus apa pun. Penghapusan laporan oleh SPV justru menyalin isinya ke log aktivitas, dan log itu tidak dapat diubah dari aplikasi.</p>
-<p><strong>Kenapa penghapusan akun petugas ditolak?</strong> Karena akun itu sudah punya riwayat (laporan atau pekerjaan). Pakai <em>Nonaktifkan</em>; namanya hilang dari pilihan tetapi riwayatnya utuh.</p>
-<p><strong>Apakah stiker QR harus dicetak ulang setelah pembaruan?</strong> Tidak. Stiker lama tetap berfungsi. Cetak ulang hanya untuk stiker yang hilang atau rusak, atau untuk lokasi baru, dari tab <em>QR lokasi</em>.</p>
-<p><strong>Kenapa ringkasan AI tidak ikut berubah saat saya mengganti rentang tanggal?</strong> Karena ringkasan itu dibuat per hari; yang tampil adalah hari pada <em>Sampai tanggal</em>. Semua grafik lain mengikuti rentang (lihat tabel di bagian 8).</p>
+<p><strong>Kenapa penghapusan akun petugas ditolak?</strong> Karena akun itu sudah punya riwayat tugas harian. Pakai <em>Nonaktifkan</em>; orangnya tidak bisa masuk lagi tetapi riwayatnya utuh.</p>
+<p><strong>Apakah stiker QR harus dicetak ulang setelah pembaruan?</strong> Tidak. Stiker lama tetap berfungsi. Cetak ulang hanya untuk stiker yang hilang atau rusak, atau untuk lokasi baru, dari <em>Pengelolaan &rarr; QR lokasi</em>.</p>
+<p><strong>Kenapa ringkasan AI tidak ikut berubah saat saya mengganti rentang tanggal?</strong> Karena ringkasan itu dibuat per hari; yang tampil adalah hari pada <em>Sampai tanggal</em>. Saringan Petugas dan Gedung juga tidak mengubahnya. Semua grafik lain mengikuti rentang dan saringan (bagian 8).</p>
 <p><strong>Kenapa &ldquo;Belum selesai&rdquo; lebih kecil daripada jumlah keluhan yang masih terbuka?</strong> Karena kartu itu hanya menghitung keluhan yang masuk dalam rentang tanggal. Keluhan yang lebih lama ada di tab Laporan &rarr; Keluhan dengan saringan Waktu <em>Semua</em>.</p>
-<p><strong>Kenapa petugas tidak punya target di rekap?</strong> Petugas tidak punya lokasi tetap; siapa pun boleh mengerjakan apa pun. Rekap menunjukkan, per lokasi, apa yang belum dilaporkan dan siapa mengerjakan apa (bagian 7).</p>
+<p><strong>Dari mana target tiap petugas?</strong> Dari area tanggung jawab yang ditetapkan SPV: jumlah tugas sistem di area-area itu dikali hari kerja (Senin sampai Sabtu) dalam rentang. Target hanya tampil di tab Dashboard. Rekap harian tetap per lokasi: apa yang belum dilaporkan dan siapa mengerjakan apa (bagian 7).</p>
 <p><strong>Seberapa akurat kecerdasan buatannya?</strong> Untuk teks, lama proses dan hasil tiap laporan tersimpan dan dapat dibandingkan dengan penilaian manusia. Foto bukti hanya dideskripsikan, tidak dinilai, dan deskripsinya bisa keliru. Angka akurasi yang sesungguhnya belum diukur dalam dokumen ini.</p>
 
 <h2>14. Bila ada masalah</h2>
@@ -929,24 +991,27 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
   <tr><td>&ldquo;Perangkat ini tidak punya kamera yang bisa dipakai.&rdquo;</td><td>Perangkat tanpa kamera (mis. komputer meja)</td><td>Pakai ponsel</td></tr>
   <tr><td>Tombol <em>Kirim laporan</em> tidak bisa ditekan</td><td>Lokasi belum dipilih atau foto belum diambil</td><td>Pilih <em>Gedung</em> dan <em>Lantai / Halaman</em>, lalu ambil foto</td></tr>
   <tr><td>&ldquo;Tolong tulis keluhannya sedikit lebih jelas.&rdquo;</td><td>Tulisan kurang dari lima huruf</td><td>Tulis lebih rinci</td></tr>
-  <tr><td>&ldquo;QR tidak dikenal. Pilih lokasi di atas.&rdquo;</td><td>Stiker dari daftar lokasi lama, atau lokasi itu dinonaktifkan</td><td>Pilih lokasi manual; laporkan stiker itu ke SPV agar dicetak ulang dari tab <em>QR lokasi</em></td></tr>
-  <tr><td>Nama petugas tidak ada di pilihan nama</td><td>Belum ditambahkan, atau sudah dinonaktifkan</td><td>SPV menambahkan atau mengaktifkannya di tab Petugas &amp; Supervisor; petugas memuat ulang halaman</td></tr>
-  <tr><td>HP pelapor membuka halaman petugas</td><td>HP itu pernah dipakai memilih nama petugas</td><td>Ketuk <em>Saya pelapor</em> di bagian atas halaman</td></tr>
-  <tr><td>Kotak merah saat mengirim foto bukti, misalnya &ldquo;Gagal menghubungi server&rdquo; atau &ldquo;Foto bukti tidak ditemukan. Unggah ulang.&rdquo;</td><td>Foto gagal terunggah atau permintaan gagal, misalnya karena sinyal. Laporan tetap terbuka</td><td>Periksa sinyal, tekan lagi <em>Sudah selesai &mdash; foto buktinya</em>, dan ambil foto lagi (bagian 6A); bila berulang, beri tahu SPV</td></tr>
+  <tr><td>&ldquo;QR tidak dikenal. Pilih lokasi di atas.&rdquo;</td><td>Stiker dari daftar lokasi lama, atau lokasi itu dinonaktifkan</td><td>Pilih lokasi manual; laporkan stiker itu ke SPV agar dicetak ulang dari <em>Pengelolaan &rarr; QR lokasi</em></td></tr>
+  <tr><td>&ldquo;Username atau password salah&rdquo; saat petugas masuk</td><td>Salah ketik, password sudah diganti, atau akunnya dinonaktifkan</td><td>Periksa ketikan. Bila tetap ditolak, SPV memeriksa akunnya dan mengatur password baru di Pengelolaan &rarr; Petugas &amp; Supervisor</td></tr>
+  <tr><td>HP pelapor membuka halaman petugas</td><td>Di HP itu ada petugas yang sedang masuk</td><td>Ketuk <em>Saya pelapor</em> di bagian atas halaman</td></tr>
+  <tr><td>Kotak merah saat mengirim foto bukti, misalnya &ldquo;Gagal menghubungi server&rdquo; atau &ldquo;Foto bukti tidak ditemukan. Unggah ulang.&rdquo;</td><td>Foto gagal terunggah atau permintaan gagal, misalnya karena sinyal. Laporan tetap terbuka</td><td>Periksa sinyal dan tekan <em>Kirim</em> sekali lagi; bila tidak bisa ditekan atau fotonya tidak ditemukan, tekan <em>Foto ulang</em> (bagian 6A). Bila berulang, beri tahu SPV</td></tr>
   <tr><td>Pesan merah di bawah tombol <em>Buka kembali</em>, misalnya &ldquo;Gagal menghubungi server&rdquo;</td><td>Permintaan gagal, misalnya karena jaringan</td><td>Tekan <em>Buka kembali</em> sekali lagi</td></tr>
   <tr><td>&ldquo;Laporan ini belum selesai.&rdquo; saat menekan <em>Buka kembali</em></td><td>Laporan itu sudah dibuka kembali, misalnya oleh SPV lain</td><td>Tidak perlu tindakan; daftarnya akan menyegarkan diri</td></tr>
   <tr><td>&ldquo;Laporan ini sudah selesai.&rdquo; saat menekan <em>Saya kerjakan sekarang</em> atau <em>Ambil alih</em>, atau saat mengirim foto bukti</td><td>Keluhan itu baru saja diselesaikan petugas lain</td><td>Muat ulang halaman; keluhan itu tidak perlu dikerjakan lagi</td></tr>
-  <tr><td>&ldquo;Nama petugas tidak dikenal. Pilih ulang namamu.&rdquo;</td><td>Namamu dinonaktifkan atau dihapus SPV</td><td>Hubungi SPV</td></tr>
+  <tr><td>&ldquo;Masuk dengan akun petugas dulu.&rdquo; atau &ldquo;Silakan masuk terlebih dahulu.&rdquo;</td><td>Kamu sudah lebih dari 12 jam sejak masuk, atau sudah keluar</td><td>Masuk lagi, lalu ulangi</td></tr>
+  <tr><td>&ldquo;Akun petugas ini sudah tidak aktif.&rdquo;</td><td>Akunmu dinonaktifkan atau dihapus SPV</td><td>Hubungi SPV</td></tr>
   <tr><td>Tugas harian: &ldquo;Foto &hellip; sudah terlalu lama&rdquo; atau &ldquo;sudah pernah dipakai&rdquo;</td><td>Foto lebih dari 3 jam, atau sudah dipakai untuk tugas lain</td><td>Ambil foto baru dengan kamera</td></tr>
   <tr><td>Kartu GPS kuning/merah di tugas harian</td><td>Izin lokasi ditolak, sinyal lemah, atau memang di luar kampus</td><td>Izinkan lokasi dan tekan <em>Coba lagi</em>; atau kirim dengan <em>Tetap kirim</em> (laporan ditandai)</td></tr>
-  <tr><td>Keluhan tanpa prioritas dan kategori; tombol <em>Analisis ulang</em> muncul</td><td>Layanan pemahaman teks sedang gangguan</td><td>SPV menekan <em>Analisis ulang</em>; bila berulang, hubungi pengelola</td></tr>
+  <tr><td>Keluhan tanpa prioritas dan kategori; tombol <em>Analisis ulang</em> muncul</td><td>Analisisnya belum selesai, macet, atau layanan pemahaman teks sedang gangguan</td><td>Tunggu beberapa detik, lalu SPV menekan <em>Analisis ulang</em>; bila berulang, hubungi pengelola</td></tr>
   <tr><td>Laporan selesai tanpa &ldquo;Deskripsi AI&rdquo; di bawah foto bukti</td><td>Tulisannya belum sampai, atau layanan pembaca foto gagal</td><td>Tunggu sebentar. Bila tetap tidak ada, periksa fotonya sendiri; laporannya tetap selesai. Bila &ldquo;Deskripsi foto gagal&rdquo; terus muncul di log aktivitas, hubungi pengelola sistem</td></tr>
   <tr><td>Kato Bot: &ldquo;Batas (n) pertanyaan per hari sudah tercapai.&rdquo;</td><td>Jatah 50 pertanyaan/hari (atau 20 per perangkat) habis</td><td>Coba lagi besok; bila jatah perlu dinaikkan, hubungi pengelola sistem</td></tr>
   <tr><td>Kato Bot: &ldquo;Model tidak dapat menjawab saat ini. Coba lagi sebentar.&rdquo;</td><td>Layanan pemahaman teks sedang gangguan</td><td>Coba lagi beberapa saat kemudian</td></tr>
   <tr><td>Ringkasan hari ini kosong setelah pukul 17.00</td><td>Penyusunan otomatis gagal</td><td>Tekan <em>Buat ulang</em></td></tr>
-  <tr><td>Di tab Ringkasan: &ldquo;Tanggal awal tidak boleh setelah tanggal akhir.&rdquo; atau &ldquo;Rentang paling panjang 366 hari.&rdquo;</td><td>Tanggal yang dipilih tidak bisa dipakai; grafik tetap menampilkan rentang terakhir yang sah</td><td>Perbaiki tanggalnya; tombol <em>Ekspor Excel</em> bisa ditekan lagi setelah tanggalnya benar</td></tr>
-  <tr><td>&ldquo;Gagal mengekspor. Coba lagi.&rdquo;</td><td>Data untuk berkas Excel gagal diambil</td><td>Tekan <em>Ekspor Excel</em> sekali lagi</td></tr>
-  <tr><td>SPV lupa password</td><td>&mdash;</td><td>SPV lain mengatur password baru di tab Petugas &amp; Supervisor; bila tidak ada SPV lain, perlu pengelola sistem</td></tr>
+  <tr><td>Di tab Dashboard: &ldquo;Tanggal awal tidak boleh setelah tanggal akhir.&rdquo; atau &ldquo;Rentang paling panjang 366 hari.&rdquo;</td><td>Tanggal yang dipilih tidak bisa dipakai; grafik tetap menampilkan rentang terakhir yang sah</td><td>Perbaiki tanggalnya; tombol <em>Ekspor</em> bisa ditekan lagi setelah tanggalnya benar</td></tr>
+  <tr><td>Di tab Dashboard: &ldquo;Data gagal dimuat. Angka di bawah belum tentu benar; coba muat ulang.&rdquo;</td><td>Sebagian data gagal diambil, sehingga angka nol yang tampil bukan hitungan sebenarnya</td><td>Muat ulang halaman</td></tr>
+  <tr><td>&ldquo;Gagal mengekspor. Coba lagi.&rdquo;</td><td>Data atau berkasnya gagal disiapkan</td><td>Tekan <em>Ekspor</em> dan pilih formatnya sekali lagi</td></tr>
+  <tr><td>Petugas lupa password</td><td>Tidak ada alur lupa password otomatis</td><td>SPV mengatur password baru di Pengelolaan &rarr; Petugas &amp; Supervisor (<em>Ubah</em>)</td></tr>
+  <tr><td>SPV lupa password</td><td>Tidak ada alur lupa password otomatis</td><td>SPV lain mengatur password baru di Pengelolaan &rarr; Petugas &amp; Supervisor; bila tidak ada SPV lain, perlu pengelola sistem</td></tr>
   <tr><td>Semua yang login tiba-tiba harus masuk lagi</td><td>Pembaruan sistem, atau kunci sesi diganti pengelola</td><td>Wajar dan hanya sekali; masuk kembali</td></tr>
 </table>
 
@@ -956,22 +1021,24 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
   <tr><th>Komponen</th><th>Keterangan</th></tr>
   <tr><td>Hosting, basis data, dan penyimpanan foto (Cloudflare)</td><td>Mengikuti paket akun Cloudflare yang dipakai kampus. Pemakaian nyata belum diukur.</td></tr>
   <tr><td>Pemahaman teks, ringkasan harian, dan Kato Bot (Gemini, dari Google)</td><td>Biayanya mengikuti paket akun Google yang dipakai. Pemakaian dibatasi oleh volume laporan, satu ringkasan per hari, dan jatah Kato Bot 50 pertanyaan per hari.</td></tr>
-  <tr><td>Deskripsi foto bukti (Gemini, dari Google)</td><td>Satu panggilan untuk setiap keluhan yang ditutup. Biayanya mengikuti paket akun Google yang dipakai; pemakaian nyata belum diukur.</td></tr>
-  <tr><td>Stiker QR</td><td>Cetak sendiri dari tab <em>QR lokasi</em>; menurut data awal ada 29 lokasi. Cetak ulang hanya bila stiker rusak atau daftar lokasi berubah.</td></tr>
+  <tr><td>Deskripsi foto bukti (Gemini, dari Google)</td><td>Satu panggilan untuk setiap foto bukti yang diambil, termasuk foto ulang, dan satu percobaan lagi bila deskripsinya belum ada saat keluhan ditutup. Biayanya mengikuti paket akun Google yang dipakai; pemakaian nyata belum diukur.</td></tr>
+  <tr><td>Stiker QR</td><td>Cetak sendiri dari <em>Pengelolaan &rarr; QR lokasi</em>; menurut data awal ada 29 lokasi. Cetak ulang hanya bila stiker rusak atau daftar lokasi berubah.</td></tr>
 </table>
 
 <h2>16. Yang masih membutuhkan keputusan kampus</h2>
 <table>
   <tr><th>Hal</th><th>Keadaan saat ini</th></tr>
-  <tr><td>Password SPV bawaan</td><td>Akun <em>admin</em> memakai password bawaan yang tertulis di kode program; wajib diganti</td></tr>
+  <tr><td>Password awal</td><td>Password awal akun SPV bawaan dan akun petugas harus diganti sebelum sistem dipakai. Sistem tidak memaksanya, jadi perlu ditetapkan siapa yang mengerjakannya</td></tr>
+  <tr class="internal"><td>Password awal yang diketahui umum</td><td>Akun <em>admin</em> memakai password bawaan yang tertulis di kode program, dan semua petugas memakai password awal yang sama, yang juga ada di kode program</td></tr>
   <tr><td>Titik pusat kampus untuk pemeriksaan GPS</td><td>Pengaturan sistem memuat titik pusat dan radius 500 m, dan titik itu diberi catatan sebagai titik sementara di sekitar Jln. Dadaha. Bila belum diganti dengan titik kampus yang sebenarnya, tugas harian yang sah bisa ditandai &ldquo;luar kampus&rdquo;. Perlu dipastikan</td></tr>
-  <tr><td>Petugas tanpa login</td><td>Dipilih demi kemudahan petugas; konsekuensinya, nama bisa dipilih orang lain. Perlu disepakati bahwa SPV rutin memeriksa rekap kebersihan dan log aktivitas</td></tr>
+  <tr><td>Akun petugas</td><td>Setiap petugas masuk dengan akunnya sendiri, dan hanya SPV yang bisa mengganti passwordnya. Perlu disepakati cara menyerahkan password, aturan untuk HP yang dipakai bergantian, dan bahwa SPV rutin memeriksa rekap kebersihan dan log aktivitas</td></tr>
   <tr><td>Foto tugas harian di papan umum</td><td>Tab &ldquo;Dari petugas&rdquo; menampilkan foto tugas harian secara terbuka, dan foto itu memuat cap nama petugas dan koordinat GPS di dalam gambarnya. Kampus perlu memutuskan apakah ini dapat diterima</td></tr>
-  <tr><td>Pemeriksaan foto bukti keluhan</td><td>Menutup keluhan tidak diperiksa otomatis; siapa pun yang memilih nama petugas bisa menutupnya dengan foto apa pun, dan Deskripsi AI hanya bantuan. Perlu disepakati siapa yang memeriksa foto bukti secara acak, seberapa sering, dan apa tindak lanjutnya</td></tr>
-  <tr><td>Foto bukti yang dikirim ke Google</td><td>Foto bukti, nama lokasi, dan tulisan keluhan dikirim ke Google untuk Deskripsi AI. Menurut catatan pengembang, pada paket gratis foto dapat dipakai Google untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. Perlu dipastikan paket yang dipakai dan ketentuan yang berlaku, lalu diputuskan apakah ini dapat diterima</td></tr>
+  <tr><td>Pemeriksaan foto bukti keluhan</td><td>Menutup keluhan tidak diperiksa otomatis; petugas mana pun bisa menutupnya dengan foto apa pun, dan Deskripsi AI hanya bantuan. Perlu disepakati siapa yang memeriksa foto bukti secara acak, seberapa sering, dan apa tindak lanjutnya</td></tr>
+  <tr><td>Foto bukti yang dikirim ke Google</td><td>Setiap foto bukti yang diambil, nama lokasi, dan tulisan keluhan dikirim ke Google untuk Deskripsi AI. Menurut catatan pengembang, pada paket gratis foto dapat dipakai Google untuk meningkatkan produknya, dan mengaktifkan penagihan mematikannya. Perlu dipastikan paket yang dipakai dan ketentuan yang berlaku, lalu diputuskan apakah ini dapat diterima</td></tr>
   <tr><td>Isi foto tugas harian</td><td>Keabsahannya dijaga oleh kamera langsung, jam server, batas umur foto, dan GPS; isi fotonya tidak dinilai sistem. Perlu disepakati seberapa sering SPV memeriksanya</td></tr>
   <tr><td>Laporan spam</td><td>Tidak ada pembatas jumlah kiriman; saat ini hanya SPV yang menghapus secara manual</td></tr>
-  <tr><td>Arahan untuk petugas</td><td>Selalu pilih nama sendiri; foto cukup memperlihatkan tempatnya, hindari memotret orang (foto bukti juga dikirim ke layanan AI); kirim tugas harian begitu selesai</td></tr>
+  <tr><td>Arahan untuk petugas</td><td>Selalu masuk dengan akun sendiri dan menekan <em>Keluar</em> pada HP yang dipakai bergantian; foto cukup memperlihatkan tempatnya, hindari memotret orang (foto bukti juga dikirim ke layanan AI); kirim tugas harian begitu selesai</td></tr>
+  <tr><td>Area tanggung jawab dan target petugas</td><td>Target di tab Dashboard dihitung dari area tanggung jawab yang diisi SPV. Perlu disepakati siapa yang menjaga isinya tetap benar, dan untuk apa angka itu dipakai</td></tr>
   <tr><td>Siapa memegang akun SPV</td><td>Perlu ditetapkan penanggung jawab (sebaiknya dua orang), dan pengelola teknis untuk keadaan darurat (semua SPV lupa password, gangguan layanan)</td></tr>
   <tr><td>Apresiasi pelapor</td><td>Papan peringkat sudah ada; bentuk penghargaannya keputusan kampus</td></tr>
 </table>
@@ -985,11 +1052,14 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
   <tr><td>Klaim (&ldquo;Saya kerjakan sekarang&rdquo;)</td><td>Petugas menandai bahwa ia sedang mengerjakan sebuah keluhan. Bukan kunci</td></tr>
   <tr><td>Ambil alih</td><td>Petugas lain meneruskan keluhan yang belum selesai dari petugas sebelumnya; tercatat di log</td></tr>
   <tr><td>Bukti / foto bukti</td><td>Foto dari petugas setelah membereskan keluhan; wajib untuk menutup keluhan, dan tampil terbuka di papan umum</td></tr>
-  <tr><td>Deskripsi AI</td><td>Satu atau dua kalimat dari AI tentang apa yang terlihat pada foto bukti, hanya untuk SPV. Bantuan, bukan keputusan, dan bisa keliru</td></tr>
+  <tr><td>Deskripsi AI</td><td>Satu atau dua kalimat dari AI tentang apa yang terlihat pada foto bukti, untuk petugas sebelum mengirim dan untuk SPV. Bantuan, bukan keputusan, dan bisa keliru</td></tr>
   <tr><td>Foto keadaan</td><td>Foto dari pelapor saat melapor</td></tr>
   <tr><td>Kamera langsung</td><td>Kamera yang menyala di dalam halaman; satu-satunya cara mengambil foto, galeri tidak bisa dipakai</td></tr>
   <tr><td>Buka kembali</td><td>SPV mengembalikan laporan yang sudah selesai ke daftar petugas sebagai laporan baru; tercatat di log. Petugas tidak bisa melakukannya</td></tr>
-  <tr><td>SPV (supervisor)</td><td>Pengawas: satu-satunya pengguna yang wajib login, memantau laporan dan kerja petugas</td></tr>
+  <tr><td>SPV (supervisor)</td><td>Pengawas: memantau laporan dan kerja petugas, dan mengelola akun petugas</td></tr>
+  <tr><td>Akun petugas</td><td>Username dan password yang dibuatkan SPV; semua pekerjaan tercatat atas nama akun yang sedang masuk</td></tr>
+  <tr><td>Area tanggung jawab</td><td>Lokasi yang ditetapkan SPV untuk seorang petugas. Petunjuk kerja dan dasar target, bukan batas</td></tr>
+  <tr><td>Target</td><td>Jumlah tugas sistem di area tanggung jawab seorang petugas dikali hari kerja (Senin sampai Sabtu) dalam rentang tanggal</td></tr>
   <tr><td>Kato Bot</td><td>Asisten AI berbentuk ikon melayang di semua halaman, yang menjawab pertanyaan tentang data keluhan</td></tr>
   <tr><td>Prioritas</td><td>Rendah / sedang / tinggi. Tinggi berarti ada risiko keselamatan atau lokasi tidak bisa dipakai</td></tr>
   <tr><td>Status</td><td>baru &rarr; diproses &rarr; selesai. Laporan selesai kembali menjadi baru bila dibuka kembali oleh SPV</td></tr>
@@ -999,12 +1069,12 @@ dan mengelola nama petugas hanya bisa dilakukan SPV. Aturan itu dijaga di sisi s
   <tr><td>WIB</td><td>Waktu Indonesia Barat; semua jam di dashboard memakai waktu kampus</td></tr>
   <tr><td>Log aktivitas</td><td>Riwayat semua kejadian yang tidak dapat dihapus</td></tr>
   <tr><td>Laporan Masuk</td><td>Halaman umum berisi semua keluhan dan status penanganannya</td></tr>
-  <tr><td>Ringkasan harian</td><td>Paragraf otomatis pukul 17.00 WIB tentang keadaan hari itu</td></tr>
+  <tr><td>Ringkasan harian</td><td>Paragraf otomatis pukul 17.00 WIB tentang keluhan dan kerja petugas hari itu</td></tr>
 </table>
 
 <div class="kaki">
   Sistem sudah berjalan dan dapat diakses di <strong>ai-complaint.yvrtz.workers.dev</strong>.
-  Antarmuka tersedia dalam Bahasa Indonesia dan Bahasa Inggris. Panduan ini diperbarui 5 November 2026.
+  Antarmuka tersedia dalam Bahasa Indonesia dan Bahasa Inggris. Panduan ini diperbarui 10 Desember 2026.
   Rincian teknis ada pada <em>Dokumentasi Teknis</em> yang menyertai dokumen ini.
 </div>
 

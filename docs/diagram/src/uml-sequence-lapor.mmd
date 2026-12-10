@@ -32,10 +32,10 @@ sequenceDiagram
     RS->>DB: INSERT activity_log (report_created)
     RS-->>API: ID keluhan baru
   end
-  API-->>UI: 201 {id, location, duplicate}
+  API-->>UI: 201 {id, location, duplicate} (keluhan kembar: 200)
   UI-->>M: Tampilkan ID & halaman status
 
-  Note over API,LLM: Setelah respons terkirim (ctx.waitUntil), berjalan asinkron
+  Note over API,LLM: Hanya keluhan baru: setelah respons terkirim (ctx.waitUntil), berjalan asinkron
   API-)AS: runAnalysis(id)
   AS->>DB: ambil teks keluhan + nama lokasi
   AS->>LLM: analyzeComplaint(teks, lokasi)

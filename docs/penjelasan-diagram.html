@@ -53,11 +53,11 @@
 </style></head><body>
 
 <div class="sampul">
-  <span class="lencana">Dokumentasi Diagram &middot; DFD, UML &amp; BPMN &middot; Edisi 5 November 2026</span>
+  <span class="lencana">Dokumentasi Diagram &middot; DFD, UML &amp; BPMN &middot; Edisi 10 Desember 2026</span>
   <h1>Membaca Diagram Sistem Kato Report</h1>
   <p class="sub">UPI Kampus Tasikmalaya &middot; Sistem pelaporan kebersihan lokasi kampus<br>
   Penjelasan lengkap setiap Data Flow Diagram (Level 0, 1, 2), diagram UML (Use Case, Class,
-  Sequence), dan diagram proses bisnis (BPMN) dengan bahasa sehari-hari, untuk pembaca yang tidak
+  Sequence, Activity, State Machine, Deployment), dan diagram proses bisnis (BPMN) dengan bahasa sehari-hari, untuk pembaca yang tidak
   berlatar belakang teknik informatika.</p>
 </div>
 
@@ -78,7 +78,10 @@
   <li>Sequence Diagram: mengirim keluhan</li>
   <li>Sequence Diagram: klaim, ambil alih, menyelesaikan, dan membuka kembali keluhan</li>
   <li>Sequence Diagram: tugas harian dengan foto dan GPS</li>
-  <li>Diagram proses bisnis (BPMN)</li>
+  <li>Activity Diagram: pelapor mengirim keluhan</li>
+  <li>State Machine Diagram: status keluhan</li>
+  <li>Deployment Diagram: tempat sistem berjalan</li>
+  <li>Diagram BPMN: sebelum dan sesudah Kato Report</li>
   <li>Bagaimana semua diagram saling terhubung</li>
   <li>Daftar istilah</li>
 </ol></div>
@@ -91,12 +94,12 @@ sistem menggambarkan &ldquo;cara kerja&rdquo; sebuah aplikasi di atas kertas, sa
 denah sebelum membangun rumah.</p>
 <p>Setiap diagram di sini dibuat dari sistem yang <strong>benar-benar sudah berjalan</strong>, bukan
 sekadar rencana. Nama proses, isi data, urutan langkah, dan nama tabel diambil langsung dari kode
-program dan basis datanya (versi 5 November 2026).</p>
+program dan basis datanya (versi 10 Desember 2026).</p>
 
 <div class="kutip"><strong>Cara membaca dokumen ini.</strong> Anda tidak perlu membaca dari awal
 sampai akhir. Bagian 2&ndash;6 adalah bekal: ceritanya, siapa pemakainya, dan arti setiap simbol.
 Setelah itu setiap diagram punya bagian sendiri: gambarnya, penjelasan umum, lalu tabel rinci.
-Bila Anda hanya ingin gambaran besar, baca Bagian 2, 7, 11, dan 16 saja.</div>
+Bila Anda hanya ingin gambaran besar, baca Bagian 2, 7, 11, dan 19 saja.</div>
 
 <p>Semua gambar di dokumen PDF ini berupa gambar <em>vektor</em>. Artinya bila diperbesar (zoom),
 tulisannya tetap tajam, tidak pecah. Ini berguna terutama untuk DFD Level 1 yang cukup padat.</p>
@@ -109,7 +112,7 @@ gedung secara utuh, atau tempat di luar gedung seperti Lapang Voli. Di basis dat
 (keluhan menunjuk lokasi); keluhan baru tidak memakainya lagi.</div>
 
 <!-- ================================================================ 2 -->
-<h2>2. Sistem ini dalam satu cerita</h2>
+<h2 data-bab="bpmn">2. Sistem ini dalam satu cerita</h2>
 <p>Bayangkan seseorang melihat lantai dasar Gedung C becek dan sampah menumpuk. Di dinding ada stiker
 kode QR. Ia memindainya dengan ponsel, menulis <em>&ldquo;lantai becek, tempat sampah penuh&rdquo;</em>,
 memotret kondisinya, lalu menekan kirim. Ia tidak perlu punya akun. Ia langsung mendapat nomor
@@ -117,27 +120,28 @@ laporan untuk memantau perkembangannya.</p>
 <p>Dalam hitungan detik, sebuah <strong>kecerdasan buatan (AI) pembaca teks</strong> membaca
 keluhan itu dan mengubahnya menjadi &ldquo;tiket kerja&rdquo; yang rapi: jenis masalahnya
 (genangan, kebersihan), tingkat kepentingannya, ringkasan singkat, dan saran tindakan untuk petugas.</p>
-<p>Seorang petugas kebersihan membuka halaman petugas. Semua keluhan yang masih terbuka sudah tampil
-tanpa harus memilih apa pun; gedung dan lantai hanya <em>penyaring</em>. Petugas menekan
-<strong>&ldquo;Saya kerjakan sekarang&rdquo;</strong> dan memilih namanya. Klaim ini <strong>bukan kunci</strong>:
+<p>Seorang petugas kebersihan membuka halaman petugas dan masuk (login) dengan akunnya. Semua keluhan yang masih terbuka
+langsung tampil; gedung dan lantai hanya <em>penyaring</em>. Petugas menekan
+<strong>&ldquo;Saya kerjakan sekarang&rdquo;</strong>, dan sistem mencatat namanya dari akun itu. Klaim ini <strong>bukan kunci</strong>:
 selama keluhan belum selesai, petugas lain boleh <strong>mengambil alih</strong>, dan perpindahannya
-tercatat. Setelah membersihkan, petugas memotret hasilnya dengan kamera. Begitu foto bukti tersimpan,
-keluhan langsung ditandai <em>selesai</em>; foto itu tidak dinilai oleh AI, tetapi tampil di papan publik
-dan tercatat di log sehingga siapa pun bisa memeriksanya. Sesudah itu, di belakang layar, sebuah
-<strong>AI pembaca gambar</strong> menulis deskripsi singkat tentang isi foto untuk dibaca supervisor; AI ini hanya
-menggambarkan, tidak memutuskan apa pun. Petugas tidak bisa memindahkan keluhan yang sudah
+tercatat. Setelah membersihkan, petugas memotret hasilnya dengan kamera. Sebuah <strong>AI pembaca gambar</strong> menulis deskripsi singkat
+tentang isi foto itu, dan petugas bisa membacanya sebelum mengirim, atau memotret ulang. AI ini hanya menggambarkan, tidak memutuskan apa pun,
+dan petugas tidak harus menunggunya. Begitu petugas menekan &ldquo;Kirim&rdquo;,
+keluhan ditandai <em>selesai</em>. Foto itu tidak dinilai oleh AI, tetapi tampil di papan publik
+dan tercatat di log sehingga siapa pun bisa memeriksanya. Supervisor membaca deskripsi yang sama di dashboard. Petugas tidak bisa memindahkan keluhan yang sudah
 selesai. Bila ternyata penutupannya keliru, hanya <strong>supervisor</strong> yang bisa
 <strong>membukanya kembali</strong>: keluhan kembali ke daftar petugas sebagai keluhan baru.</p>
 <p>Selain keluhan, petugas juga punya <strong>tugas harian</strong>: enam pekerjaan tetap per lokasi
 (menyapu &amp; mengepel, mengelap kaca, membersihkan toilet, membuang sampah, mengisi galon,
-merapikan ruangan). Tiap tugas difoto langsung dari kamera dan dikirim bersama posisi GPS ponsel.
+merapikan ruangan). Supervisor bisa menetapkan <strong>area tanggung jawab</strong> setiap petugas; area itu ditampilkan
+sebagai petunjuk, dan petugas tetap boleh bekerja di lokasi lain. Tiap tugas difoto langsung dari kamera dan dikirim bersama posisi GPS ponsel.
 Waktu foto yang dihitung adalah waktu <em>server</em>, bukan jam ponsel, dan posisi dibandingkan dengan
 batas kampus. Laporan di luar kampus atau tanpa GPS tetap diterima tetapi <strong>ditandai</strong>
 supaya supervisor melihatnya.</p>
 <p>Setiap sore pukul 17.00 WIB, sistem otomatis membuat <strong>ringkasan harian</strong>: satu
-paragraf yang menyebut lokasi paling bermasalah dan tindakan paling mendesak. <strong>Supervisor</strong>
-(pengawas) memantau semuanya dari dashboard: ringkasan dan grafik, daftar keluhan, laporan kebersihan
-per petugas, serta buku catatan aktivitas yang tidak bisa dihapus. Siapa pun juga bisa mengajukan
+paragraf tentang keluhan dan kerja petugas hari itu, termasuk lokasi paling bermasalah dan tindakan paling mendesak. <strong>Supervisor</strong>
+(pengawas) memantau semuanya dari dashboard: ringkasan dan grafik yang bisa diekspor ke Excel, CSV, atau PDF, daftar keluhan, laporan kebersihan
+petugas, serta buku catatan aktivitas yang tidak bisa dihapus. Siapa pun juga bisa mengajukan
 pertanyaan kepada <strong>Kato Bot</strong>, asisten AI berbentuk ikon melayang di setiap halaman, misalnya
 <em>&ldquo;gedung mana yang paling sering bermasalah bulan ini?&rdquo;</em>.</p>
 
@@ -153,17 +157,17 @@ yang bisa diperiksa semua orang, dan supervisor dapat membukanya kembali bila ke
 rutin petugas dibuktikan dengan foto langsung, waktu server, dan posisi GPS.</div>
 
 <!-- ================================================================ 3 -->
-<h2>3. Siapa saja yang terlibat</h2>
+<h2 data-bab="bpmn">3. Siapa saja yang terlibat</h2>
 <p>Dalam diagram, &ldquo;pihak yang terlibat&rdquo; disebut <strong>aktor</strong> (di UML) atau
 <strong>entitas eksternal</strong> (di DFD). Keduanya berarti pihak di luar sistem yang memberi atau
 menerima data. Ada enam pihak:</p>
 <table>
   <tr><th style="width:22%">Pihak</th><th style="width:14%">Jenis</th><th>Perannya</th></tr>
   <tr><td><strong>Pelapor (siapa saja)</strong></td><td>Manusia</td><td>Melaporkan keluhan, melihat papan publik, dan bertanya kepada Kato Bot. Boleh siapa saja, tanpa akun. Akun hanya perlu bila ingin tampil di papan peringkat pelapor teraktif.</td></tr>
-  <tr><td><strong>Petugas Kebersihan</strong></td><td>Manusia</td><td>Menangani keluhan (klaim, ambil alih, selesai dengan foto bukti) dan mengirim tugas harian. Tidak perlu login: cukup memilih namanya dari daftar yang dibuat supervisor.</td></tr>
-  <tr><td><strong>Supervisor</strong></td><td>Manusia</td><td>Pengawas (SPV). Satu-satunya yang wajib login. Memantau keluhan, laporan kebersihan, statistik, dan log; mengelola nama petugas dan akun; membuka kembali keluhan yang keliru ditutup; menghapus keluhan bila perlu; mencetak stiker QR.</td></tr>
-  <tr><td><strong>LLM Teks (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca teks. Menggolongkan keluhan, membuat ringkasan harian, dan menjawab pertanyaan Kato Bot.</td></tr>
-  <tr><td><strong>LLM Vision (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca gambar. Menulis deskripsi foto bukti untuk supervisor setelah keluhan selesai. Hanya menggambarkan: tidak pernah menolak foto dan tidak mengubah status.</td></tr>
+  <tr><td><strong>Petugas Kebersihan</strong></td><td>Manusia</td><td>Menangani keluhan (klaim, ambil alih, selesai dengan foto bukti) dan mengirim tugas harian. Wajib login dengan akun yang dibuat supervisor, dan setiap tindakan tercatat atas nama akun itu. Melihat area tanggung jawabnya sendiri sebagai petunjuk.</td></tr>
+  <tr><td><strong>Supervisor</strong></td><td>Manusia</td><td>Pengawas (SPV). Wajib login. Memantau keluhan, laporan kebersihan, statistik, dan log; mengekspor data dashboard; mengelola akun petugas dan supervisor, termasuk uraian tugas dan area tanggung jawab petugas; membuka kembali keluhan yang keliru ditutup; menghapus keluhan bila perlu; mencetak stiker QR.</td></tr>
+  <tr><td><strong>LLM Teks (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca teks. Menggolongkan keluhan, membuat ringkasan harian tentang keluhan dan kerja petugas, dan menjawab pertanyaan Kato Bot.</td></tr>
+  <tr><td><strong>LLM Vision (Gemini)</strong></td><td>Layanan AI</td><td>&ldquo;Otak&rdquo; pembaca gambar. Menulis deskripsi foto bukti: dibaca petugas sebelum mengirim, dan dibaca supervisor setelah keluhan selesai. Hanya menggambarkan: tidak pernah menolak foto dan tidak mengubah status.</td></tr>
   <tr><td><strong>Penjadwal (Cron)</strong></td><td>Jam otomatis</td><td>Semacam alarm yang berbunyi setiap hari pukul 17.00 WIB (10.00 UTC) untuk memicu pembuatan ringkasan harian.</td></tr>
 </table>
 <p><em>LLM</em> (Large Language Model) adalah nama teknis untuk jenis AI yang memahami bahasa,
@@ -172,7 +176,7 @@ mendeskripsikan foto bukti. Foto tidak pernah dinilai oleh model AI, dan foto tu
 kepada Kato Bot, semuanya digambar sebagai satu pihak: Pelapor.</p>
 
 <!-- ================================================================ 4 -->
-<h2>4. Tiga jenis diagram: DFD, UML, dan BPMN</h2>
+<h2 data-bab="bpmn">4. Tiga jenis diagram: DFD, UML, dan BPMN</h2>
 <p>Dokumen ini memuat tiga &ldquo;keluarga&rdquo; diagram. Ketiganya menggambarkan sistem yang sama,
 tetapi dari sudut pandang yang berbeda.</p>
 <div class="grid">
@@ -186,7 +190,7 @@ tetapi dari sudut pandang yang berbeda.</p>
     <h4>UML &mdash; Unified Modeling Language</h4>
     <p style="margin:0">Kumpulan diagram standar untuk merancang perangkat lunak. Seperti
     <strong>cetak biru bangunan</strong> yang punya denah, tampak depan, dan potongan: setiap jenis
-    diagram UML memotret sistem dari sisi berbeda (siapa memakai apa, bentuk datanya, urutan kejadian).</p>
+    diagram UML memotret sistem dari sisi berbeda (siapa memakai apa, bentuk datanya, urutan kejadian, tempat berjalannya).</p>
   </div>
 </div>
 <div class="kartu">
@@ -203,11 +207,14 @@ tetapi dari sudut pandang yang berbeda.</p>
   <tr><td>UML Use Case</td><td>Siapa bisa melakukan apa?</td><td>Daftar layanan di papan informasi, beserta siapa yang boleh memakainya.</td></tr>
   <tr><td>UML Class</td><td>Data apa saja yang dicatat, dan bagaimana saling berhubungan?</td><td>Contoh formulir-formulir kantor dan hubungan antar-formulir.</td></tr>
   <tr><td>UML Sequence</td><td>Dalam satu kejadian, siapa bicara ke siapa, urutannya bagaimana?</td><td>Naskah drama: siapa berkata apa kepada siapa, baris demi baris.</td></tr>
+  <tr><td>UML Activity</td><td>Langkah dan pilihan apa yang dilalui satu orang?</td><td>Petunjuk di loket: bila syarat lengkap, lanjut; bila belum, kembali.</td></tr>
+  <tr><td>UML State Machine</td><td>Status apa saja yang bisa dimiliki satu keluhan?</td><td>Lacak paket: dikemas, dikirim, diterima.</td></tr>
+  <tr><td>UML Deployment</td><td>Di komputer atau layanan mana tiap bagian berjalan?</td><td>Daftar alamat kantor cabang dan jalur antarcabang.</td></tr>
   <tr><td>BPMN</td><td>Siapa mengerjakan langkah apa, dari awal sampai akhir?</td><td>Bagan alur kerja di dinding ruang kerja, dibagi per bagian yang bertanggung jawab.</td></tr>
 </table>
 
 <!-- ================================================================ 5 -->
-<h2>5. Cara membaca simbol DFD</h2>
+<h2 data-bab="dfd">5. Cara membaca simbol DFD</h2>
 <p>Semua DFD di dokumen ini memakai <strong>notasi Yourdon/DeMarco</strong>, salah satu gaya baku
 yang paling umum diajarkan. Hanya ada lima simbol:</p>
 
@@ -266,22 +273,26 @@ yang paling umum diajarkan. Hanya ada lima simbol:</p>
 </div>
 
 <!-- ================================================================ 6 -->
-<h2 class="pecah">6. Tujuh &ldquo;lemari arsip&rdquo; (data store)</h2>
-<p>Sistem menyimpan datanya di tujuh tempat. Enam berupa tabel di basis data, satu berupa
-tempat penyimpanan foto. Nama dalam kurung adalah nama tabel sebenarnya di basis data.</p>
+<h2 class="pecah" data-bab="dfd">6. Tujuh &ldquo;lemari arsip&rdquo; (data store)</h2>
+<p>Sistem menyimpan datanya di tujuh tempat. Enam berada di basis data, satu berupa
+tempat penyimpanan foto. Nama dalam kurung adalah nama tabel utamanya di basis data.</p>
 <table>
   <tr><th style="width:24%">Data store</th><th>Isinya</th><th style="width:30%">Contoh satu baris</th></tr>
-  <tr><td><strong>D1 Pengguna</strong> (users)</td><td>Semua akun: supervisor, pelapor yang mendaftar, dan nama petugas. Kata sandi tidak disimpan apa adanya, tetapi diacak satu arah (<em>hash</em>) sehingga tidak bisa dibaca siapa pun. Petugas hanya berupa nama, tanpa nama pengguna dan kata sandi.</td><td>Budi &middot; peran: staff &middot; aktif</td></tr>
+  <tr><td><strong>D1 Pengguna</strong> (users)</td><td>Semua akun: supervisor, petugas, dan pelapor yang mendaftar, masing-masing dengan nama pengguna dan kata sandi. Kata sandi tidak disimpan apa adanya, tetapi diacak satu arah (<em>hash</em>) sehingga tidak bisa dibaca siapa pun. Untuk petugas juga tersimpan jabatan (<code>job_title</code>), area penugasan (<code>assignment</code>), uraian tugas (tabel <code>staff_duties</code>), dan area tanggung jawab (tabel <code>staff_areas</code>).</td><td>Dimas &middot; peran: staff &middot; aktif &middot; area tanggung jawab: C-1, C-2</td></tr>
   <tr><td><strong>D2 Lokasi</strong> (cleaning_areas)</td><td>Daftar lokasi: lantai gedung, halaman gedung, gedung utuh, atau tempat di luar gedung. Tiap lokasi punya kode (yang dibawa QR), nama, enam tugas harian yang berlaku, dan urutan tampil. Pencarian memakai view <code>location_info</code>, yang menggabungkan lokasi baru dengan data lama <code>buildings</code> dan <code>toilets</code>.</td><td>C-2 &middot; Gedung C (Perkuliahan) &ndash; Lantai 2</td></tr>
   <tr><td><strong>D3 Laporan</strong> (reports)</td><td>Setiap keluhan: teks asli, foto kondisi, lokasi (<code>area_id</code>, atau <code>toilet_id</code> untuk data lama), status, petugas yang memegang, hasil analisis AI (kategori, prioritas, ringkasan, saran), serta foto bukti dan deskripsinya dari model visi (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>). Kolom penilaian foto <code>proof_verdict</code> hanya berisi data lama.</td><td>&ldquo;lantai becek&rdquo; &middot; genangan &middot; prioritas sedang &middot; status in_progress</td></tr>
-  <tr><td><strong>D4 Laporan Kebersihan</strong> (cleaning_reports)</td><td>Laporan tugas harian: lokasi, petugas, catatan, posisi GPS, jarak ke pusat kampus, dan status lokasi (<em>ok</em>, <em>far</em>, <em>unknown</em>). Tabel <code>cleaning_report_tasks</code> menyimpan tiap tugas beserta fotonya dan waktu server menerima foto itu.</td><td>Siti &middot; C-2 &middot; membuang sampah &middot; 08.15 &middot; ok</td></tr>
-  <tr><td><strong>D6 Ringkasan Harian</strong> (daily_summaries)</td><td>Satu paragraf ringkasan per hari dan poin-poin sorotannya.</td><td>29-10-2026 &middot; 7 keluhan &middot; &ldquo;Gedung C paling banyak&hellip;&rdquo;</td></tr>
-  <tr><td><strong>D7 Log Aktivitas</strong> (activity_log)</td><td>&ldquo;Buku besar&rdquo; semua kejadian penting (15 jenis): keluhan masuk, analisis dan analisis gagal, perubahan status dan pengambilalihan, pembukaan kembali keluhan, deskripsi foto yang gagal dibuat (<code>proof_description_failed</code>), penghapusan, login, ringkasan harian, perubahan akun, pertanyaan, laporan kebersihan, laporan di luar kampus. Dua jenis lainnya (<code>proof_rejected</code>, <code>verification_failed</code>) hanya ada pada catatan lama dan tidak lagi dihasilkan. Hanya ditambah, tidak pernah diubah atau dihapus.</td><td>14.02 &middot; Budi &middot; mengambil alih keluhan dari Siti</td></tr>
-  <tr><td><strong>D8 Foto</strong> (R2 bucket)</td><td>Berkas foto: foto kondisi dari pelapor, foto bukti, dan foto tugas harian. Foto tugas yang terlalu lama langsung dihapus. Foto bukti tetap tersimpan meski keluhannya dibuka kembali.</td><td>proof/3f2a&hellip;.jpg</td></tr>
+  <tr><td><strong>D4 Laporan Kebersihan</strong> (cleaning_reports)</td><td>Laporan tugas harian: lokasi, petugas, catatan, posisi GPS, jarak ke pusat kampus, dan status lokasi (<em>ok</em>, <em>far</em>, <em>unknown</em>). Tabel <code>cleaning_report_tasks</code> menyimpan tiap tugas beserta fotonya dan waktu server menerima foto itu.</td><td>Wulan &middot; C-2 &middot; membuang sampah &middot; 08.15 &middot; ok</td></tr>
+  <tr><td><strong>D6 Ringkasan Harian</strong> (daily_summaries)</td><td>Satu paragraf ringkasan per hari tentang keluhan dan kerja petugas, jumlah keluhannya, dan poin-poin sorotannya.</td><td>29-10-2026 &middot; 7 keluhan &middot; &ldquo;Gedung C paling banyak&hellip;&rdquo;</td></tr>
+  <tr><td><strong>D7 Log Aktivitas</strong> (activity_log)</td><td>&ldquo;Buku besar&rdquo; semua kejadian penting (15 jenis): keluhan masuk, analisis dan analisis gagal, perubahan status dan pengambilalihan, pembukaan kembali keluhan, deskripsi foto yang gagal dibuat (<code>proof_description_failed</code>), penghapusan, login, ringkasan harian, perubahan akun, pertanyaan, laporan kebersihan, laporan di luar kampus. Dua jenis lainnya (<code>proof_rejected</code>, <code>verification_failed</code>) hanya ada pada catatan lama dan tidak lagi dihasilkan. Hanya ditambah, tidak pernah diubah atau dihapus.</td><td>14.02 &middot; Dimas &middot; mengambil alih keluhan dari Wulan</td></tr>
+  <tr><td><strong>D8 Foto</strong> (R2 bucket)</td><td>Berkas foto: foto kondisi dari pelapor, foto bukti, dan foto tugas harian. Foto tugas yang terlalu lama langsung dihapus. Deskripsi AI untuk foto bukti ditempelkan pada berkasnya sejak sebelum dikirim, sehingga tidak perlu dibuat dua kali. Foto bukti tetap tersimpan meski keluhannya dibuka kembali.</td><td>proof/3f2a&hellip;.jpg</td></tr>
 </table>
+<div class="kutip"><strong>Mengapa uraian tugas dan area petugas masuk D1?</strong> Tabel <code>staff_duties</code> dan
+<code>staff_areas</code> hanya menerangkan satu akun petugas. Keduanya diubah lewat proses yang sama dengan akun (1.4) dan ikut
+terhapus bila akunnya dihapus. Karena itu keduanya digambar sebagai bagian dari D1 Pengguna, bukan lemari arsip
+tersendiri, sama seperti <code>cleaning_report_tasks</code> menjadi bagian dari D4. Isi <code>staff_areas</code> hanya menunjuk kode lokasi yang ada di D2.</div>
 
 <!-- ================================================================ 7 -->
-<h2 class="pecah">7. DFD Level 0 &mdash; Diagram Konteks</h2>
+<h2 class="pecah" data-bab="dfd">7. DFD Level 0 &mdash; Diagram Konteks</h2>
 <figure>
   <img src="diagram/dfd-level-0.svg" alt="DFD Level 0">
   <figcaption>Gambar 1. DFD Level 0: seluruh sistem sebagai satu proses, dikelilingi enam entitas eksternal.</figcaption>
@@ -297,10 +308,10 @@ sistem. Pihak manusia digambar di kiri dan atas, layanan AI dan penjadwal di kan
 <h3>Rincian setiap aliran</h3>
 <table>
   <tr><th style="width:18%">Entitas</th><th style="width:41%">Data yang dikirim ke sistem</th><th>Data yang diterima dari sistem</th></tr>
-  <tr><td><strong>Pelapor</strong></td><td>Lokasi (dari QR atau pilihan gedung dan lantai); teks keluhan; foto kondisi; data registrasi dan login (bila ingin punya akun); pertanyaan untuk Kato Bot.</td><td>Nomor dan status keluhan; papan publik dan papan peringkat; jawaban Kato Bot.</td></tr>
-  <tr><td><strong>Petugas</strong></td><td>Nama petugas (dipilih dari daftar); permintaan klaim atau ambil alih; foto bukti; tugas harian berupa foto per tugas dan posisi GPS.</td><td>Daftar keluhan terbuka; status keluhan; status lokasi laporan kebersihan.</td></tr>
-  <tr><td><strong>Supervisor</strong></td><td>Nama pengguna dan kata sandi; data akun dan petugas; filter waktu; perintah analisis ulang, buka kembali keluhan, hapus keluhan, atau buat ulang ringkasan.</td><td>Dashboard dan statistik; laporan keluhan dan kebersihan; log aktivitas; ringkasan AI; deskripsi foto bukti; stiker QR siap cetak.</td></tr>
-  <tr><td><strong>LLM Teks</strong></td><td>Hasil kerjanya: kategori, prioritas, ringkasan, rekomendasi; paragraf ringkasan harian; jawaban Kato Bot.</td><td>Teks keluhan; daftar ringkasan keluhan hari itu; pertanyaan beserta data rekap.</td></tr>
+  <tr><td><strong>Pelapor</strong></td><td>Lokasi (dari QR atau pilihan gedung dan lantai); teks keluhan; foto kondisi; data registrasi dan login (bila ingin punya akun); pertanyaan untuk Kato Bot.</td><td>Nomor dan status keluhan; papan publik dan papan peringkat; jawaban Kato Bot; sesi bila login.</td></tr>
+  <tr><td><strong>Petugas</strong></td><td>Nama pengguna dan kata sandi; permintaan klaim atau ambil alih; foto bukti; tugas harian berupa foto per tugas dan posisi GPS.</td><td>Sesi; daftar keluhan terbuka; status keluhan; deskripsi foto bukti sebelum dikirim; area tanggung jawabnya; status lokasi laporan kebersihan.</td></tr>
+  <tr><td><strong>Supervisor</strong></td><td>Nama pengguna dan kata sandi; data akun; uraian tugas dan area petugas; filter waktu, petugas, dan gedung; perintah analisis ulang, buka kembali keluhan, hapus keluhan, atau buat ulang ringkasan.</td><td>Sesi; dashboard dan statistik; berkas ekspor (Excel, CSV, PDF); laporan keluhan dan kebersihan; log aktivitas; ringkasan AI; deskripsi foto bukti; stiker QR siap cetak.</td></tr>
+  <tr><td><strong>LLM Teks</strong></td><td>Hasil kerjanya: kategori, prioritas, ringkasan, rekomendasi; paragraf ringkasan harian; jawaban Kato Bot.</td><td>Teks keluhan; rekap keluhan dan kerja petugas hari itu; pertanyaan beserta data rekap.</td></tr>
   <tr><td><strong>LLM Vision</strong></td><td>Hasil kerjanya: deskripsi foto (teks).</td><td>Foto bukti, nama lokasi, dan teks keluhan.</td></tr>
   <tr><td><strong>Penjadwal</strong></td><td>Sinyal pemicu setiap pukul 17.00 WIB.</td><td>(tidak menerima apa pun)</td></tr>
 </table>
@@ -308,23 +319,21 @@ sistem. Pihak manusia digambar di kiri dan atas, layanan AI dan penjadwal di kan
 sistem. Sistem hanya mengirim pertanyaan dan menerima jawaban, dan jawaban itu tidak dipercaya
 mentah: hasilnya divalidasi dulu. Karena itu, bila layanan AI sedang bermasalah, sistem tetap berjalan:
 keluhan tetap tersimpan, hanya belum berlabel, dan bisa dianalisis ulang nanti. Penutupan keluhan juga
-tetap berjalan, karena tidak menunggu AI: LLM Vision baru bekerja setelah keluhan selesai. Bila ia gagal, foto
+tetap berjalan, karena petugas bisa mengirim foto bukti tanpa menunggu LLM Vision. Bila LLM Vision gagal, foto
 hanya tidak punya deskripsi, dan kegagalannya tercatat di log.</div>
 
 <!-- ================================================================ 8 -->
-<h2 class="pecah">8. DFD Level 1 &mdash; Sembilan proses utama</h2>
+<h2 class="pecah" data-bab="dfd">8. DFD Level 1 &mdash; Sembilan proses utama</h2>
 <p>Level 1 &ldquo;membuka tutup&rdquo; kotak di Level 0. Proses tunggal &ldquo;0&rdquo; dipecah menjadi
 <strong>sembilan proses</strong>, dan ketujuh data store mulai terlihat. Semua entitas dan aliran dari
 Level 0 tetap ada; sekarang terlihat proses mana yang menanganinya.</p>
 <p>Banyak proses membaca atau menulis <strong>D3 Laporan</strong>, jantung sistem ini. Supaya garis
 tidak bersilangan, diagram memakai <strong>salinan simbol</strong> (lihat Bagian 5): setiap proses
-digambar bersama data store dan entitas yang dipakainya, seperti &ldquo;meja kerja&rdquo; masing-masing.
-Diagram ditampilkan di halaman berikut pada kertas A3 mendatar. Perbesar tampilan PDF bila perlu;
-gambar tetap tajam.</p>
+digambar bersama data store dan entitas yang dipakainya, seperti &ldquo;meja kerja&rdquo; masing-masing.</p>
 <p>Cara membaca susunannya, dari atas ke bawah:</p>
 <ul>
   <li><strong>Pita atas</strong>: keluhan masuk dari pelapor (2.0) lalu dianalisis AI (3.0).</li>
-  <li><strong>Pita tengah</strong>: pekerjaan petugas, yaitu menangani keluhan (4.0, termasuk supervisor membuka kembali keluhan) dan melaporkan tugas harian (5.0). AI hanya hadir di 4.0, yaitu LLM Vision yang mendeskripsikan foto bukti setelah keluhan selesai; 5.0 tanpa AI.</li>
+  <li><strong>Pita tengah</strong>: pekerjaan petugas, yaitu menangani keluhan (4.0, termasuk supervisor membuka kembali keluhan) dan melaporkan tugas harian (5.0). AI hanya hadir di 4.0, yaitu LLM Vision yang mendeskripsikan foto bukti; 5.0 tanpa AI.</li>
   <li><strong>Pita bawah</strong>: akun (1.0), pemantauan supervisor (8.0), informasi publik (7.0), Kato Bot (9.0), dan ringkasan harian (6.0).</li>
 </ul>
 
@@ -340,14 +349,14 @@ proses 8.0 (Tampilkan Log). Bila pencatatan gagal, tindakan yang dicatat tetap b
 <h3>Penjelasan setiap proses</h3>
 <table>
   <tr><th style="width:23%">Proses</th><th>Apa yang dikerjakan</th><th style="width:25%">Data store yang dipakai</th></tr>
-  <tr><td class="no">1.0 Kelola Akun &amp; Autentikasi</td><td>Pendaftaran akun pelapor, pemeriksaan login, pembuatan &ldquo;tiket masuk&rdquo; (sesi), serta pengelolaan akun dan daftar petugas oleh supervisor, termasuk menghapus akun yang belum punya riwayat.</td><td>D1 (baca &amp; tulis), D7</td></tr>
+  <tr><td class="no">1.0 Kelola Akun &amp; Autentikasi</td><td>Pendaftaran akun pelapor, pemeriksaan login ketiga peran, pembuatan &ldquo;tiket masuk&rdquo; (sesi), serta pengelolaan akun petugas dan supervisor, termasuk uraian tugas dan area petugas, dan menghapus akun yang belum punya riwayat.</td><td>D1 (baca &amp; tulis), D2 (baca), D7</td></tr>
   <tr><td class="no">2.0 Terima &amp; Lacak Keluhan</td><td>Menampilkan pilihan lokasi setelah QR dipindai, menerima foto dan keluhan, memeriksa kelengkapan, menyimpan keluhan, dan menjawab pertanyaan &ldquo;keluhan saya sudah sampai mana?&rdquo;.</td><td>D2 (baca), D3, D8, D7</td></tr>
   <tr><td class="no">3.0 Analisis Keluhan (AI)</td><td>Mengirim teks keluhan ke LLM Teks dan menyimpan hasilnya: kategori, prioritas, ringkasan, saran tindakan. Berjalan di belakang layar, sehingga pelapor tidak perlu menunggu.</td><td>D3 (baca &amp; tulis), D7</td></tr>
-  <tr><td class="no">4.0 Tangani Keluhan</td><td>Menampilkan keluhan terbuka kepada petugas, mencatat klaim dan pengambilalihan, menerima foto bukti, mengubah status menjadi selesai bila foto buktinya ada, meminta LLM Vision mendeskripsikan foto bukti sesudahnya, dan melayani supervisor yang membuka kembali keluhan yang keliru ditutup.</td><td>D1 (baca), D3, D8, D7</td></tr>
-  <tr><td class="no">5.0 Laporkan Tugas Harian</td><td>Menerima laporan enam tugas harian per lokasi: foto langsung dari kamera, waktu server, dan posisi GPS yang dibandingkan dengan batas kampus. Laporan di luar kampus atau tanpa GPS tetap diterima tetapi ditandai.</td><td>D1 (baca), D2 (baca), D4, D8, D7</td></tr>
-  <tr><td class="no">6.0 Buat Ringkasan Harian</td><td>Setiap pukul 17.00, atau saat supervisor meminta, mengumpulkan keluhan hari itu dan meminta LLM Teks menyusun satu paragraf ringkasan.</td><td>D3 (baca), D6, D7</td></tr>
+  <tr><td class="no">4.0 Tangani Keluhan</td><td>Menampilkan keluhan terbuka kepada petugas, mencatat klaim dan pengambilalihan, menerima foto bukti, meminta LLM Vision mendeskripsikannya, mengubah status menjadi selesai bila foto buktinya ada, dan melayani supervisor yang membuka kembali keluhan yang keliru ditutup.</td><td>D1 (baca), D3, D8, D7</td></tr>
+  <tr><td class="no">5.0 Laporkan Tugas Harian</td><td>Menunjukkan area tanggung jawab petugas, lalu menerima laporan enam tugas harian per lokasi: foto langsung dari kamera, waktu server, dan posisi GPS yang dibandingkan dengan batas kampus. Laporan di luar kampus atau tanpa GPS tetap diterima tetapi ditandai.</td><td>D1 (baca), D2 (baca), D4, D8, D7</td></tr>
+  <tr><td class="no">6.0 Buat Ringkasan Harian</td><td>Setiap pukul 17.00, atau saat supervisor meminta, mengumpulkan keluhan dan kerja petugas hari itu dan meminta LLM Teks menyusun satu paragraf ringkasan.</td><td>D1, D2, D3, D4 (semua baca), D6, D7</td></tr>
   <tr><td class="no">7.0 Sajikan Informasi Publik</td><td>Menampilkan papan keluhan dan papan laporan kebersihan untuk umum (tanpa data pribadi), papan peringkat pelapor, dan foto.</td><td>D1, D3, D4, D8 (semua baca)</td></tr>
-  <tr><td class="no">8.0 Pantau &amp; Kelola Laporan</td><td>Dashboard supervisor: daftar keluhan (termasuk deskripsi AI foto bukti), statistik dan grafik, laporan kebersihan dengan rekap per petugas, log, penghapusan keluhan, dan pembuatan stiker QR.</td><td>D2&ndash;D8</td></tr>
+  <tr><td class="no">8.0 Pantau &amp; Kelola Laporan</td><td>Dashboard supervisor: daftar keluhan (termasuk deskripsi AI foto bukti), statistik dan grafik beserta ekspornya, laporan kebersihan dengan rekap harian, log, penghapusan keluhan, dan pembuatan stiker QR.</td><td>Ketujuh data store (D1&ndash;D8)</td></tr>
   <tr><td class="no">9.0 Kato Bot (Tanya Data)</td><td>Menerima pertanyaan bebas, meminta LLM Teks memilih rekap data yang dibutuhkan, menjalankan rekap itu, lalu mengirim jawabannya.</td><td>D3, D6, D7</td></tr>
 </table>
 <div class="awas"><strong>Satu hal yang sering ditanyakan:</strong> mengapa proses 2.0 langsung
@@ -356,7 +365,7 @@ mengirim &ldquo;ID keluhan baru&rdquo; ke proses 3.0? Karena analisis AI baru di
 bekerja sesudahnya, di belakang layar.</div>
 
 <!-- ================================================================ 9 -->
-<h2 class="pecah">9. DFD Level 2 &mdash; Rincian setiap proses</h2>
+<h2 class="pecah" data-bab="dfd">9. DFD Level 2 &mdash; Rincian setiap proses</h2>
 <p>Setiap proses di Level 1 dipecah lagi menjadi langkah-langkah yang lebih kecil. Nomor
 sub-proses mengikuti induknya: proses 4.0 dipecah menjadi 4.1 sampai 4.6. Diagram Level 2 hanya
 menampilkan entitas dan data store yang berhubungan dengan proses itu, sehingga jauh lebih mudah
@@ -365,15 +374,15 @@ dibaca daripada Level 1.</p>
 <!-- 9.1 -->
 <h3>9.1 Proses 1.0 &mdash; Kelola Akun &amp; Autentikasi</h3>
 <figure><img src="diagram/dfd-level-2-1.svg" alt="DFD Level 2 proses 1.0"><figcaption>Gambar 3. Rincian proses 1.0.</figcaption></figure>
-<p>Proses ini mengurus <strong>siapa boleh masuk</strong> dan <strong>siapa terdaftar</strong>. Petugas
-kebersihan tidak pernah login; nama mereka hanya didaftarkan oleh supervisor, lalu dipilih dari
-daftar saat bekerja.</p>
+<p>Proses ini mengurus <strong>siapa boleh masuk</strong> dan <strong>siapa terdaftar</strong>. Pelapor
+boleh mendaftar sendiri. Akun petugas dan supervisor hanya dibuat oleh supervisor. Ketiga peran masuk lewat
+halaman login yang sama.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
   <tr><td class="no">1.1 Registrasi Pelapor</td><td>Pelapor mengisi nama pengguna (minimal 3 karakter), nama, dan kata sandi (minimal 8 karakter). Sistem memastikan nama pengguna belum dipakai, lalu menyimpan akun dengan kata sandi yang sudah diacak. Pendaftaran mandiri selalu menghasilkan akun <em>pelapor</em>, tidak pernah supervisor.</td><td>Data pendaftaran (Pelapor); cek nama pengguna (D1)</td><td>Akun baru (D1); identitas baru (1.3)</td></tr>
-  <tr><td class="no">1.2 Verifikasi Login</td><td>Mencocokkan kata sandi dengan versi acaknya di D1. Akun nonaktif dan akun petugas ditolak. &ldquo;Nama tidak dikenal&rdquo; dan &ldquo;kata sandi salah&rdquo; sengaja diberi pesan yang sama, supaya orang iseng tidak bisa menebak nama pengguna mana yang ada. Login supervisor dicatat di D7.</td><td>Kredensial (Pelapor, Supervisor); data akun (D1)</td><td>Identitas terverifikasi (1.3); log login (D7)</td></tr>
-  <tr><td class="no">1.3 Buat Sesi</td><td>Memberi &ldquo;tiket masuk&rdquo; berupa cookie bertanda tangan digital, sehingga pengguna tidak perlu login ulang setiap membuka halaman. Tanda tangan itu mencegah orang memalsukan tiketnya.</td><td>Identitas (1.1, 1.2)</td><td>Sesi (Pelapor, Supervisor)</td></tr>
-  <tr><td class="no">1.4 Kelola Akun &amp; Petugas</td><td>Supervisor menambah nama petugas atau akun supervisor lain, mengganti nama atau kata sandi, menonaktifkan, atau <strong>menghapus</strong> akun. Aturan pengamannya: akun yang sudah punya riwayat (keluhan, laporan kebersihan) tidak bisa dihapus (ditolak dengan kode 409; gunakan nonaktifkan), supervisor tidak bisa menghapus atau menonaktifkan dirinya sendiri, supervisor aktif terakhir tidak bisa dihapus, dan petugas tidak bisa diberi kata sandi. Setiap perubahan dicatat di D7.</td><td>Perintah (Supervisor); daftar akun dan jumlah riwayat (D1)</td><td>Akun diperbarui atau dihapus (D1); daftar akun, penolakan (Supervisor); log (D7)</td></tr>
+  <tr><td class="no">1.2 Verifikasi Login</td><td>Mencocokkan kata sandi dengan versi acaknya di D1. Nama yang tidak dikenal, kata sandi yang salah, dan akun nonaktif sengaja ditolak dengan pesan yang sama, supaya orang iseng tidak bisa menebak nama pengguna mana yang ada. Hanya login supervisor yang dicatat di D7.</td><td>Nama pengguna dan kata sandi (Pelapor, Petugas, Supervisor); data akun (D1)</td><td>Identitas terverifikasi (1.3); log login (D7)</td></tr>
+  <tr><td class="no">1.3 Buat Sesi</td><td>Memberi &ldquo;tiket masuk&rdquo; berupa cookie bertanda tangan digital, sehingga pengguna tidak perlu login ulang setiap membuka halaman. Tiket berlaku 12 jam. Tanda tangan itu mencegah orang memalsukan tiketnya. Dari tiket inilah sistem tahu nama petugas yang mengklaim, menyelesaikan, atau melapor.</td><td>Identitas (1.1, 1.2)</td><td>Sesi (Pelapor, Petugas, Supervisor)</td></tr>
+  <tr><td class="no">1.4 Kelola Akun &amp; Petugas</td><td>Supervisor menambah akun petugas atau supervisor lain, mengganti nama atau kata sandi, menonaktifkan, atau <strong>menghapus</strong> akun. Untuk petugas, supervisor cukup mengisi nama; sistem membuat nama pengguna dan kata sandi awal, dan supervisor memberikannya kepada petugas. Lewat &ldquo;Uraian tugas&rdquo;, supervisor juga mengisi jabatan, area penugasan, uraian tugas (paling banyak 60 baris), dan area tanggung jawab yang dipilih dari lokasi aktif. Aturan pengamannya: akun yang sudah punya riwayat (keluhan, laporan kebersihan) tidak bisa dihapus (ditolak dengan kode 409; gunakan nonaktifkan), supervisor tidak bisa menghapus atau menonaktifkan dirinya sendiri, supervisor aktif terakhir tidak bisa dihapus, dan kata sandi baru minimal 6 karakter untuk petugas dan 8 karakter untuk supervisor. Setiap perubahan dicatat di D7.</td><td>Data akun, uraian tugas &amp; area, perintah (Supervisor); daftar akun dan jumlah riwayat (D1); lokasi aktif (D2)</td><td>Akun, uraian tugas, dan area diperbarui atau dihapus (D1); daftar akun, nama pengguna dan kata sandi awal petugas, penolakan (Supervisor); log (D7)</td></tr>
 </table>
 
 <!-- 9.2 -->
@@ -396,7 +405,7 @@ keluhan yang tersimpan selalu sudah punya foto.</p>
 menjadi tiket kerja rapi. Semuanya berjalan otomatis setelah keluhan tersimpan.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
-  <tr><td class="no">3.1 Tandai Analisis Ulang</td><td>Bila analisis sebelumnya gagal (misalnya layanan AI sedang sibuk), supervisor bisa menekan tombol analisis ulang. Status analisis dikembalikan ke &ldquo;menunggu&rdquo; dan pesan kesalahan lama dihapus.</td><td>Perintah (Supervisor)</td><td>Status menunggu (D3); ID keluhan (3.2)</td></tr>
+  <tr><td class="no">3.1 Tandai Analisis Ulang</td><td>Bila analisis sebelumnya gagal (misalnya layanan AI sedang sibuk) atau tertahan di &ldquo;menunggu&rdquo;, supervisor bisa menekan tombol &ldquo;Analisis ulang&rdquo;. Status analisis dikembalikan ke &ldquo;menunggu&rdquo; dan pesan kesalahan lama dihapus.</td><td>Perintah (Supervisor)</td><td>Status menunggu (D3); ID keluhan (3.2)</td></tr>
   <tr><td class="no">3.2 Siapkan Konteks</td><td>Mengambil teks keluhan dan nama lokasinya (misalnya &ldquo;Gedung C (Perkuliahan) &ndash; Lantai 2&rdquo;) sebagai bahan untuk AI.</td><td>ID keluhan (2.0 atau 3.1); teks &amp; lokasi (D3)</td><td>Teks + lokasi (3.3)</td></tr>
   <tr><td class="no">3.3 Klasifikasi dengan LLM</td><td>Mengirim teks ke LLM Teks beserta aturan penilaian. AI menjawab dalam format terstruktur: <strong>kategori</strong> (kebersihan, perlengkapan, kerusakan, bau, genangan, lainnya; boleh lebih dari satu), <strong>prioritas</strong> (rendah, sedang, tinggi, ditentukan oleh risiko keselamatan, bukan jumlah kata), <strong>ringkasan</strong> netral, dan <strong>rekomendasi</strong> tindakan. Jawaban AI diperiksa dan dirapikan dulu; nilai di luar daftar tidak diterima.</td><td>Teks + lokasi (3.2); hasil (LLM Teks)</td><td>Prompt (LLM Teks); hasil atau galat (3.4)</td></tr>
   <tr><td class="no">3.4 Simpan Hasil Analisis</td><td>Bila berhasil, hasil disimpan dan status analisis menjadi &ldquo;ok&rdquo;. Bila gagal, keluhan <strong>tidak hilang</strong>: status analisis menjadi &ldquo;gagal&rdquo;, keluhan tetap tampil tanpa label, dan bisa dianalisis ulang lewat 3.1. Keduanya dicatat di D7.</td><td>Hasil / galat (3.3)</td><td>Hasil analisis (D3); log (D7)</td></tr>
@@ -407,16 +416,16 @@ menjadi tiket kerja rapi. Semuanya berjalan otomatis setelah keluhan tersimpan.<
 <figure><img src="diagram/dfd-level-2-4.svg" alt="DFD Level 2 proses 4.0"><figcaption>Gambar 6. Rincian proses 4.0.</figcaption></figure>
 <p>Proses ini memegang aturan terpenting sistem: <strong>keluhan hanya boleh selesai bila ada foto
 bukti yang tersimpan, dan hanya supervisor yang bisa membukanya kembali.</strong> Foto bukti tidak dinilai oleh AI;
-foto itu tampil di papan publik dan tercatat di log. LLM Vision hanya menulis deskripsinya untuk supervisor (4.6), setelah status berubah, dan tidak bisa menolak apa pun. Tidak ada tahap &ldquo;memilih nama&rdquo; di awal; nama ditanyakan
-<em>saat petugas bertindak</em> (klaim atau menyelesaikan), dengan nama terakhir di ponsel sebagai isian awal.</p>
+foto itu tampil di papan publik dan tercatat di log. LLM Vision hanya menulis deskripsinya (4.6) untuk petugas dan supervisor, dan tidak bisa menolak apa pun. Petugas harus login lebih dulu.
+Nama yang tercatat pada klaim dan penyelesaian diambil dari <em>sesi login</em>, bukan dari isian di halaman.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
-  <tr><td class="no">4.1 Tampilkan Keluhan Terbuka</td><td>Semua keluhan yang belum selesai tampil tanpa harus memilih apa pun, yang paling mendesak di atas, lengkap dengan ringkasan dan saran dari AI. Gedung dan lantai hanya <em>penyaring</em> (&ldquo;Semua gedung&rdquo;, &ldquo;Semua&rdquo;). Daftar nama petugas aktif dimuat untuk pilihan nama.</td><td>Filter (Petugas); D1; keluhan belum selesai (D3)</td><td>Keluhan terbuka + ringkasan AI (Petugas)</td></tr>
-  <tr><td class="no">4.2 Klaim / Ambil Alih</td><td>&ldquo;Saya kerjakan sekarang&rdquo; membuka pilihan nama. Setelah nama dipilih, status menjadi <em>in_progress</em> dengan nama petugas itu. Klaim <strong>bukan kunci</strong>: selama belum selesai dengan foto bukti, petugas lain boleh <strong>mengambil alih</strong>, dan perpindahan tercatat di D7 (&ldquo;X mengambil alih &hellip; dari Y&rdquo;). Klaim ulang oleh orang yang sama tidak dicatat dua kali. Petugas tidak bisa memindahkan keluhan yang sudah selesai (kode 409); hanya supervisor yang bisa membukanya kembali (4.5).</td><td>Nama &amp; klaim (Petugas); D1; status &amp; pemegang saat ini (D3)</td><td>Klaim (D3); log (D7); konfirmasi atau penolakan (Petugas)</td></tr>
-  <tr><td class="no">4.3 Terima Foto Bukti</td><td>Setelah membersihkan, petugas menekan &ldquo;Sudah selesai - foto buktinya&rdquo; (kartu menampilkan pilihan nama, lanjut, dan batal), lalu memotret dengan kamera. Foto disimpan di folder khusus &ldquo;proof&rdquo;. Foto kondisi dari pelapor tidak bisa dipakai ulang sebagai bukti.</td><td>Foto &amp; permintaan selesai (Petugas)</td><td>Foto (D8); kunci foto (4.4)</td></tr>
-  <tr><td class="no">4.4 Perbarui Status (Selesai)</td><td>Perubahan ke <em>resolved</em> diperiksa: kunci foto harus berawalan <code>proof/</code> dan berkasnya ada di D8; bila tidak, ditolak dengan kode 400 dan petugas diminta mengunggah ulang. Keluhan yang sudah selesai ditolak lebih dulu dengan kode 409, dengan atau tanpa foto, sehingga nama, waktu, dan foto penutupnya tidak bisa ditimpa. Tanpa foto bukti sama sekali, aturan <code>canResolve(status, proofPhoto)</code> juga menolak dengan kode 400. Bila sah, status, nama petugas, waktu selesai, dan kunci foto disimpan, lalu dicatat di D7. Tidak ada penilaian AI. Sejak saat itu foto bukti tampil di papan publik.</td><td>Kunci foto (4.3); foto ada? (D8); status keluhan (D3); nama &amp; konfirmasi (Petugas)</td><td>Status, nama, waktu selesai, kunci foto (D3); log (D7); status selesai atau penolakan (Petugas); kunci foto (4.6)</td></tr>
+  <tr><td class="no">4.1 Tampilkan Keluhan Terbuka</td><td>Setelah petugas login, semua keluhan yang belum selesai tampil tanpa harus memilih apa pun, yang paling mendesak di atas, lengkap dengan ringkasan dan saran dari AI. Gedung dan lantai hanya <em>penyaring</em> (&ldquo;Semua gedung&rdquo;, &ldquo;Semua&rdquo;).</td><td>Filter (Petugas); keluhan belum selesai (D3)</td><td>Keluhan terbuka + ringkasan AI (Petugas)</td></tr>
+  <tr><td class="no">4.2 Klaim / Ambil Alih</td><td>Saat petugas menekan &ldquo;Saya kerjakan sekarang&rdquo;, sistem memeriksa di D1 bahwa akunnya masih aktif, lalu status menjadi <em>in_progress</em> dengan nama petugas itu. Klaim <strong>bukan kunci</strong>: selama belum selesai dengan foto bukti, petugas lain boleh <strong>mengambil alih</strong> lewat tombol &ldquo;Ambil alih&rdquo;, dan perpindahan tercatat di D7 (&ldquo;X mengambil alih &hellip; dari Y&rdquo;). Klaim ulang oleh orang yang sama tidak dicatat dua kali. Petugas tidak bisa memindahkan keluhan yang sudah selesai (kode 409); hanya supervisor yang bisa membukanya kembali (4.5).</td><td>Sesi &amp; klaim (Petugas); petugas aktif? (D1); status &amp; pemegang saat ini (D3)</td><td>Klaim (D3); log (D7); konfirmasi atau penolakan (Petugas)</td></tr>
+  <tr><td class="no">4.3 Terima Foto Bukti</td><td>Setelah membersihkan, petugas menekan &ldquo;Sudah selesai - foto buktinya&rdquo;, lalu memotret dengan kamera. Foto langsung diunggah ke folder khusus &ldquo;proof&rdquo;, tetapi keluhan belum berubah. Kartu menampilkan fotonya dengan tombol &ldquo;Foto ulang&rdquo; dan &ldquo;Kirim&rdquo;. Foto kondisi dari pelapor tidak bisa dipakai ulang sebagai bukti.</td><td>Foto &amp; permintaan selesai (Petugas)</td><td>Foto (D8); kunci foto (4.4, dan 4.6 untuk pratinjau)</td></tr>
+  <tr><td class="no">4.4 Perbarui Status (Selesai)</td><td>Berjalan saat petugas menekan &ldquo;Kirim&rdquo;. Akunnya harus masih aktif. Perubahan ke <em>resolved</em> diperiksa: kunci foto harus berawalan <code>proof/</code> dan berkasnya ada di D8; bila tidak, ditolak dengan kode 400 dan petugas diminta mengunggah ulang. Keluhan yang sudah selesai ditolak lebih dulu dengan kode 409, dengan atau tanpa foto, sehingga nama, waktu, dan foto penutupnya tidak bisa ditimpa. Tanpa foto bukti sama sekali, aturan <code>canResolve(status, proofPhoto)</code> juga menolak dengan kode 400. Bila sah, status, nama petugas, waktu selesai, dan kunci foto disimpan, lalu dicatat di D7. Tidak ada penilaian AI. Sejak saat itu foto bukti tampil di papan publik.</td><td>Kunci foto (4.3); foto ada? (D8); status keluhan (D3); petugas aktif? (D1); sesi &amp; perintah kirim (Petugas)</td><td>Status, nama, waktu selesai, kunci foto (D3); log (D7); status selesai atau penolakan (Petugas); kunci foto (4.6)</td></tr>
   <tr><td class="no">4.5 Buka Kembali Keluhan</td><td>Hanya untuk supervisor, lewat tombol &ldquo;Buka kembali&rdquo; pada keluhan yang sudah selesai. Keluhan yang tidak dikenal ditolak dengan kode 404; keluhan yang belum selesai ditolak dengan kode 409. Dalam satu perintah basis data, status kembali menjadi <em>new</em> dan nama petugas, waktu selesai, serta data bukti (termasuk deskripsi foto) dikosongkan, sehingga dua supervisor yang menekan bersamaan hanya membukanya sekali. Keluhan kembali ke daftar petugas (4.1) dan foto buktinya tidak lagi tampil di papan publik. Berkas foto tetap ada di D8, dan D7 mencatat <em>report_reopened</em> beserta siapa yang menutup, kapan, dan fotonya, sebagai bukti alasan pembukaan.</td><td>Perintah (Supervisor); penutup, waktu selesai, foto bukti (D3)</td><td>Status <em>new</em> dan data yang dikosongkan (D3); log (D7); konfirmasi atau penolakan (Supervisor)</td></tr>
-  <tr><td class="no">4.6 Deskripsikan Foto (AI)</td><td>Berjalan <strong>setelah</strong> 4.4 mengubah status dan jawaban terkirim ke petugas, sehingga petugas tidak menunggu dan proses ini <strong>tidak bisa menolak</strong> atau mengubah status. Foto bukti dibaca dari D8, lokasi dan keluhan dari D3, lalu ketiganya dikirim ke LLM Vision, yang menjawab dengan teks deskripsi. Teks itu disimpan di D3 (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>) hanya bila kunci foto keluhan masih sama, sehingga deskripsi yang tiba setelah keluhan dibuka kembali (4.5) dibuang. Bila gagal, D7 mencatat <em>proof_description_failed</em> dan tidak ada akibat lain. Foto tugas harian tidak melewati proses ini. Supervisor membaca hasilnya di dashboard (8.1); papan publik tidak menampilkannya.</td><td>Kunci foto (4.4); berkas foto (D8); lokasi, keluhan (D3); deskripsi foto (LLM Vision)</td><td>Foto bukti + lokasi + keluhan (LLM Vision); deskripsi foto (D3); log gagal (D7)</td></tr>
+  <tr><td class="no">4.6 Deskripsikan Foto (AI)</td><td>Dipakai dua kali. <strong>Sebelum dikirim (pratinjau):</strong> begitu foto bukti terunggah, foto dibaca dari D8, lokasi dan keluhan dari D3, lalu ketiganya dikirim ke LLM Vision, yang menjawab dengan teks deskripsi. Teks itu ditempelkan pada berkas foto di D8 dan ditampilkan kepada petugas. Petugas boleh memotret ulang, atau menekan &ldquo;Kirim&rdquo; tanpa menunggu deskripsinya. <strong>Setelah 4.4</strong> mengubah status dan jawaban terkirim: deskripsi yang sudah menempel pada foto dipakai lagi; LLM Vision hanya dipanggil bila deskripsinya belum ada. Teks itu disimpan di D3 (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>) hanya bila kunci foto keluhan masih sama, sehingga deskripsi yang tiba setelah keluhan dibuka kembali (4.5) dibuang. Proses ini <strong>tidak bisa menolak</strong> foto atau mengubah status. Bila gagal, D7 mencatat <em>proof_description_failed</em> dan foto tetap bisa dikirim. Foto tugas harian tidak melewati proses ini. Supervisor membaca hasilnya di dashboard (8.1); papan publik tidak menampilkannya.</td><td>Kunci foto (4.3, 4.4); berkas foto, deskripsi tersimpan (D8); lokasi, keluhan, status (D3); deskripsi foto (LLM Vision)</td><td>Foto bukti + lokasi + keluhan (LLM Vision); deskripsi pratinjau (Petugas); deskripsi foto (D8, D3); log gagal (D7)</td></tr>
 </table>
 
 <!-- 9.5 -->
@@ -428,11 +437,11 @@ dengan foto yang bisa saja lama; aturan di bawah dibuat supaya foto lama tidak b
 Proses ini <strong>tidak memakai AI</strong>: bukti kerja adalah foto langsung, waktu server, dan posisi.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
-  <tr><td class="no">5.1 Tampilkan Lokasi &amp; Tugas</td><td>Petugas memilih lokasi (atau membuka stiker <code>/clean/&lt;kode&gt;</code> yang langsung menuju tab Tugas harian) dan melihat enam tugas: menyapu &amp; mengepel, mengelap kaca jendela, membersihkan toilet, membuang sampah, mengisi ulang galon, merapikan ruangan. Petugas boleh mengirim di lokasi mana pun; petugas tidak punya lokasi tetap.</td><td>QR atau pilihan (Petugas); lokasi, tugas (D2)</td><td>Lokasi + enam tugas (Petugas)</td></tr>
+  <tr><td class="no">5.1 Tampilkan Lokasi &amp; Tugas</td><td>Petugas memilih lokasi (atau membuka stiker <code>/clean/&lt;kode&gt;</code> yang langsung menuju tab Tugas harian) dan melihat enam tugas: menyapu &amp; mengepel, mengelap kaca jendela, membersihkan toilet, membuang sampah, mengisi ulang galon, merapikan ruangan. Bila supervisor sudah mengisi area tanggung jawab petugas itu (1.4), area-area itu tampil di kartu &ldquo;Tanggung jawab Anda&rdquo; dan bisa diketuk. Kartu ini hanya petunjuk: petugas boleh mengirim di lokasi mana pun, dan semuanya tetap dihitung.</td><td>QR atau pilihan (Petugas); lokasi, tugas (D2); area tanggung jawab (D1)</td><td>Lokasi + enam tugas, area tanggung jawab (Petugas)</td></tr>
   <tr><td class="no">5.2 Terima Foto Tugas</td><td>Tiap tugas difoto <strong>langsung dari kamera</strong> (tidak ada pilihan dari galeri) dan diunggah saat itu juga, sehingga waktu server menerima foto sama dengan waktu foto diambil. Foto disimpan sebagai jenis &ldquo;cleaning&rdquo;.</td><td>Foto per tugas (Petugas)</td><td>Foto (D8); kunci foto (5.3)</td></tr>
   <tr><td class="no">5.3 Periksa Umur &amp; Pemakaian Foto</td><td>Waktu yang dihitung adalah waktu <em>server menerima</em> foto, bukan jam ponsel. Foto yang lebih dari 3 jam dihapus dan ditolak. Satu foto hanya boleh membuktikan satu tugas satu kali: foto yang sudah dipakai ditolak. Kiriman ganda dengan foto yang sama persis dijawab dengan laporan yang sudah ada.</td><td>Kunci (5.2); waktu terima (D8); foto yang sudah dipakai (D4)</td><td>Foto lolos + waktu server (5.5); hapus foto (D8)</td></tr>
   <tr><td class="no">5.4 Periksa Posisi GPS</td><td>Posisi ponsel (lintang, bujur, akurasi) dibandingkan dengan pusat kampus. Hasilnya <em>ok</em> (di dalam radius kampus), <em>far</em> (di luar), atau <em>unknown</em> (tanpa GPS). Laporan yang <em>far</em> atau <em>unknown</em> <strong>tetap diterima</strong>, tetapi ditandai supaya supervisor melihatnya; petugas diperingatkan lebih dulu dan boleh memilih &ldquo;Tetap kirim (supervisor diberi tahu)&rdquo;.</td><td>Posisi GPS (Petugas)</td><td>Status lokasi dan jarak (5.5)</td></tr>
-  <tr><td class="no">5.5 Simpan Laporan Kebersihan</td><td>Memastikan petugas aktif, lokasinya aktif, dan tugas itu berlaku di lokasi tersebut, lalu menyimpan laporan beserta tugas dan fotonya. Dicatat di D7 (<em>cleaning_reported</em>, dan <em>cleaning_out_of_range</em> bila ditandai). Pelapor mendapat status lokasi atau pesan penolakan.</td><td>Foto lolos (5.3); status lokasi (5.4); catatan (Petugas); D1; D2; D4</td><td>Laporan + tugas + foto (D4); log (D7); ID dan status lokasi (Petugas)</td></tr>
+  <tr><td class="no">5.5 Simpan Laporan Kebersihan</td><td>Memastikan pengirimnya petugas yang sudah login dan akunnya masih aktif, lokasinya aktif, dan tugas itu berlaku di lokasi tersebut, lalu menyimpan laporan beserta tugas dan fotonya. Dicatat di D7 (<em>cleaning_reported</em>, dan <em>cleaning_out_of_range</em> bila ditandai). Petugas mendapat status lokasi atau pesan penolakan.</td><td>Foto lolos (5.3); status lokasi (5.4); sesi, catatan, tugas (Petugas); D1; D2; D4</td><td>Laporan + tugas + foto (D4); log (D7); ID dan status lokasi (Petugas)</td></tr>
 </table>
 
 <!-- 9.6 -->
@@ -441,9 +450,9 @@ Proses ini <strong>tidak memakai AI</strong>: bukti kerja adalah foto langsung, 
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
   <tr><td class="no">6.1 Tentukan Tanggal</td><td>Dipicu oleh penjadwal setiap pukul 17.00 WIB, atau oleh supervisor yang menekan tombol &ldquo;Buat ulang&rdquo; pada kartu ringkasan AI. Tanggal dihitung dalam zona waktu WIB.</td><td>Pemicu (Penjadwal); perintah (Supervisor)</td><td>Tanggal (6.2)</td></tr>
-  <tr><td class="no">6.2 Kumpulkan Keluhan Hari Itu</td><td>Mengambil semua keluhan pada tanggal itu. Bila <strong>tidak ada satu pun</strong>, AI tidak dipanggil (hemat biaya); langsung dipakai kalimat &ldquo;Tidak ada keluhan yang masuk pada hari ini.&rdquo;</td><td>Tanggal (6.1); keluhan (D3)</td><td>Daftar keluhan (6.3) atau teks default (6.4)</td></tr>
-  <tr><td class="no">6.3 Susun Ringkasan dengan LLM</td><td>LLM Teks membaca daftar ringkasan keluhan dan menulis satu paragraf yang menyebut lokasi terburuk dan tindakan paling mendesak, beserta beberapa poin sorotan.</td><td>Daftar keluhan (6.2); hasil (LLM Teks)</td><td>Ringkasan (6.4)</td></tr>
-  <tr><td class="no">6.4 Simpan Ringkasan</td><td>Menyimpan ringkasan ke D6. Bila ringkasan hari itu sudah ada, ringkasan lama ditimpa. Dicatat di D7. Ringkasan ini tampil di kartu paling atas tab Ringkasan dashboard.</td><td>Ringkasan (6.2 atau 6.3)</td><td>Ringkasan harian (D6); log (D7)</td></tr>
+  <tr><td class="no">6.2 Kumpulkan Data Hari Itu</td><td>Mengambil semua keluhan pada tanggal itu dan rekap kerja petugas: jumlah laporan, lokasi yang sudah dan belum dilaporkan, tugas yang dikerjakan, dan laporan yang ditandai. Bila <strong>keduanya kosong</strong>, AI tidak dipanggil (hemat biaya); langsung dipakai kalimat &ldquo;Tidak ada keluhan maupun laporan kerja petugas pada hari ini.&rdquo;</td><td>Tanggal (6.1); petugas (D1); lokasi (D2); keluhan (D3); laporan kebersihan (D4)</td><td>Daftar keluhan dan rekap kerja petugas (6.3) atau teks bawaan (6.4)</td></tr>
+  <tr><td class="no">6.3 Susun Ringkasan dengan LLM</td><td>LLM Teks membaca daftar ringkasan keluhan dan rekap kerja petugas, lalu menulis satu paragraf tentang keduanya, termasuk lokasi terburuk dan tindakan paling mendesak, beserta beberapa poin sorotan.</td><td>Daftar keluhan dan rekap kerja petugas (6.2); hasil (LLM Teks)</td><td>Ringkasan (6.4)</td></tr>
+  <tr><td class="no">6.4 Simpan Ringkasan</td><td>Menyimpan ringkasan ke D6. Bila ringkasan hari itu sudah ada, ringkasan lama ditimpa. Dicatat di D7. Ringkasan ini tampil di tab Dashboard, tampilan Ringkasan.</td><td>Ringkasan (6.2 atau 6.3)</td><td>Ringkasan harian (D6); log (D7)</td></tr>
 </table>
 
 <!-- 9.7 -->
@@ -462,17 +471,17 @@ Proses ini <strong>tidak memakai AI</strong>: bukti kerja adalah foto langsung, 
 <!-- 9.8 -->
 <h3 class="pecah">9.8 Proses 8.0 &mdash; Pantau &amp; Kelola Laporan</h3>
 <figure><img src="diagram/dfd-level-2-8.svg" alt="DFD Level 2 proses 8.0"><figcaption>Gambar 10. Rincian proses 8.0.</figcaption></figure>
-<p>Proses ini mencakup lima tab dashboard supervisor (<em>Ringkasan</em>, <em>Laporan</em>, <em>Log</em>,
-<em>Petugas &amp; Supervisor</em>, <em>QR lokasi</em>). Tab Petugas &amp; Supervisor dibahas di proses 1.4.
+<p>Proses ini mencakup tiga tab dashboard supervisor: <em>Dashboard</em>, <em>Laporan</em> (Kebersihan dan Keluhan), dan
+<em>Pengelolaan</em> (Log aktivitas, Petugas &amp; Supervisor, dan QR lokasi). Bagian Petugas &amp; Supervisor dibahas di proses 1.4.
 Diagram menggambarkan Supervisor tiga kali hanya agar garis tidak saling menyilang; ketiganya satu pihak yang sama.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
   <tr><td class="no">8.1 Tampilkan Daftar Keluhan</td><td>Tab Laporan &rsaquo; Keluhan. Menampilkan keluhan dengan waktu masuk dan waktu selesai yang tepat. Bisa disaring menurut status, prioritas, dan filter waktu: preset (semua, hari ini, kemarin, 7 hari, 30 hari, rentang tanggal) ditambah jam dari/sampai berketelitian satu menit (WIB; jendela yang melewati tengah malam, misalnya 22.00&ndash;06.00, didukung). Di bawah foto bukti tampil &ldquo;Deskripsi AI: &hellip;&rdquo; bila sudah tersedia (dari proses 4.6).</td><td>Filter (Supervisor); keluhan (D3)</td><td>Daftar keluhan (Supervisor)</td></tr>
-  <tr><td class="no">8.2 Hitung Statistik &amp; Grafik</td><td>Tab Ringkasan. Menghitung angka dan grafik untuk rentang tanggal (bawaan 30 hari terakhir): tingkat penyelesaian, keluhan masuk lawan selesai, status, prioritas, kategori, gedung, umur keluhan terbuka, waktu penyelesaian, serta pola hari dan jam. Hari tanpa keluhan diisi angka nol, bukan dilewati, supaya grafik tidak menyesatkan. Kartu ringkasan AI hari ini dibaca dari D6.</td><td>Rentang hari (Supervisor); keluhan (D3); ringkasan tersimpan (D6)</td><td>Grafik, KPI, ringkasan harian (Supervisor)</td></tr>
-  <tr><td class="no">8.3 Tampilkan Laporan Kebersihan</td><td>Tab Laporan &rsaquo; Kebersihan. Menampilkan <strong>rekap harian per lokasi</strong>: tugas mana yang sudah dikirim, jam berapa, dan oleh siapa; tugas yang belum dikirim adalah celah pada lokasi itu, karena petugas tidak punya lokasi tetap. Dilengkapi daftar laporan dengan foto dan <strong>peringatan</strong> untuk laporan di luar kampus atau tanpa GPS.</td><td>Filter (Supervisor); laporan kebersihan (D4); lokasi (D2)</td><td>Rekap, laporan, peringatan GPS (Supervisor)</td></tr>
-  <tr><td class="no">8.4 Tampilkan Log</td><td>Tab Log aktivitas (D7) adalah jejak audit yang tidak terhapus, bisa disaring menurut jenis aksi dan waktu, dengan waktu persis.</td><td>Jenis aksi &amp; filter waktu (Supervisor); D7</td><td>Log aktivitas (Supervisor)</td></tr>
+  <tr><td class="no">8.2 Hitung Statistik, Grafik &amp; Ekspor</td><td>Tab Dashboard, dengan tiga tampilan: <em>Ringkasan</em>, <em>Laporan Petugas</em>, dan <em>Keluhan</em>. Menghitung angka dan grafik untuk rentang tanggal (bawaan 30 hari terakhir, paling panjang 366 hari), dan bisa disaring per petugas dan gedung. Untuk keluhan: tingkat penyelesaian, keluhan masuk lawan selesai, status, prioritas, kategori, gedung, umur keluhan terbuka, waktu penyelesaian, serta pola hari dan jam. Untuk kerja petugas: lokasi yang sudah dan belum dilaporkan, jenis pekerjaan, dan tugas setiap petugas dibandingkan dengan targetnya, yaitu tugas di area tanggung jawabnya dikali jumlah hari kerja (Senin sampai Sabtu). Hari tanpa keluhan diisi angka nol, bukan dilewati, supaya grafik tidak menyesatkan. Ringkasan AI dibaca dari D6. Tombol &ldquo;Ekspor&rdquo; membuat berkas <strong>Excel</strong>, <strong>CSV</strong>, atau <strong>PDF</strong> dengan tanggal dan saringan yang sama.</td><td>Rentang tanggal, petugas, gedung (Supervisor); petugas &amp; area tanggung jawab (D1); lokasi (D2); keluhan (D3); laporan kebersihan (D4); ringkasan tersimpan (D6)</td><td>Grafik, KPI, ringkasan harian, berkas ekspor (Supervisor)</td></tr>
+  <tr><td class="no">8.3 Tampilkan Laporan Kebersihan</td><td>Tab Laporan &rsaquo; Kebersihan. Menampilkan <strong>rekap harian per lokasi</strong>: tugas mana yang sudah dikirim, jam berapa, dan oleh siapa; tugas yang belum dikirim adalah celah pada lokasi itu, siapa pun petugasnya, karena area tanggung jawab hanya petunjuk. Dilengkapi daftar laporan dengan foto dan <strong>peringatan</strong> untuk laporan di luar kampus atau tanpa GPS.</td><td>Filter waktu, petugas, area (Supervisor); petugas (D1); lokasi (D2); laporan kebersihan (D4)</td><td>Rekap, laporan, peringatan GPS (Supervisor)</td></tr>
+  <tr><td class="no">8.4 Tampilkan Log</td><td>Tab Pengelolaan &rsaquo; Log aktivitas. Log (D7) adalah jejak audit yang tidak terhapus, bisa disaring menurut jenis aksi dan waktu, dengan waktu persis.</td><td>Jenis aksi &amp; filter waktu (Supervisor); D7</td><td>Log aktivitas (Supervisor)</td></tr>
   <tr><td class="no">8.5 Hapus Keluhan</td><td>Satu-satunya tindakan yang benar-benar menghapus data keluhan. Karena itu, <strong>salinan lengkap keluhan disimpan dulu ke D7</strong> sebelum keluhannya dihapus dari D3 dan fotonya dari D8. Pimpinan tetap bisa melihat keluhan yang hilang dan siapa yang menghapusnya.</td><td>Perintah (Supervisor); salinan (D3)</td><td>Salinan + log (D7); hapus (D3, D8)</td></tr>
-  <tr><td class="no">8.6 Buat Stiker QR</td><td>Tab QR lokasi. Membuat satu stiker QR per lokasi dari daftar lokasi aktif. QR mengarah ke <code>/report/&lt;kode&gt;</code>, stikernya dwibahasa (Indonesia dan Inggris), siap cetak di kertas A4 atau diunduh sebagai PNG. Yang mencetak dan menempelnya adalah supervisor.</td><td>Daftar lokasi (D2)</td><td>Stiker QR (Supervisor)</td></tr>
+  <tr><td class="no">8.6 Buat Stiker QR</td><td>Tab Pengelolaan &rsaquo; QR lokasi. Membuat satu stiker QR per lokasi dari daftar lokasi aktif. QR mengarah ke <code>/report/&lt;kode&gt;</code>, stikernya dwibahasa (Indonesia dan Inggris), siap cetak di kertas A4 atau diunduh sebagai PNG. Yang mencetak dan menempelnya adalah supervisor.</td><td>Daftar lokasi (D2)</td><td>Stiker QR (Supervisor)</td></tr>
 </table>
 
 <!-- 9.9 -->
@@ -485,28 +494,31 @@ melihat data mentah</strong>. AI hanya boleh &ldquo;meminta&rdquo; rekap tertent
 keluhan per gedung bulan ini&rdquo;), lalu sistem sendiri yang menghitungnya dan mengembalikan angkanya.</p>
 <table>
   <tr><th style="width:16%">Sub-proses</th><th>Penjelasan</th><th style="width:19%">Masuk</th><th style="width:19%">Keluar</th></tr>
-  <tr><td class="no">9.1 Periksa Kuota</td><td>Untuk membatasi biaya, ada batas <strong>50 pertanyaan per hari</strong> untuk semua orang bersama-sama, dan <strong>20 per perangkat</strong> untuk penanya yang bukan supervisor. Hitungannya diambil dari catatan pertanyaan di D7. Bila batas tercapai, penanya diberi tahu.</td><td>Pertanyaan (Pelapor, Supervisor); jumlah hari ini (D7)</td><td>Pesan batas (Pelapor); pertanyaan (9.2)</td></tr>
+  <tr><td class="no">9.1 Periksa Kuota</td><td>Untuk membatasi biaya, ada batas <strong>50 pertanyaan per hari</strong> untuk semua orang bersama-sama, dan <strong>20 per perangkat</strong> untuk pelapor dan pengunjung yang tidak login. Hitungannya diambil dari catatan pertanyaan di D7. Bila batas tercapai, penanya diberi tahu.</td><td>Pertanyaan (Pelapor, Supervisor); jumlah hari ini (D7)</td><td>Pesan batas (Pelapor); pertanyaan (9.2)</td></tr>
   <tr><td class="no">9.2 Tanya LLM dengan Alat</td><td>Pertanyaan dikirim ke LLM Teks bersama daftar &ldquo;alat&rdquo; yang boleh dipakainya: <em>count_reports</em> (hitung keluhan), <em>resolution_time</em> (waktu penyelesaian), <em>list_reports</em> (daftar keluhan, maksimal 15), dan <em>daily_summary</em> (ringkasan harian). AI memilih alat, sistem menjalankannya (9.3), hasilnya dikembalikan ke AI, lalu AI menyusun jawaban singkat. Hanya ujung percakapan terbaru yang ikut dikirim.</td><td>Pertanyaan (9.1); permintaan alat &amp; jawaban (LLM Teks); hasil rekap (9.3)</td><td>Pertanyaan + alat (LLM Teks); nama alat (9.3); jawaban (9.4)</td></tr>
-  <tr><td class="no">9.3 Jalankan Query Agregat</td><td>Menjalankan rekap yang diminta. <strong>Pengaman privasi:</strong> rekap per nama petugas hanya boleh untuk supervisor; untuk penanya lain permintaan itu ditolak, bahkan bila AI memintanya. Penanya dianggap supervisor bila sesinya bukan sesi pelapor.</td><td>Nama alat &amp; filter (9.2); D3; D6</td><td>Hasil rekap (9.2)</td></tr>
+  <tr><td class="no">9.3 Jalankan Query Agregat</td><td>Menjalankan rekap yang diminta. <strong>Pengaman privasi:</strong> rekap per nama petugas tidak tersedia untuk pelapor dan pengunjung yang tidak login; permintaan itu ditolak, bahkan bila AI memintanya. <span class="internal">Penanya diperlakukan sebagai supervisor bila sesinya bukan sesi pelapor. Akibatnya petugas yang login juga bisa meminta rekap per nama petugas dan tidak terkena batas per perangkat.</span></td><td>Nama alat &amp; filter (9.2); D3; D6</td><td>Hasil rekap (9.2)</td></tr>
   <tr><td class="no">9.4 Catat &amp; Kirim Jawaban</td><td>Mencatat pertanyaan di D7 (termasuk alat yang dipakai), lalu mengirim jawaban beserta sisa kuota hari itu.</td><td>Jawaban (9.2)</td><td>Log (D7); jawaban (Pelapor, Supervisor)</td></tr>
 </table>
 
 <!-- ================================================================ 10 -->
-<h2 class="pecah">10. Pengantar UML</h2>
+<h2 class="pecah" data-bab="uml">10. Pengantar UML</h2>
 <p>Kalau DFD berfokus pada <em>data yang mengalir</em>, UML berfokus pada <em>bagaimana sistem
-dirancang</em>. Dokumen ini memuat tiga jenis diagram UML, masing-masing untuk pertanyaan yang berbeda:</p>
+dirancang</em>. Dokumen ini memuat enam jenis diagram UML, masing-masing untuk pertanyaan yang berbeda:</p>
 <ul>
   <li><strong>Use Case Diagram</strong>: fitur apa saja yang tersedia, dan untuk siapa.</li>
   <li><strong>Class Diagram</strong>: jenis data apa yang dicatat, apa isinya, dan bagaimana hubungannya.</li>
   <li><strong>Sequence Diagram</strong>: dalam satu kejadian tertentu, urutan &ldquo;percakapan&rdquo; antarbagian sistem. Ada tiga: mengirim keluhan, menangani, menyelesaikan, dan membuka kembali keluhan, serta melaporkan tugas harian.</li>
+  <li><strong>Activity Diagram</strong>: langkah dan percabangan yang dilalui pelapor.</li>
+  <li><strong>State Machine Diagram</strong>: status yang bisa dimiliki satu keluhan dan kejadian yang memindahkannya.</li>
+  <li><strong>Deployment Diagram</strong>: perangkat dan layanan tempat setiap bagian sistem berjalan.</li>
 </ul>
 
 <!-- ================================================================ 11 -->
-<h2 class="pecah">11. Use Case Diagram</h2>
-<p>Gambar berikut (halaman berikutnya, kertas A3 mendatar) memperlihatkan seluruh fitur Kato Report: 25 use case untuk tiga aktor manusia dan tiga aktor sistem.</p>
+<h2 class="pecah" data-bab="uml">11. Use Case Diagram</h2>
+<p>Gambar berikut memperlihatkan seluruh fitur Kato Report: 28 use case untuk tiga aktor manusia dan tiga aktor sistem.</p>
 <div class="halaman-besar">
   <img src="diagram/uml-use-case.svg" alt="UML Use Case" style="width:auto;max-width:100%;max-height:255mm">
-  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 12. Use case diagram: 25 use case, 3 aktor manusia, 3 aktor sistem.</p>
+  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 12. Use case diagram: 28 use case, 3 aktor manusia, 3 aktor sistem.</p>
 </div>
 
 <h3>Cara membaca simbolnya</h3>
@@ -531,22 +543,26 @@ dirancang</em>. Dokumen ini memuat tiga jenis diagram UML, masing-masing untuk p
   <tr><td>Registrasi Akun</td><td>Opsional; hanya perlu bila ingin masuk papan peringkat.</td></tr>
   <tr><td>Login</td><td>Masuk dengan akun yang sudah didaftarkan.</td></tr>
   <tr><td>Tanya Kato Bot</td><td>Bertanya dalam bahasa sehari-hari; dijawab AI berdasarkan rekap data.</td></tr>
-  <tr><td rowspan="5"><strong>Petugas Kebersihan</strong></td><td>Lihat Keluhan Terbuka</td><td>Diawali Pindai QR / Pilih Lokasi (sebagai penyaring). Menampilkan semua keluhan yang belum selesai, urut dari yang paling mendesak.</td></tr>
-  <tr><td>Klaim Keluhan</td><td>&ldquo;Saya kerjakan sekarang&rdquo;, dengan memilih nama saat bertindak.</td></tr>
+  <tr><td rowspan="7"><strong>Petugas Kebersihan</strong></td><td>Login</td><td>Wajib untuk membuka halaman petugas. Nama pengguna dan kata sandi awal diberikan supervisor.</td></tr>
+  <tr><td>Lihat Keluhan Terbuka</td><td>Diawali Pindai QR / Pilih Lokasi (sebagai penyaring). Menampilkan semua keluhan yang belum selesai, urut dari yang paling mendesak.</td></tr>
+  <tr><td>Klaim Keluhan</td><td>&ldquo;Saya kerjakan sekarang&rdquo;. Nama yang tercatat diambil dari akun yang login.</td></tr>
   <tr><td>Ambil Alih Keluhan</td><td>Variasi klaim: mengambil keluhan dari petugas lain selama belum selesai. Tercatat di log aktivitas.</td></tr>
-  <tr><td>Selesaikan dg Foto Bukti</td><td>Mengubah status menjadi selesai dengan foto bukti. Foto hanya diperiksa keberadaannya, tidak dinilai AI. Selalu memicu Deskripsikan Foto Bukti (AI), sesudah keluhan selesai.</td></tr>
+  <tr><td>Selesaikan dg Foto Bukti</td><td>Mengubah status menjadi selesai dengan foto bukti. Foto hanya diperiksa keberadaannya, tidak dinilai AI. Selalu memicu Deskripsikan Foto Bukti (AI), yang bisa dibaca petugas sebelum mengirim.</td></tr>
+  <tr><td>Lihat Area Tanggung Jawab</td><td>Melihat area yang ditetapkan supervisor untuknya, di tab Tugas harian. Hanya petunjuk; lokasi lain tetap boleh dipilih.</td></tr>
   <tr><td>Laporkan Tugas Harian</td><td>Mengirim foto per tugas dari enam tugas harian. Selalu memicu Periksa Posisi GPS.</td></tr>
   <tr><td><em>(di-include)</em></td><td>Pindai QR / Pilih Lokasi</td><td>Memindai stiker QR di lokasi, atau memilih gedung dan lantai/halaman. Tidak berdiri sendiri: menjadi langkah pertama Kirim Keluhan (pelapor) dan Lihat Keluhan Terbuka (petugas).</td></tr>
-  <tr><td><em>(di-include)</em></td><td>Deskripsikan Foto Bukti (AI)</td><td>LLM Vision menulis deskripsi foto bukti setelah keluhan selesai. Tidak berdiri sendiri dan tidak bisa menolak: menjadi langkah lanjutan Selesaikan dg Foto Bukti.</td></tr>
-  <tr><td rowspan="9"><strong>Supervisor</strong></td><td>Login</td><td>Wajib untuk masuk dashboard.</td></tr>
+  <tr><td><em>(di-include)</em></td><td>Deskripsikan Foto Bukti (AI)</td><td>LLM Vision menulis deskripsi foto bukti begitu fotonya terunggah, dan deskripsi itu disimpan setelah keluhan selesai. Tidak berdiri sendiri dan tidak bisa menolak: menjadi bagian dari Selesaikan dg Foto Bukti.</td></tr>
+  <tr><td rowspan="11"><strong>Supervisor</strong></td><td>Login</td><td>Wajib untuk masuk dashboard.</td></tr>
   <tr><td>Tanya Kato Bot</td><td>Sama seperti pelapor, tetapi boleh bertanya soal kinerja petugas per nama.</td></tr>
   <tr><td>Buat / Buat Ulang Ringkasan</td><td>Membuat ulang ringkasan harian kapan saja (selain otomatis setiap 17.00 oleh penjadwal).</td></tr>
-  <tr><td>Analisis Ulang Keluhan</td><td>Mengulang analisis yang gagal. Menjalankan Analisis Keluhan (AI).</td></tr>
+  <tr><td>Analisis Ulang Keluhan</td><td>Mengulang analisis yang gagal atau tertahan. Menjalankan Analisis Keluhan (AI).</td></tr>
   <tr><td>Buka Kembali Keluhan</td><td>Mengembalikan keluhan yang keliru ditutup ke daftar petugas sebagai keluhan baru. Hanya supervisor; tercatat di log aktivitas.</td></tr>
-  <tr><td>Pantau Dashboard &amp; Statistik</td><td>Ringkasan, grafik, dan angka-angka ringkas.</td></tr>
-  <tr><td>Lihat Laporan Keluhan &amp; Kebersihan</td><td>Daftar keluhan dengan filter waktu, termasuk deskripsi AI di bawah foto bukti; rekap harian per petugas dan peringatan GPS.</td></tr>
+  <tr><td>Pantau Dashboard &amp; Statistik</td><td>Ringkasan, grafik, dan angka-angka ringkas tentang keluhan dan kerja petugas, dengan saringan tanggal, petugas, dan gedung.</td></tr>
+  <tr><td>Ekspor Excel / CSV / PDF</td><td>Mengunduh data dashboard untuk tanggal dan saringan yang sedang dipilih.</td></tr>
+  <tr><td>Lihat Laporan Keluhan &amp; Kebersihan</td><td>Daftar keluhan dengan filter waktu, termasuk deskripsi AI di bawah foto bukti; rekap harian per lokasi dan peringatan GPS.</td></tr>
   <tr><td>Lihat Log Aktivitas</td><td>Menelusuri siapa melakukan apa.</td></tr>
-  <tr><td>Hapus Keluhan, Kelola Akun &amp; Petugas, Cetak Stiker QR</td><td>Menghapus keluhan (salinannya tetap di log); menambah, mengubah, menonaktifkan, atau menghapus akun dan nama petugas; mencetak stiker QR per lokasi.</td></tr>
+  <tr><td>Atur Uraian Tugas &amp; Area Petugas</td><td>Mengisi jabatan, area penugasan, uraian tugas, dan area tanggung jawab setiap petugas.</td></tr>
+  <tr><td>Hapus Keluhan, Kelola Akun &amp; Petugas, Cetak Stiker QR</td><td>Menghapus keluhan (salinannya tetap di log); menambah, mengubah, menonaktifkan, atau menghapus akun petugas dan supervisor; mencetak stiker QR per lokasi.</td></tr>
 </table>
 <table>
   <tr><th style="width:20%">Aktor sistem</th><th>Terlibat dalam</th></tr>
@@ -557,8 +573,8 @@ dirancang</em>. Dokumen ini memuat tiga jenis diagram UML, masing-masing untuk p
 <p>Tugas harian tidak digambar sebagai include &ldquo;Pindai QR / Pilih Lokasi&rdquo; karena lokasinya bisa dipilih manual maupun lewat stiker <code>/clean/&lt;kode&gt;</code>.</p>
 
 <!-- ================================================================ 12 -->
-<h2 class="pecah">12. Class Diagram</h2>
-<figure><img src="diagram/uml-class.svg" alt="UML Class" style="max-height:215mm"><figcaption>Gambar 13. Class diagram: delapan kelas data (satu di antaranya data lama) dan daftar nilai tetap (enumeration) dalam satu kotak catatan.</figcaption></figure>
+<h2 class="pecah" data-bab="uml">12. Class Diagram</h2>
+<figure><img src="diagram/uml-class.svg" alt="UML Class" style="max-height:215mm"><figcaption>Gambar 13. Class diagram: sepuluh kelas data (satu di antaranya data lama) dan daftar nilai tetap (enumeration) dalam satu kotak catatan.</figcaption></figure>
 
 <h3>Cara membaca simbolnya</h3>
 <p>Setiap <strong>kotak</strong> adalah satu <em>kelas</em>, yaitu satu jenis &ldquo;formulir&rdquo; yang
@@ -574,9 +590,9 @@ dicatat sistem. Kotak dibagi tiga bagian dari atas ke bawah:</p>
 </ol>
 <table>
   <tr><th style="width:30%">Garis</th><th>Arti</th></tr>
-  <tr><td>Garis dengan belah ketupat hitam</td><td><strong>Komposisi</strong>: bagian yang tidak bisa berdiri sendiri. Tiap tugas (CleaningReportTask) adalah bagian dari satu laporan kebersihan.</td></tr>
+  <tr><td>Garis dengan belah ketupat hitam</td><td><strong>Komposisi</strong>: bagian yang tidak bisa berdiri sendiri. Tiap tugas (CleaningReportTask) adalah bagian dari satu laporan kebersihan; tiap baris uraian tugas (StaffDuty) adalah bagian dari satu akun petugas.</td></tr>
   <tr><td>Garis dengan panah</td><td><strong>Asosiasi</strong>: satu formulir merujuk formulir lain. Keluhan merujuk lokasi (CleaningArea).</td></tr>
-  <tr><td>Garis putus-putus dengan panah</td><td><strong>Ketergantungan</strong>: memakai tanpa menyimpan rujukan tetap. Contoh: ringkasan harian dibuat dari keluhan-keluhan.</td></tr>
+  <tr><td>Garis putus-putus dengan panah</td><td><strong>Ketergantungan</strong>: memakai tanpa menyimpan rujukan tetap. Contoh: ringkasan harian dibuat dari keluhan dan laporan kebersihan.</td></tr>
   <tr><td>Angka di ujung garis</td><td><strong>Multiplisitas</strong> (berapa banyak): <code>1</code> = tepat satu, <code>0..1</code> = boleh tidak ada atau satu, <code>0..*</code> = boleh tidak ada sampai banyak, <code>1..*</code> = minimal satu.</td></tr>
   <tr><td>Label &laquo;data lama&raquo;</td><td>Kelas yang hanya ada demi data sebelum migrasi 0011 dan tidak diisi lagi oleh fitur baru.</td></tr>
 </table>
@@ -585,11 +601,13 @@ dicatat sistem. Kotak dibagi tiga bagian dari atas ke bawah:</p>
 <table>
   <tr><th style="width:17%">Kelas</th><th>Isi dan maknanya</th></tr>
   <tr><td><strong>CleaningArea</strong><br>(Lokasi)</td><td>Satu lokasi yang bisa dilaporkan atau dibersihkan. Kode unik seperti <code>C-2</code> (dibawa oleh QR), nama, kode gedung, lantai (0 berarti halaman, kosong berarti tempat utuh seperti Lapang Voli), daftar tugas harian yang berlaku, dan status aktif. Pencarian memakai view <code>location_info</code> yang menggabungkan lokasi dengan data lama.</td></tr>
-  <tr><td><strong>User</strong><br>(Pengguna)</td><td>Satu kelas untuk tiga peran (supervisor, petugas, pelapor), dibedakan oleh atribut <code>role</code>. Kata sandi disimpan sebagai <code>passwordHash</code> dan <code>passwordSalt</code> (acakan satu arah), bertanda rahasia. Petugas tidak punya nama pengguna maupun kata sandi.</td></tr>
-  <tr><td><strong>Report</strong><br>(Keluhan)</td><td>Kelas terpenting. Isinya terbagi empat kelompok: <em>isi keluhan</em> (teks, foto, lokasi, pelapor); <em>alur kerja</em> (status, nama petugas yang memegang, waktu selesai); <em>hasil AI</em> (kategori, prioritas, ringkasan, rekomendasi); dan <em>bukti</em> (<code>proofPhotoKey</code>, serta deskripsi foto dari model visi: <code>proofReason</code>, <code>proofModel</code>, <code>proofMs</code>). Atribut <code>proofVerdict</code> hanya berisi data lama dan tidak lagi diisi. Tepat satu dari <code>areaId</code> atau <code>toiletId</code> terisi; <code>toiletId</code> hanya untuk data lama. Operasi <code>changeStatus()</code> menangani klaim, ambil alih, dan penyelesaian; <code>canResolve(status, proofPhoto)</code> adalah aturan &ldquo;hanya boleh selesai bila ada foto bukti&rdquo;; <code>runProofDescription()</code> meminta deskripsi foto setelah keluhan selesai; <code>reopen()</code> mengembalikan keluhan selesai menjadi baru, khusus supervisor.</td></tr>
+  <tr><td><strong>User</strong><br>(Pengguna)</td><td>Satu kelas untuk tiga peran (supervisor, petugas, pelapor), dibedakan oleh atribut <code>role</code>. Kata sandi disimpan sebagai <code>passwordHash</code> dan <code>passwordSalt</code> (acakan satu arah), bertanda rahasia. Ketiga peran login dengan nama pengguna dan kata sandi. Atribut <code>jobTitle</code> (jabatan) dan <code>assignment</code> (area penugasan) hanya dipakai untuk petugas. Operasi <code>dutiesOf()</code> membaca uraian tugas dan area seorang petugas, dan <code>saveDuties()</code> mengganti semuanya sekaligus.</td></tr>
+  <tr><td><strong>StaffDuty</strong><br>(Uraian Tugas)</td><td>Satu baris uraian tugas dari surat penempatan petugas, beserta nomor urutnya. Hanya referensi; tidak dipakai untuk menghitung target.</td></tr>
+  <tr><td><strong>StaffArea</strong><br>(Area Tanggung Jawab)</td><td>Pasangan satu petugas dan satu lokasi yang menjadi tanggung jawabnya. Ditunjukkan kepada petugas sebagai petunjuk, dan dipakai untuk menghitung target tugasnya di dashboard.</td></tr>
+  <tr><td><strong>Report</strong><br>(Keluhan)</td><td>Kelas terpenting. Isinya terbagi empat kelompok: <em>isi keluhan</em> (teks, foto, lokasi, pelapor); <em>alur kerja</em> (status, nama petugas yang memegang, waktu selesai); <em>hasil AI</em> (kategori, prioritas, ringkasan, rekomendasi); dan <em>bukti</em> (<code>proofPhotoKey</code>, serta deskripsi foto dari model visi: <code>proofReason</code>, <code>proofModel</code>, <code>proofMs</code>). Atribut <code>proofVerdict</code> hanya berisi data lama dan tidak lagi diisi. Tepat satu dari <code>areaId</code> atau <code>toiletId</code> terisi; <code>toiletId</code> hanya untuk data lama. Operasi <code>changeStatus()</code> menangani klaim, ambil alih, dan penyelesaian; <code>canResolve(status, proofPhoto)</code> adalah aturan &ldquo;hanya boleh selesai bila ada foto bukti&rdquo;; <code>previewProof(photoKey)</code> meminta deskripsi foto sebelum petugas mengirim; <code>runProofDescription()</code> menyimpan deskripsi itu setelah keluhan selesai, atau memintanya bila belum ada; <code>reopen()</code> mengembalikan keluhan selesai menjadi baru, khusus supervisor.</td></tr>
   <tr><td><strong>CleaningReport</strong><br>(Laporan Kebersihan)</td><td>Satu kiriman tugas harian: lokasi, petugas (namanya disimpan juga sebagai teks, supaya tetap benar bila nama kemudian diganti), catatan, posisi GPS, jarak ke pusat kampus, dan status lokasi (<em>ok</em>, <em>far</em>, <em>unknown</em>).</td></tr>
   <tr><td><strong>CleaningReportTask</strong></td><td>Tugas yang dikerjakan dalam satu laporan kebersihan, dengan foto dan waktu server menerima foto itu. Kunci foto bersifat <em>unik</em>: satu foto tidak bisa membuktikan dua tugas atau dua laporan.</td></tr>
-  <tr><td><strong>DailySummary</strong><br>(Ringkasan Harian)</td><td>Satu per tanggal: jumlah keluhan, paragraf ringkasan, poin sorotan.</td></tr>
+  <tr><td><strong>DailySummary</strong><br>(Ringkasan Harian)</td><td>Satu per tanggal: jumlah keluhan, paragraf ringkasan tentang keluhan dan kerja petugas, poin sorotan.</td></tr>
   <tr><td><strong>ActivityLog</strong><br>(Log Aktivitas)</td><td>Buku catatan kejadian: kapan, apa, siapa, kalimat ringkas, dan rincian. Rujukannya ke keluhan dibuat <em>longgar</em> (garis putus-putus, 0..1) dengan sengaja: bila keluhan dihapus, catatannya tetap ada. Justru keluhan yang dihapus itulah yang paling perlu bisa ditelusuri.</td></tr>
   <tr><td><strong>Toilet</strong> &laquo;data lama&raquo;</td><td>Kode unik seperti <code>A-2-MEN</code> (gedung A, lantai 2, pria). Dirujuk oleh keluhan lama. Tabel <code>buildings</code> (gedung A&ndash;J) yang melengkapinya tidak digambar terpisah; kodenya muncul sebagai <code>buildingCode</code>.</td></tr>
 </table>
@@ -600,6 +618,8 @@ dicatat sistem. Kotak dibagi tiga bagian dari atas ke bawah:</p>
   <li><strong>User 0..1 &mdash; 0..* Report</strong>: keluhan boleh dibuat tanpa akun (0), atau oleh satu pelapor terdaftar (1).</li>
   <li><strong>CleaningArea 1 &mdash; 0..* CleaningReport</strong> dan <strong>User 1 &mdash; 0..* CleaningReport</strong>: setiap laporan kebersihan dibuat untuk satu lokasi oleh satu petugas.</li>
   <li><strong>CleaningReport 1 &mdash; 1..6 CleaningReportTask</strong>: satu laporan memuat satu sampai enam tugas (komposisi). Antarmuka mengirim satu tugas per kiriman.</li>
+  <li><strong>User 1 &ndash; 0..60 StaffDuty</strong> dan <strong>User 1 &ndash; 0..* StaffArea</strong>: satu petugas punya paling banyak 60 baris uraian tugas dan boleh punya banyak area (komposisi). Keduanya ikut terhapus bila akunnya dihapus.</li>
+  <li><strong>CleaningArea 1 &ndash; 0..* StaffArea</strong>: satu lokasi boleh menjadi tanggung jawab beberapa petugas, atau belum ada.</li>
   <li><strong>ActivityLog 0..* &mdash; 0..1 Report</strong>: satu keluhan bisa punya banyak catatan kejadian.</li>
 </ul>
 
@@ -618,8 +638,8 @@ dicatat sistem. Kotak dibagi tiga bagian dari atas ke bawah:</p>
 </table>
 
 <!-- ================================================================ 13 -->
-<h2 class="pecah">13. Sequence Diagram: mengirim keluhan</h2>
-<p>Gambar berikut (halaman berikutnya, kertas A3 mendatar) memperlihatkan percakapan antarbagian sistem sejak pelapor memindai QR sampai AI selesai menganalisis keluhan.</p>
+<h2 class="pecah" data-bab="uml">13. Sequence Diagram: mengirim keluhan</h2>
+<p>Gambar berikut memperlihatkan percakapan antarbagian sistem sejak pelapor memindai QR sampai AI selesai menganalisis keluhan.</p>
 <div class="halaman-besar">
   <img src="diagram/uml-sequence-lapor.svg" alt="UML Sequence mengirim keluhan" style="width:auto;max-width:100%;max-height:255mm">
   <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 14. Urutan kejadian saat pelapor mengirim keluhan, sampai AI selesai menganalisisnya.</p>
@@ -644,8 +664,8 @@ dicatat sistem. Kotak dibagi tiga bagian dari atas ke bawah:</p>
   <tr><td class="no">11&ndash;13</td><td>Aplikasi mengirim keluhan (kode lokasi, teks, kunci foto). Server meneruskannya ke bagian <em>ReportService</em>, yang memeriksa lokasinya aktif dan keluhannya bukan kiriman ganda.</td></tr>
   <tr><td class="no">14</td><td><strong>Cabang &ldquo;keluhan kembar&rdquo;:</strong> nomor keluhan lama dikembalikan; tidak ada keluhan baru.</td></tr>
   <tr><td class="no">15&ndash;17</td><td><strong>Cabang &ldquo;keluhan baru&rdquo;:</strong> keluhan disimpan dengan status <em>new</em> dan analisis <em>pending</em>, dicatat di log aktivitas, lalu nomornya dikembalikan.</td></tr>
-  <tr><td class="no">18&ndash;19</td><td>Pelapor melihat nomor keluhannya. <strong>Bagi pelapor, urusan selesai di sini.</strong></td></tr>
-  <tr><td class="no">20&ndash;22</td><td>Setelah jawaban terkirim, server memerintahkan <em>AnalysisService</em> bekerja (panah berkepala terbuka menandakan &ldquo;jalankan, tidak perlu ditunggu&rdquo;). Teks keluhan dan nama lokasi diambil lalu dikirim ke LLM Teks.</td></tr>
+  <tr><td class="no">18&ndash;19</td><td>Server menjawab dengan kode 201 (keluhan kembar: 200), dan pelapor melihat nomor keluhannya. <strong>Bagi pelapor, urusan selesai di sini.</strong></td></tr>
+  <tr><td class="no">20&ndash;22</td><td>Setelah jawaban terkirim, dan hanya untuk keluhan baru, server memerintahkan <em>AnalysisService</em> bekerja (panah berkepala terbuka menandakan &ldquo;jalankan, tidak perlu ditunggu&rdquo;). Teks keluhan dan nama lokasi diambil lalu dikirim ke LLM Teks.</td></tr>
   <tr><td class="no">23&ndash;25</td><td><strong>Bila AI berhasil:</strong> kategori, prioritas, ringkasan, dan rekomendasi disimpan; status analisis menjadi <em>ok</em>; dicatat di log.</td></tr>
   <tr><td class="no">26&ndash;27</td><td><strong>Bila AI gagal atau terlalu lama:</strong> status analisis menjadi <em>failed</em> beserta pesan kesalahannya; dicatat di log. Keluhan tetap aman dan bisa dianalisis ulang oleh supervisor.</td></tr>
 </table>
@@ -655,44 +675,50 @@ detik, apalagi bila layanannya sedang sibuk. Dengan memisahkan &ldquo;simpan kel
 membuat keluhan hilang.</div>
 
 <!-- ================================================================ 14 -->
-<h2 class="pecah">14. Sequence Diagram: klaim, ambil alih, menyelesaikan, dan membuka kembali keluhan</h2>
-<p>Gambar berikut (halaman berikutnya, kertas A3 mendatar) memperlihatkan lima bagian: membuka daftar keluhan, klaim atau ambil alih (kotak ungu muda pertama), penyelesaian dengan foto bukti, deskripsi foto oleh LLM Vision setelah jawaban terkirim (kotak ungu muda kedua), dan supervisor membuka kembali keluhan (kotak ungu muda ketiga).</p>
+<h2 class="pecah" data-bab="uml">14. Sequence Diagram: klaim, ambil alih, menyelesaikan, dan membuka kembali keluhan</h2>
+<p>Gambar berikut memperlihatkan lima bagian: login dan membuka daftar keluhan, klaim atau ambil alih (kotak ungu muda pertama), penyelesaian dengan foto bukti beserta pratinjau deskripsinya dari LLM Vision (kotak ungu muda kedua), penyimpanan deskripsi setelah jawaban terkirim (kotak ungu muda ketiga), dan supervisor membuka kembali keluhan (kotak ungu muda keempat).</p>
 <div class="halaman-besar">
   <img src="diagram/uml-sequence-selesai.svg" alt="UML Sequence klaim, menyelesaikan, dan membuka kembali keluhan" style="width:auto;max-width:100%;max-height:255mm">
-  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 15. Urutan kejadian saat petugas mengklaim, mengambil alih, lalu menyelesaikan keluhan dengan foto bukti, saat LLM Vision mendeskripsikan foto itu, dan saat supervisor membukanya kembali.</p>
+  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 15. Urutan kejadian saat petugas login, mengklaim atau mengambil alih, lalu menyelesaikan keluhan dengan foto bukti yang dideskripsikan LLM Vision, dan saat supervisor membukanya kembali.</p>
 </div>
 <table>
   <tr><th style="width:11%">Langkah</th><th>Apa yang terjadi</th></tr>
-  <tr><td class="no">1&ndash;5</td><td>Petugas membuka halaman petugas, tab Keluhan. Aplikasi meminta keluhan yang belum selesai; server mengambilnya dari basis data dan menampilkannya bersama ringkasan AI. Tidak perlu memilih nama atau lokasi lebih dulu.</td></tr>
-  <tr><td class="no">6&ndash;9</td><td><strong>Klaim.</strong> Petugas menekan &ldquo;Saya kerjakan sekarang&rdquo; dan memilih namanya. Aplikasi meminta status diubah menjadi <em>in_progress</em> dengan identitas petugas. Server memastikan petugas itu terdaftar dan aktif, lalu meneruskan ke <em>ReportService</em>.</td></tr>
-  <tr><td class="no">10&ndash;12</td><td><strong>Cabang &ldquo;sudah selesai&rdquo;:</strong> ditolak dengan kode 409; petugas tidak bisa memindahkan keluhan yang sudah selesai. <strong>Cabang &ldquo;sama dengan pemegang klaim&rdquo;:</strong> tidak ada yang berubah dan tidak dicatat dua kali.</td></tr>
-  <tr><td class="no">13&ndash;16</td><td><strong>Cabang &ldquo;keluhan baru atau pemegang klaim lain&rdquo;:</strong> status dan nama petugas disimpan. Bila sebelumnya dipegang petugas lain, ini adalah <strong>ambil alih</strong>, dan log mencatat &ldquo;X mengambil alih &hellip; dari Y&rdquo;. Klaim bukan kunci, jadi tidak ada petugas yang bisa &ldquo;mengunci&rdquo; keluhan tanpa menyelesaikannya.</td></tr>
-  <tr><td class="no">17&ndash;21</td><td>Petugas membersihkan lokasi, menekan &ldquo;Sudah selesai - foto buktinya&rdquo;, memilih nama, lalu memotret. Foto bukti diunggah (jenis &ldquo;proof&rdquo;) dan disimpan; server membalas dengan kunci foto.</td></tr>
-  <tr><td class="no">22&ndash;24</td><td>Aplikasi meminta status diubah menjadi <em>resolved</em> dengan kunci foto. Server memastikan petugas aktif, lalu meneruskan ke <em>ReportService</em>.</td></tr>
-  <tr><td class="no">25&ndash;26</td><td><strong>Cabang &ldquo;keluhan sudah selesai&rdquo;:</strong> ditolak dengan kode 409, dengan atau tanpa foto bukti. Nama, waktu, dan foto penutupnya tidak bisa ditimpa.</td></tr>
-  <tr><td class="no">27</td><td><strong>Cabang &ldquo;keluhan belum selesai&rdquo;:</strong> <em>ReportService</em> memeriksa bahwa kunci foto berawalan <code>proof/</code> dan berkasnya ada di penyimpanan.</td></tr>
-  <tr><td class="no">28&ndash;29</td><td><strong>Cabang &ldquo;kunci bukan proof/ atau berkas tidak ada&rdquo;:</strong> ditolak dengan kode 400, dan petugas diminta mengunggah ulang. Karena itu foto kondisi dari pelapor tidak bisa dipakai sebagai bukti.</td></tr>
-  <tr><td class="no">30&ndash;31</td><td><strong>Cabang &ldquo;tanpa foto bukti&rdquo;:</strong> aturan <code>canResolve(status, proofPhoto)</code> menolak, dengan kode 400.</td></tr>
-  <tr><td class="no">32&ndash;36</td><td><strong>Cabang &ldquo;foto sah&rdquo;:</strong> status menjadi <em>resolved</em>, beserta nama petugas, waktu selesai, dan kunci foto. Perubahan dicatat di log, dan petugas melihat konfirmasi. Sejak saat itu foto bukti tampil di papan publik.</td></tr>
-  <tr><td class="no">37&ndash;41</td><td><strong>Deskripsi foto (setelah jawaban 200).</strong> Server memerintahkan <em>ReportService</em> bekerja di belakang layar (panah berkepala terbuka). Lokasi dan keluhan diambil dari basis data, foto bukti dibaca dari penyimpanan, lalu ketiganya dikirim ke LLM Vision. Petugas tidak menunggu, dan langkah ini tidak bisa menolak atau mengubah status.</td></tr>
-  <tr><td class="no">42&ndash;43</td><td><strong>Bila model berhasil:</strong> teks deskripsi disimpan (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>) hanya bila kunci foto keluhan masih sama. Supervisor membacanya sebagai &ldquo;Deskripsi AI: &hellip;&rdquo; di bawah foto di dashboard; papan publik tidak menampilkannya.</td></tr>
-  <tr><td class="no">44</td><td><strong>Bila model gagal:</strong> log mencatat <em>proof_description_failed</em>. Tidak ada akibat lain; foto hanya tidak punya deskripsi.</td></tr>
-  <tr><td class="no">45&ndash;49</td><td><strong>Buka kembali.</strong> Supervisor menekan &ldquo;Buka kembali&rdquo; pada keluhan yang sudah selesai dan mengonfirmasi. Server memastikan pemintanya supervisor (tanpa sesi: kode 401; bukan supervisor: kode 403), lalu <em>ReportService</em> mengambil keluhannya.</td></tr>
-  <tr><td class="no">50&ndash;51</td><td><strong>Cabang &ldquo;keluhan tidak dikenal&rdquo;:</strong> ditolak dengan kode 404.</td></tr>
-  <tr><td class="no">52&ndash;54</td><td><strong>Cabang &ldquo;keluhan ada&rdquo;:</strong> satu perintah basis data mengembalikan status ke <em>new</em> dan mengosongkan nama petugas, waktu selesai, dan data bukti (termasuk deskripsi foto, sehingga deskripsi yang tiba terlambat dibuang), hanya bila statusnya masih <em>resolved</em>. Bila tidak ada baris yang berubah, keluhan itu belum selesai dan ditolak dengan kode 409.</td></tr>
-  <tr><td class="no">55&ndash;58</td><td><strong>Cabang &ldquo;berhasil&rdquo;:</strong> log mencatat <em>report_reopened</em> beserta siapa yang menutup, kapan, dan fotonya. Supervisor melihat keluhan kembali ke daftar petugas. Berkas foto tetap ada di penyimpanan sebagai bukti alasan pembukaan.</td></tr>
+  <tr><td class="no">1</td><td>Petugas membuka halaman petugas, atau memindai stiker <code>/staff/&lt;kode&gt;</code>.</td></tr>
+  <tr><td class="no">2&ndash;6</td><td><strong>Login, bila belum ada sesi petugas.</strong> Aplikasi menampilkan halaman login. Petugas mengisi nama pengguna dan kata sandi; server mencocokkannya dengan basis data, lalu memberi sesi yang berlaku 12 jam dan petugas kembali ke halaman yang tadi dibuka. Bila gagal, jawabannya kode 401.</td></tr>
+  <tr><td class="no">7&ndash;10</td><td>Di tab Keluhan, aplikasi meminta keluhan yang belum selesai; server mengambilnya dari basis data dan menampilkannya bersama ringkasan AI. Tidak perlu memilih lokasi lebih dulu.</td></tr>
+  <tr><td class="no">11&ndash;15</td><td><strong>Klaim.</strong> Petugas menekan &ldquo;Saya kerjakan sekarang&rdquo;, atau &ldquo;Ambil alih&rdquo; bila keluhan dipegang petugas lain. Aplikasi meminta status diubah menjadi <em>in_progress</em>. Server membaca identitas petugas dari sesinya (tanpa sesi: kode 401; akun pelapor: kode 403), memastikan akunnya masih aktif (bila tidak: kode 403), lalu meneruskan ke <em>ReportService</em>.</td></tr>
+  <tr><td class="no">16&ndash;18</td><td><strong>Cabang &ldquo;sudah selesai&rdquo;:</strong> ditolak dengan kode 409; petugas tidak bisa memindahkan keluhan yang sudah selesai. <strong>Cabang &ldquo;sama dengan pemegang klaim&rdquo;:</strong> tidak dicatat dua kali.</td></tr>
+  <tr><td class="no">19&ndash;22</td><td><strong>Cabang &ldquo;keluhan baru atau pemegang klaim lain&rdquo;:</strong> status dan nama petugas disimpan. Bila sebelumnya dipegang petugas lain, ini adalah <strong>ambil alih</strong>, dan log mencatat &ldquo;X mengambil alih &hellip; dari Y&rdquo;. Klaim bukan kunci, jadi tidak ada petugas yang bisa &ldquo;mengunci&rdquo; keluhan tanpa menyelesaikannya.</td></tr>
+  <tr><td class="no">23&ndash;27</td><td>Petugas membersihkan lokasi, menekan &ldquo;Sudah selesai - foto buktinya&rdquo;, lalu memotret. Foto bukti diunggah (jenis &ldquo;proof&rdquo;) dan disimpan; server membalas dengan kunci foto. Sejak saat ini tombol &ldquo;Kirim&rdquo; bisa ditekan.</td></tr>
+  <tr><td class="no">28&ndash;33</td><td><strong>Pratinjau deskripsi.</strong> Sambil foto tampil di kartu, aplikasi meminta deskripsinya. <em>ReportService</em> mengambil lokasi dan keluhan dari basis data dan foto dari penyimpanan, lalu mengirim ketiganya ke LLM Vision. Petugas boleh mengirim tanpa menunggu langkah ini.</td></tr>
+  <tr><td class="no">34&ndash;38</td><td><strong>Bila model berhasil:</strong> deskripsi ditempelkan pada berkas foto di penyimpanan dan tampil kepada petugas sebagai &ldquo;Deskripsi AI: &hellip;&rdquo;.</td></tr>
+  <tr><td class="no">39&ndash;42</td><td><strong>Bila model gagal:</strong> log mencatat <em>proof_description_failed</em>, dan petugas membaca &ldquo;Deskripsi AI belum tersedia. Foto tetap bisa dikirim.&rdquo; Pesan yang sama tampil bila jawaban belum datang setelah 15 detik.</td></tr>
+  <tr><td class="no">43</td><td><strong>Boleh terjadi:</strong> petugas menekan &ldquo;Foto ulang&rdquo;. Foto baru diunggah, dan pratinjaunya dibuat lagi.</td></tr>
+  <tr><td class="no">44&ndash;47</td><td>Petugas menekan &ldquo;Kirim&rdquo;. Aplikasi meminta status diubah menjadi <em>resolved</em> dengan kunci foto. Server memastikan petugas masih aktif, lalu meneruskan ke <em>ReportService</em>.</td></tr>
+  <tr><td class="no">48&ndash;49</td><td><strong>Cabang &ldquo;keluhan sudah selesai&rdquo;:</strong> ditolak dengan kode 409, dengan atau tanpa foto bukti. Nama, waktu, dan foto penutupnya tidak bisa ditimpa.</td></tr>
+  <tr><td class="no">50</td><td><strong>Cabang &ldquo;keluhan belum selesai&rdquo;:</strong> <em>ReportService</em> memeriksa bahwa kunci foto berawalan <code>proof/</code> dan berkasnya ada di penyimpanan.</td></tr>
+  <tr><td class="no">51&ndash;52</td><td><strong>Cabang &ldquo;kunci bukan proof/ atau berkas tidak ada&rdquo;:</strong> ditolak dengan kode 400, dan petugas diminta mengunggah ulang. Karena itu foto kondisi dari pelapor tidak bisa dipakai sebagai bukti.</td></tr>
+  <tr><td class="no">53&ndash;54</td><td><strong>Cabang &ldquo;tanpa foto bukti&rdquo;:</strong> aturan <code>canResolve(status, proofPhoto)</code> menolak, dengan kode 400.</td></tr>
+  <tr><td class="no">55&ndash;59</td><td><strong>Cabang &ldquo;foto sah&rdquo;:</strong> status menjadi <em>resolved</em>, beserta nama petugas, waktu selesai, dan kunci foto. Perubahan dicatat di log, dan petugas melihat konfirmasi. Sejak saat itu foto bukti tampil di papan publik.</td></tr>
+  <tr><td class="no">60&ndash;63</td><td><strong>Simpan deskripsi (setelah jawaban 200).</strong> Server memerintahkan <em>ReportService</em> bekerja di belakang layar (panah berkepala terbuka). Keluhan diambil dari basis data, lalu deskripsi dari pratinjau dicari pada berkas fotonya. Petugas tidak menunggu, dan langkah ini tidak bisa menolak atau mengubah status.</td></tr>
+  <tr><td class="no">64&ndash;65</td><td><strong>Bila deskripsinya belum ada</strong> (misalnya petugas mengirim sebelum pratinjau selesai): LLM Vision dipanggil sekali lagi. Bila gagal, kegagalannya dicatat di log dan foto hanya tidak punya deskripsi.</td></tr>
+  <tr><td class="no">66</td><td><strong>Bila deskripsinya ada:</strong> teksnya disimpan pada keluhan (<code>proof_reason</code>, <code>proof_model</code>, <code>proof_ms</code>) hanya bila kunci fotonya masih sama. Supervisor membacanya sebagai &ldquo;Deskripsi AI: &hellip;&rdquo; di bawah foto di dashboard; papan publik tidak menampilkannya.</td></tr>
+  <tr><td class="no">67&ndash;71</td><td><strong>Buka kembali.</strong> Supervisor menekan &ldquo;Buka kembali&rdquo; pada keluhan yang sudah selesai dan mengonfirmasi. Server memastikan pemintanya supervisor (tanpa sesi: kode 401; bukan supervisor: kode 403), lalu <em>ReportService</em> mengambil keluhannya.</td></tr>
+  <tr><td class="no">72&ndash;73</td><td><strong>Cabang &ldquo;keluhan tidak dikenal&rdquo;:</strong> ditolak dengan kode 404.</td></tr>
+  <tr><td class="no">74&ndash;76</td><td><strong>Cabang &ldquo;keluhan ada&rdquo;:</strong> satu perintah basis data mengembalikan status ke <em>new</em> dan mengosongkan nama petugas, waktu selesai, dan data bukti (termasuk deskripsi foto, sehingga deskripsi yang tiba terlambat dibuang), hanya bila statusnya masih <em>resolved</em>. Bila tidak ada baris yang berubah, keluhan itu belum selesai dan ditolak dengan kode 409.</td></tr>
+  <tr><td class="no">77&ndash;80</td><td><strong>Cabang &ldquo;berhasil&rdquo;:</strong> log mencatat <em>report_reopened</em> beserta siapa yang menutup, kapan, dan fotonya. Supervisor melihat keluhan kembali ke daftar petugas. Berkas foto tetap ada di penyimpanan sebagai bukti alasan pembukaan.</td></tr>
 </table>
 <div class="kutip"><strong>Tentang kode 200, 400, 401, 403, 404, 409.</strong> Ini adalah kode jawaban standar internet
 yang dipakai server untuk memberi tahu aplikasi hasil permintaannya. <strong>200</strong> = berhasil;
 <strong>400</strong> = permintaannya tidak lengkap atau tidak sah (foto bukti tidak ada);
-<strong>401</strong> = belum masuk (login); <strong>403</strong> = tidak berhak;
+<strong>401</strong> = belum masuk (login), atau nama pengguna dan kata sandinya salah; <strong>403</strong> = tidak berhak, atau akunnya sudah tidak aktif;
 <strong>404</strong> = yang diminta tidak ditemukan;
 <strong>409</strong> = bertentangan dengan keadaan sekarang (keluhan sudah selesai, dengan atau tanpa foto pada permintaannya; atau belum selesai saat hendak dibuka kembali).
 Kode <strong>422</strong> tidak dipakai di sini; kode itu muncul di tugas harian (Gambar 16), yang berarti permintaannya benar tetapi isinya tidak memenuhi syarat.</div>
 
 <!-- ================================================================ 15 -->
-<h2 class="pecah">15. Sequence Diagram: tugas harian dengan foto dan GPS</h2>
-<p>Gambar berikut (halaman berikutnya, kertas A3 mendatar) memperlihatkan satu kiriman tugas harian, dari memilih lokasi sampai laporan tersimpan.</p>
+<h2 class="pecah" data-bab="uml">15. Sequence Diagram: tugas harian dengan foto dan GPS</h2>
+<p>Gambar berikut memperlihatkan satu kiriman tugas harian, dari login dan memilih lokasi sampai laporan tersimpan.</p>
 <div class="halaman-besar">
   <img src="diagram/uml-sequence-tugas-harian.svg" alt="UML Sequence tugas harian" style="width:auto;max-width:100%;max-height:255mm">
   <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 16. Urutan kejadian saat petugas melaporkan satu tugas harian dengan foto dan posisi GPS.</p>
@@ -701,42 +727,131 @@ Kode <strong>422</strong> tidak dipakai di sini; kode itu muncul di tugas harian
 dikirim sendiri-sendiri. Bagian di dalam loop adalah satu kiriman.</p>
 <table>
   <tr><th style="width:11%">Langkah</th><th>Apa yang terjadi</th></tr>
-  <tr><td class="no">1&ndash;5</td><td>Petugas membuka halaman petugas (atau stiker <code>/clean/&lt;kode&gt;</code>), tab Tugas harian, dan memilih lokasi. Aplikasi meminta daftar lokasi beserta enam tugas dan batas kampus ke server.</td></tr>
-  <tr><td class="no">6&ndash;7</td><td>Petugas memilih namanya. Aplikasi membaca posisi GPS ponsel (bila diizinkan) dan membandingkannya dengan radius kampus.</td></tr>
-  <tr><td class="no">8&ndash;12</td><td>Petugas memotret satu tugas dengan kamera langsung. Foto diunggah saat itu juga (jenis &ldquo;cleaning&rdquo;) dan server membalas dengan kunci foto.</td></tr>
-  <tr><td class="no">13</td><td>Bila posisi di luar radius kampus atau tidak terbaca, petugas diperingatkan dan boleh memilih &ldquo;Tetap kirim (supervisor diberi tahu)&rdquo;.</td></tr>
-  <tr><td class="no">14&ndash;19</td><td>Petugas menekan Kirim. Aplikasi membaca posisi GPS terbaru lalu mengirim laporan (satu tugas, catatan, posisi). Server memeriksa petugas aktif lalu meneruskan ke <em>CleaningService</em>, yang memeriksa lokasi aktif dan foto yang sudah dipakai.</td></tr>
-  <tr><td class="no">20</td><td><strong>Cabang &ldquo;kiriman ganda&rdquo;:</strong> foto yang sama persis sudah terkirim, jadi laporan lama dikembalikan.</td></tr>
-  <tr><td class="no">21&ndash;23</td><td><strong>Cabang &ldquo;tidak valid&rdquo;:</strong> lokasi tidak dikenal, tugas tidak berlaku di lokasi itu, foto tidak ditemukan, atau foto sudah dipakai. Dijawab dengan kode 400, 404, atau 422 beserta pesan.</td></tr>
-  <tr><td class="no">24&ndash;26</td><td><strong>Cabang &ldquo;foto lebih dari 3 jam&rdquo;:</strong> dihitung dari saat server menerima foto. Foto dihapus dan petugas diminta mengambil foto baru (kode 422).</td></tr>
-  <tr><td class="no">27&ndash;34</td><td><strong>Cabang &ldquo;foto sah&rdquo;:</strong> server membaca waktu terima foto, menghitung jarak ke pusat kampus, menentukan status lokasi, menyimpan laporan dan tugasnya, dan mencatat di log. Bila statusnya <em>far</em> atau <em>unknown</em>, dicatat tambahan sebagai &ldquo;di luar kampus&rdquo; supaya supervisor melihat peringatannya. Petugas menerima konfirmasi.</td></tr>
+  <tr><td class="no">1</td><td>Petugas membuka halaman petugas, atau memindai stiker <code>/clean/&lt;kode&gt;</code>.</td></tr>
+  <tr><td class="no">2&ndash;6</td><td><strong>Login, bila belum ada sesi petugas.</strong> Sama seperti Gambar 15: setelah berhasil, petugas kembali ke halaman yang tadi dibuka.</td></tr>
+  <tr><td class="no">7&ndash;11</td><td>Aplikasi meminta daftar lokasi beserta tugasnya dan batas kampus ke server, lalu membaca posisi GPS ponsel (bila diizinkan) dan membandingkannya dengan radius kampus.</td></tr>
+  <tr><td class="no">12&ndash;16</td><td>Aplikasi meminta uraian tugas dan area milik petugas yang login. Area itu tampil di kartu &ldquo;Tanggung jawab Anda&rdquo;. Kartu ini hanya petunjuk.</td></tr>
+  <tr><td class="no">17</td><td>Di tab Tugas harian, petugas memilih lokasi. Bila datang dari stiker, lokasinya sudah terisi.</td></tr>
+  <tr><td class="no">18&ndash;22</td><td>Petugas memotret satu tugas dengan kamera langsung. Foto diunggah saat itu juga (jenis &ldquo;cleaning&rdquo;) dan server membalas dengan kunci foto.</td></tr>
+  <tr><td class="no">23&ndash;24</td><td>Petugas menekan &ldquo;Kirim&rdquo;, dan aplikasi membaca posisi GPS terbaru.</td></tr>
+  <tr><td class="no">25&ndash;26</td><td>Bila posisi di luar radius kampus atau tidak terbaca, petugas diperingatkan dan boleh memilih &ldquo;Tetap kirim (supervisor diberi tahu)&rdquo;.</td></tr>
+  <tr><td class="no">27&ndash;31</td><td>Aplikasi mengirim laporan (satu tugas, catatan, posisi). Server membaca identitas petugas dari sesinya (tanpa sesi: kode 401; bukan petugas: kode 403) dan memastikan akunnya masih aktif (bila tidak: kode 403), lalu meneruskan ke <em>CleaningService</em>, yang memeriksa lokasi aktif dan foto yang sudah dipakai.</td></tr>
+  <tr><td class="no">32&ndash;33</td><td><strong>Cabang &ldquo;kiriman ganda&rdquo;:</strong> foto yang sama persis sudah terkirim, jadi laporan lama dikembalikan (kode 200).</td></tr>
+  <tr><td class="no">34&ndash;35</td><td><strong>Cabang &ldquo;tidak valid&rdquo;:</strong> lokasi tidak dikenal (kode 404), tugas tidak berlaku di lokasi itu (kode 400), atau foto sudah dipakai (kode 422). Petugas melihat pesannya.</td></tr>
+  <tr><td class="no">36&ndash;38</td><td>Server membaca waktu terima foto dari penyimpanan. <strong>Cabang &ldquo;berkas tidak ada&rdquo;:</strong> ditolak dengan kode 400.</td></tr>
+  <tr><td class="no">39&ndash;41</td><td><strong>Cabang &ldquo;foto lebih dari 3 jam&rdquo;:</strong> dihitung dari saat server menerima foto. Foto dihapus dan petugas diminta mengambil foto baru (kode 422).</td></tr>
+  <tr><td class="no">42&ndash;48</td><td><strong>Cabang &ldquo;foto sah&rdquo;:</strong> server menghitung jarak ke pusat kampus, menentukan status lokasi, menyimpan laporan dan tugasnya, dan mencatat di log. Bila statusnya <em>far</em> atau <em>unknown</em>, dicatat tambahan sebagai &ldquo;di luar kampus&rdquo; supaya supervisor melihat peringatannya (langkah 45). Petugas menerima konfirmasi.</td></tr>
 </table>
 <div class="penting"><strong>Mengapa tidak ada pemeriksaan AI?</strong> Bukti kerja harian dijaga oleh empat hal yang
 tidak bergantung pada AI: foto hanya dari kamera, waktu yang dihitung adalah waktu server, satu foto hanya sekali pakai,
-dan posisi dibandingkan dengan kampus. Penyelesaian keluhan (Gambar 15) juga tidak memakai pemeriksaan AI; foto bukti hanya dideskripsikan model visi sesudah keluhan selesai, dan foto tugas harian tidak dikirim ke model mana pun.</div>
+dan posisi dibandingkan dengan kampus. Penyelesaian keluhan (Gambar 15) juga tidak memakai pemeriksaan AI; foto bukti hanya dideskripsikan model visi, dan foto tugas harian tidak dikirim ke model mana pun.</div>
 
 <!-- ================================================================ 16 -->
-<h2 class="pecah">16. Diagram proses bisnis (BPMN)</h2>
-<p>Diagram berikut memperlihatkan proses yang sama dari sudut pandang <strong>siapa mengerjakan apa</strong>,
-dari awal sampai akhir. Setiap lajur adalah satu pelaku. Kotak biru adalah langkah manusia di lapangan
-(pelapor dan petugas), kotak ungu adalah langkah sistem dan AI, kotak oranye adalah langkah supervisor,
-bulatan merah adalah awal dan akhir, belah ketupat adalah percabangan, dan panah merah adalah jalur
-ketika supervisor membuka kembali keluhan yang keliru ditutup.</p>
-<div class="halaman-besar">
-  <img src="bpmn/bpmn-to-be.svg" alt="BPMN proses Kato Report">
-  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 17. BPMN proses Kato Report: keluhan, tugas harian, dan pemantauan supervisor.</p>
-</div>
-<h3>Cara membaca alurnya</h3>
+<h2 class="pecah" data-bab="uml">16. Activity Diagram: pelapor mengirim keluhan</h2>
+<p>Activity diagram menggambarkan langkah satu orang beserta pilihan yang ia temui. Diagram ini mengikuti pelapor
+dari menemukan masalah sampai keluhannya selesai ditangani.</p>
+<figure><img src="diagram/uml-activity-lapor.svg" alt="UML Activity: pelapor mengirim keluhan" style="max-height:215mm"><figcaption>Gambar 17. UML Activity: pelapor mengirim keluhan.</figcaption></figure>
+<h3>Cara membacanya</h3>
+<table>
+  <tr><th style="width:26%">Simbol</th><th>Arti</th></tr>
+  <tr><td>Lingkaran hitam</td><td>Titik mulai. Lingkaran hitam bergaris ganda di bawah adalah titik selesai.</td></tr>
+  <tr><td>Kotak</td><td>Satu langkah yang dilakukan pelapor.</td></tr>
+  <tr><td>Belah ketupat</td><td>Pertanyaan dengan dua jawaban. Panah yang diikuti bergantung pada jawabannya.</td></tr>
+</table>
+<h3>Tiga titik yang perlu diperhatikan</h3>
 <ul>
-  <li><strong>Keluhan.</strong> Pelapor menemukan kondisi kotor, memindai QR atau memilih lokasi, menulis keluhan dan memotret. Sistem menyimpan, AI mengklasifikasi, dan keluhan tampil di dashboard serta papan publik. Petugas membuka halaman petugas dan memilih jenis pekerjaan <em>Keluhan</em>, mengklaim (atau mengambil alih dari petugas lain), membersihkan, lalu memotret bukti. Sistem memeriksa bahwa foto bukti tersimpan, status langsung menjadi selesai dan tercatat di log, lalu pelapor melihatnya di papan publik. Sesudah status selesai, kotak ungu &ldquo;Model visi menulis deskripsi foto untuk supervisor&rdquo; berjalan tanpa gerbang (belah ketupat) dan tanpa jalur penolakan; hasilnya menuju pemantauan supervisor.</li>
-  <li><strong>Tugas harian.</strong> Petugas memilih jenis <em>Tugas harian</em>, memilih lokasi, memotret tiap tugas dengan kamera langsung, dan mengirim bersama posisi GPS. Sistem memeriksa umur dan pemakaian foto serta posisi terhadap kampus; laporan di luar kampus atau tanpa GPS tetap tersimpan tetapi ditandai.</li>
-  <li><strong>Pemantauan.</strong> Setiap pukul 17.00 WIB, LLM membuat ringkasan harian untuk supervisor. Supervisor memantau dashboard (statistik, keluhan beserta deskripsi foto bukti, laporan kebersihan, log), menindaklanjuti peringatan dan keluhan prioritas tinggi, dan menugaskan petugas secara langsung.</li>
-  <li><strong>Buka kembali (panah merah).</strong> Bila keluhan yang selesai ternyata keliru ditutup, supervisor dapat membukanya kembali. Status kembali menjadi baru, nama petugas, waktu selesai, dan data bukti (termasuk deskripsi foto) dikosongkan, foto tetap tersimpan, kejadiannya tercatat di log, dan keluhan kembali ke daftar petugas.</li>
+  <li><strong>Kamera wajib.</strong> Foto diambil langsung dari kamera di dalam aplikasi; galeri tidak bisa dipilih. Bila izin kamera ditolak, pelapor mengizinkannya dulu di browser.</li>
+  <li><strong>Isian diperiksa sebelum dikirim.</strong> Lokasi harus dipilih, keluhan minimal 5 huruf, dan foto harus ada. Pesan di layar menyebut bagian yang kurang.</li>
+  <li><strong>Analisis AI boleh gagal.</strong> Keluhan sudah tersimpan sebelum AI bekerja, sehingga petugas tetap melihatnya walaupun tanpa kategori dan prioritas.</li>
 </ul>
-<div class="awas"><strong>Perlu diingat:</strong> foto tidak dinilai oleh AI, baik pada penyelesaian keluhan maupun tugas harian. Model visi hanya mendeskripsikan foto bukti untuk supervisor, tidak memutuskan apa pun. Bukti penyelesaian keluhan adalah foto yang tampil di papan publik dan tercatat di log. Bukti tugas harian adalah foto langsung dari kamera, waktu server, dan posisi GPS.</div>
 
 <!-- ================================================================ 17 -->
-<h2 class="pecah">17. Bagaimana semua diagram saling terhubung</h2>
+<h2 class="pecah" data-bab="uml">17. State Machine Diagram: status keluhan</h2>
+<p>State machine diagram menunjukkan status apa saja yang bisa dimiliki satu keluhan, dan kejadian apa yang memindahkannya.
+Perpindahan yang tidak digambar berarti ditolak oleh server.</p>
+<figure><img src="diagram/uml-state-keluhan.svg" alt="UML State Machine: status keluhan"><figcaption>Gambar 18. UML State Machine: status keluhan.</figcaption></figure>
+<table>
+  <tr><th style="width:20%">Dari</th><th style="width:20%">Ke</th><th style="width:20%">Pelaku</th><th>Syarat dan akibat</th></tr>
+  <tr><td>(belum ada)</td><td>Baru</td><td>Pelapor</td><td>Keluhan lengkap dengan lokasi dan foto. Langsung tampil di daftar petugas.</td></tr>
+  <tr><td>Baru</td><td>Diproses</td><td>Petugas</td><td>Petugas menekan &ldquo;Saya kerjakan sekarang&rdquo;. Nama pada keluhan diambil dari akun yang sedang masuk.</td></tr>
+  <tr><td>Diproses</td><td>Diproses</td><td>Petugas lain</td><td>Ambil alih: status tetap, nama petugas berganti, dan kejadiannya tercatat di log.</td></tr>
+  <tr><td>Baru atau Diproses</td><td>Selesai</td><td>Petugas</td><td>Wajib dengan foto bukti dari kamera. Klaim boleh dilewati.</td></tr>
+  <tr><td>Selesai</td><td>Baru</td><td>Supervisor</td><td>Buka kembali. Nama petugas dan data bukti dikosongkan, dan keluhan kembali ke daftar petugas.</td></tr>
+  <tr><td>Status apa pun</td><td>(terhapus)</td><td>Supervisor</td><td>Isi keluhan disalin ke log aktivitas sebelum dihapus.</td></tr>
+</table>
+<p>Status analisis AI terpisah dari status ini. Nilainya menunggu, berhasil, atau gagal, dan supervisor bisa memulainya lagi dengan &ldquo;Analisis ulang&rdquo; tanpa mengubah status penanganan.</p>
+
+<!-- ================================================================ 18 -->
+<h2 class="pecah" data-bab="uml">18. Deployment Diagram: tempat sistem berjalan</h2>
+<p>Deployment diagram menunjukkan di perangkat dan layanan mana setiap bagian sistem berjalan.</p>
+<figure><img src="diagram/uml-deployment.svg" alt="UML Deployment: Kato Report di Cloudflare"><figcaption>Gambar 19. UML Deployment: Kato Report di Cloudflare.</figcaption></figure>
+<table>
+  <tr><th style="width:24%">Bagian</th><th>Penjelasan</th></tr>
+  <tr><td>Perangkat pengguna</td><td>Kato Report dibuka lewat browser, tanpa memasang aplikasi. Kamera dipakai untuk semua foto, dan GPS dipakai pada tugas harian.</td></tr>
+  <tr><td>Worker <code>ai-complaint</code></td><td>Satu program di Cloudflare yang menyajikan halaman, menjawab permintaan <code>/api/*</code>, dan menjalankan jadwal harian pukul 17.00 WIB.</td></tr>
+  <tr><td>D1</td><td>Basis data SQLite: akun, lokasi, keluhan, tugas harian, ringkasan, dan log.</td></tr>
+  <tr><td>R2</td><td>Penyimpanan berkas foto. Foto disajikan kembali lewat Worker.</td></tr>
+  <tr><td>Gemini API</td><td>Layanan AI dari Google. Satu model untuk teks (analisis, ringkasan, Kato Bot) dan satu model untuk mendeskripsikan foto bukti.</td></tr>
+</table>
+
+<!-- ================================================================ 19 -->
+<h2 class="pecah" data-bab="bpmn">19. Diagram BPMN: sebelum dan sesudah Kato Report</h2>
+<p>BPMN memperlihatkan <strong>siapa mengerjakan apa</strong>, dari awal sampai akhir. Bagian ini membandingkan proses sebelum ada
+Kato Report (<em>as-is</em>) dengan proses yang berjalan sekarang (<em>to-be</em>).</p>
+<h3>19.1 Cara membaca simbolnya</h3>
+<table>
+  <tr><th style="width:28%">Simbol</th><th>Arti</th></tr>
+  <tr><td>Lajur mendatar</td><td>Satu pelaku. Semua langkah di dalamnya dikerjakan oleh pelaku itu.</td></tr>
+  <tr><td>Lingkaran hijau</td><td>Awal proses. Lingkaran bergambar jam berarti proses dimulai oleh jadwal.</td></tr>
+  <tr><td>Lingkaran merah tebal</td><td>Akhir proses.</td></tr>
+  <tr><td>Kotak putih</td><td>Langkah yang dilakukan orang.</td></tr>
+  <tr><td>Kotak biru</td><td>Langkah yang dikerjakan sistem atau AI.</td></tr>
+  <tr><td>Belah ketupat</td><td>Percabangan: hanya satu jalur yang diikuti.</td></tr>
+  <tr><td>Lingkaran bergambar petir di tepi kotak</td><td>Jalur yang diikuti bila langkah itu gagal.</td></tr>
+</table>
+<h3 class="pecah">19.2 Sebelum Kato Report (as-is)</h3>
+<p>Warga kampus yang menemukan lokasi kotor tidak punya tempat melapor yang jelas. Petugas mengirim foto pekerjaan lewat
+WhatsApp, dan supervisor menilai kerja dari foto yang tidak diketahui kapan diambilnya.</p>
+<figure><img src="bpmn/as-is.svg" alt="BPMN as-is: sebelum Kato Report"><figcaption>Gambar 20. BPMN as-is: proses sebelum Kato Report.</figcaption></figure>
+<h3 class="pecah">19.3 Proses lengkap (to-be)</h3>
+<p>Semua alur dalam satu gambar: keluhan, tugas harian, ringkasan harian, dan pekerjaan supervisor. Tiga bagian sesudahnya
+memuat alur yang sama dengan lebih rinci.</p>
+<div class="halaman-besar">
+  <img src="bpmn/to-be.svg" alt="BPMN to-be: proses lengkap">
+  <p style="font-size:9pt;color:#7A3628;margin:2mm 0 0">Gambar 21. BPMN to-be: proses Kato Report secara keseluruhan.</p>
+</div>
+<h3>19.4 Keluhan dari laporan sampai selesai</h3>
+<figure><img src="bpmn/to-be-1-keluhan.svg" alt="BPMN to-be 1: keluhan"><figcaption>Gambar 22. BPMN to-be 1: keluhan dari laporan sampai selesai.</figcaption></figure>
+<ul>
+  <li>Keluhan tersimpan dan tampil di daftar petugas lebih dulu, baru dianalisis AI. Bila AI gagal, keluhan tetap dikerjakan tanpa label.</li>
+  <li>Petugas masuk dengan akunnya. Keluhan yang sudah diklaim petugas lain bisa diambil alih selama belum selesai.</li>
+  <li>AI menuliskan apa yang terlihat pada foto bukti sebelum dikirim, dan petugas boleh memotret ulang. AI tidak menolak foto; petugas yang menutup keluhan.</li>
+</ul>
+<h3 class="pecah">19.5 Tugas harian petugas</h3>
+<figure><img src="bpmn/to-be-2-tugas-harian.svg" alt="BPMN to-be 2: tugas harian"><figcaption>Gambar 23. BPMN to-be 2: tugas harian petugas.</figcaption></figure>
+<ul>
+  <li>Satu tugas dibuktikan dengan satu foto dari kamera, yang dicap nama, lokasi, jam, dan posisi GPS.</li>
+  <li>Laporan dari luar kampus atau tanpa GPS tetap diterima, lalu ditandai untuk supervisor.</li>
+  <li>Server menolak foto yang lebih tua dari 3 jam dan foto yang sudah pernah dipakai.</li>
+</ul>
+<h3 class="pecah">19.6 Ringkasan harian dan pekerjaan supervisor</h3>
+<figure><img src="bpmn/to-be-3-supervisor.svg" alt="BPMN to-be 3: supervisor"><figcaption>Gambar 24. BPMN to-be 3: ringkasan harian dan pekerjaan supervisor.</figcaption></figure>
+<ul>
+  <li>Setiap pukul 17.00 WIB, AI menyusun ringkasan dari keluhan hari itu. Supervisor juga bisa membuatnya ulang kapan saja.</li>
+  <li>Bila keluhan ternyata keliru ditutup, supervisor membukanya kembali dan keluhan masuk lagi ke daftar petugas.</li>
+</ul>
+<h3>19.7 Yang berubah dari as-is ke to-be</h3>
+<table>
+  <tr><th style="width:22%">Hal</th><th>Sebelum</th><th>Sekarang</th></tr>
+  <tr><td>Tempat melapor</td><td>Tidak jelas, sehingga banyak kondisi dibiarkan</td><td>QR di lokasi atau pilihan lokasi di aplikasi, tanpa wajib punya akun</td></tr>
+  <tr><td>Penentuan prioritas</td><td>Tidak ada</td><td>AI mengusulkan jenis, prioritas, dan tindakan</td></tr>
+  <tr><td>Bukti kerja</td><td>Foto WhatsApp tanpa keterangan waktu yang pasti</td><td>Foto langsung dari kamera dengan nama petugas dan waktu server</td></tr>
+  <tr><td>Kabar untuk pelapor</td><td>Tidak ada</td><td>Halaman status yang memperbarui dirinya sendiri</td></tr>
+  <tr><td>Rekap untuk supervisor</td><td>Tidak ada rekap per lokasi</td><td>Dashboard, ringkasan harian, log aktivitas, dan ekspor Excel, PDF, atau CSV</td></tr>
+</table>
+
+<!-- ================================================================ 20 -->
+<h2 class="pecah" data-bab="uml">20. Bagaimana semua diagram saling terhubung</h2>
 <p>Semua diagram menceritakan sistem yang sama dari sudut berbeda. Tabel berikut menunjukkan
 di mana satu kegiatan muncul di setiap diagram, sehingga pembaca bisa berpindah dari satu diagram
 ke diagram lain.</p>
@@ -744,15 +859,17 @@ ke diagram lain.</p>
   <tr><th style="width:17%">Kegiatan</th><th>Use Case</th><th>DFD</th><th>Class</th><th>Sequence / BPMN</th></tr>
   <tr><td>Mengirim keluhan</td><td>Kirim Keluhan</td><td>Proses 2.0 (2.1&ndash;2.3)</td><td>Report, CleaningArea, User</td><td>Gambar 14 langkah 1&ndash;19; BPMN lajur Pelapor</td></tr>
   <tr><td>Analisis AI keluhan</td><td>Analisis Keluhan (AI)</td><td>Proses 3.0 (3.2&ndash;3.4)</td><td>Report (atribut AI), AiStatus</td><td>Gambar 14 langkah 20&ndash;27</td></tr>
-  <tr><td>Klaim dan ambil alih</td><td>Klaim Keluhan, Ambil Alih Keluhan</td><td>Proses 4.2</td><td>Report (status, staffName), ReportStatus</td><td>Gambar 15 langkah 6&ndash;16</td></tr>
-  <tr><td>Menyelesaikan keluhan</td><td>Selesaikan dg Foto Bukti</td><td>Proses 4.0 (4.3&ndash;4.4)</td><td>Report (proofPhotoKey, <code>canResolve()</code>)</td><td>Gambar 15 langkah 17&ndash;36; BPMN</td></tr>
-  <tr><td>Deskripsi foto bukti</td><td>Deskripsikan Foto Bukti (AI)</td><td>Proses 4.6</td><td>Report (proofReason, proofModel, proofMs, <code>runProofDescription()</code>)</td><td>Gambar 15 langkah 37&ndash;44; BPMN (kotak ungu model visi)</td></tr>
-  <tr><td>Membuka kembali keluhan</td><td>Buka Kembali Keluhan</td><td>Proses 4.5</td><td>Report (<code>reopen()</code>), ReportStatus, ActivityLog</td><td>Gambar 15 langkah 45&ndash;58; BPMN (panah merah)</td></tr>
+  <tr><td>Login</td><td>Login</td><td>Proses 1.0 (1.2&ndash;1.3)</td><td>User</td><td>Gambar 15 dan 16, langkah 2&ndash;6</td></tr>
+  <tr><td>Uraian tugas dan area petugas</td><td>Atur Uraian Tugas &amp; Area Petugas, Lihat Area Tanggung Jawab</td><td>Proses 1.4 dan 5.1</td><td>User (<code>dutiesOf()</code>, <code>saveDuties()</code>), StaffDuty, StaffArea</td><td>Gambar 16 langkah 12&ndash;16</td></tr>
+  <tr><td>Klaim dan ambil alih</td><td>Klaim Keluhan, Ambil Alih Keluhan</td><td>Proses 4.2</td><td>Report (status, staffName), ReportStatus</td><td>Gambar 15 langkah 11&ndash;22</td></tr>
+  <tr><td>Menyelesaikan keluhan</td><td>Selesaikan dg Foto Bukti</td><td>Proses 4.0 (4.3&ndash;4.4)</td><td>Report (proofPhotoKey, <code>canResolve()</code>)</td><td>Gambar 15 langkah 23&ndash;27 dan 44&ndash;59; BPMN</td></tr>
+  <tr><td>Deskripsi foto bukti</td><td>Deskripsikan Foto Bukti (AI)</td><td>Proses 4.6</td><td>Report (proofReason, proofModel, proofMs, <code>previewProof()</code>, <code>runProofDescription()</code>)</td><td>Gambar 15 langkah 28&ndash;43 dan 60&ndash;66; BPMN Gambar 22</td></tr>
+  <tr><td>Membuka kembali keluhan</td><td>Buka Kembali Keluhan</td><td>Proses 4.5</td><td>Report (<code>reopen()</code>), ReportStatus, ActivityLog</td><td>Gambar 15 langkah 67&ndash;80; Gambar 18; BPMN Gambar 24</td></tr>
   <tr><td>Tugas harian</td><td>Laporkan Tugas Harian + Periksa Posisi GPS</td><td>Proses 5.0</td><td>CleaningReport, CleaningReportTask, LocationStatus</td><td>Gambar 16; BPMN</td></tr>
   <tr><td>Ringkasan harian</td><td>Buat / Buat Ulang Ringkasan</td><td>Proses 6.0</td><td>DailySummary</td><td>BPMN (jam 17.00)</td></tr>
   <tr><td>Papan publik dan peringkat</td><td>Lihat Papan Publik, Papan Peringkat</td><td>Proses 7.0</td><td>(membaca Report, CleaningReport, User)</td><td>&mdash;</td></tr>
   <tr><td>Kato Bot</td><td>Tanya Kato Bot</td><td>Proses 9.0</td><td>(membaca Report, DailySummary)</td><td>&mdash;</td></tr>
-  <tr><td>Pemantauan supervisor</td><td>Pantau Dashboard, Lihat Laporan, Hapus Keluhan, Cetak Stiker QR</td><td>Proses 8.0</td><td>Report, CleaningReport</td><td>BPMN lajur Supervisor</td></tr>
+  <tr><td>Pemantauan supervisor</td><td>Pantau Dashboard, Ekspor Excel / CSV / PDF, Lihat Laporan, Hapus Keluhan, Cetak Stiker QR</td><td>Proses 8.0</td><td>Report, CleaningReport, StaffArea</td><td>BPMN lajur Supervisor</td></tr>
   <tr><td>Jejak audit</td><td>Lihat Log Aktivitas</td><td>D7, proses 8.4</td><td>ActivityLog</td><td>Setiap &ldquo;INSERT activity_log&rdquo;</td></tr>
 </table>
 
@@ -761,20 +878,21 @@ ke diagram lain.</p>
   <ol style="margin:0">
     <li><strong>Tidak ada keluhan yang hilang karena AI gagal</strong>: keluhan disimpan dulu, dianalisis kemudian (Proses 3.4, Gambar 14). Deskripsi foto yang gagal juga tidak mengganggu penutupan keluhan (Proses 4.6, Gambar 15).</li>
     <li><strong>&ldquo;Selesai&rdquo; harus dibuktikan</strong>: tanpa foto bukti, status tidak bisa selesai (Proses 4.4, operasi <code>canResolve()</code>, Gambar 15). Fotonya terbuka di papan publik, dan bila penutupan keliru, hanya supervisor yang bisa membukanya kembali (Proses 4.5). Kerja harian dibuktikan dengan foto langsung, waktu server, dan GPS (Proses 5.0, Gambar 16).</li>
-    <li><strong>Semua tindakan tercatat</strong>: hampir setiap proses menulis ke D7 Log Aktivitas, yang tidak pernah diubah. Pengambilalihan, pembukaan kembali keluhan, dan laporan di luar kampus juga tercatat.</li>
+    <li><strong>Semua tindakan tercatat</strong>: hampir setiap proses menulis ke D7 Log Aktivitas, yang tidak pernah diubah. Nama petugas di log diambil dari akun yang login (Proses 1.3). Pengambilalihan, pembukaan kembali keluhan, dan laporan di luar kampus juga tercatat.</li>
     <li><strong>Penghapusan tetap berjejak</strong>: salinan keluhan disimpan di log sebelum dihapus (Proses 8.5). Akun yang sudah punya riwayat tidak bisa dihapus (Proses 1.4).</li>
-    <li><strong>Privasi dijaga</strong>: papan publik menyaring data pribadi (7.1, 7.2), Kato Bot tidak membuka nama petugas kepada selain supervisor (9.3), dan kata sandi tidak pernah disimpan apa adanya (1.1).</li>
+    <li><strong>Privasi dijaga</strong>: papan publik menyaring data pribadi (7.1, 7.2), Kato Bot tidak membuka nama petugas kepada pelapor dan pengunjung yang tidak login (9.3), dan kata sandi tidak pernah disimpan apa adanya (1.1).</li>
   </ol>
 </div>
 
-<!-- ================================================================ 18 -->
-<h2>18. Daftar istilah</h2>
+<!-- ================================================================ 21 -->
+<h2 data-bab="uml">21. Daftar istilah</h2>
 <table>
   <tr><th style="width:24%">Istilah</th><th>Arti sederhana</th></tr>
   <tr><td>Aktor / Entitas eksternal</td><td>Pihak di luar sistem yang memakai atau berhubungan dengan sistem.</td></tr>
   <tr><td>AI / Kecerdasan buatan</td><td>Program komputer yang bisa &ldquo;memahami&rdquo; teks atau gambar dan memberi penilaian atau jawaban.</td></tr>
   <tr><td>Ambil alih</td><td>Petugas lain mengambil keluhan yang sedang dikerjakan seseorang dan belum selesai dengan foto bukti. Klaim bukan kunci.</td></tr>
   <tr><td>Area kebersihan (lokasi)</td><td>Tempat yang dilaporkan atau dibersihkan: lantai gedung, halaman, gedung utuh, atau tempat di luar gedung.</td></tr>
+  <tr><td>Area tanggung jawab</td><td>Lokasi yang ditetapkan supervisor untuk seorang petugas. Menjadi petunjuk bagi petugas dan dasar target tugasnya di dashboard, bukan batasan.</td></tr>
   <tr><td>Asinkron</td><td>Dikerjakan di belakang layar tanpa membuat pengguna menunggu.</td></tr>
   <tr><td>Balancing</td><td>Aturan DFD: aliran data di level rinci harus sama dengan di level induknya.</td></tr>
   <tr><td>Basis data (database)</td><td>Tempat penyimpanan data yang terstruktur, seperti lemari arsip digital.</td></tr>
@@ -792,7 +910,7 @@ ke diagram lain.</p>
   <tr><td>Klaim</td><td>Petugas menyatakan sedang mengerjakan sebuah keluhan (&ldquo;Saya kerjakan sekarang&rdquo;); status menjadi <em>in_progress</em>.</td></tr>
   <tr><td>Kunci foto (photo key)</td><td>Nama unik berkas foto di penyimpanan, dipakai untuk merujuk foto itu.</td></tr>
   <tr><td>LLM</td><td>Large Language Model: jenis AI yang memahami dan menghasilkan bahasa.</td></tr>
-  <tr><td>LLM Vision (model visi)</td><td>LLM yang bisa membaca gambar; di sini Gemini. Menggambarkan isi foto bukti untuk supervisor, tidak pernah memutuskan: tidak menolak foto dan tidak mengubah status.</td></tr>
+  <tr><td>LLM Vision (model visi)</td><td>LLM yang bisa membaca gambar; di sini Gemini. Menggambarkan isi foto bukti untuk petugas dan supervisor, tidak pernah memutuskan: tidak menolak foto dan tidak mengubah status.</td></tr>
   <tr><td>Log</td><td>Catatan kejadian berurutan waktu.</td></tr>
   <tr><td>Prompt</td><td>Instruksi dan bahan yang dikirim ke AI.</td></tr>
   <tr><td>QR code</td><td>Kotak berpola yang bisa dipindai kamera ponsel untuk membuka halaman tertentu.</td></tr>
@@ -802,13 +920,14 @@ ke diagram lain.</p>
   <tr><td>Swimlane (lajur renang)</td><td>Pembagian diagram proses menjadi lajur per pelaku.</td></tr>
   <tr><td>Tugas harian</td><td>Enam pekerjaan tetap per lokasi: menyapu &amp; mengepel, mengelap kaca, membersihkan toilet, membuang sampah, mengisi galon, merapikan ruangan.</td></tr>
   <tr><td>UML</td><td>Unified Modeling Language: bahasa gambar standar untuk merancang perangkat lunak.</td></tr>
+  <tr><td>Uraian tugas</td><td>Daftar pekerjaan seorang petugas dari surat penempatannya, diisi supervisor. Hanya referensi; berbeda dari enam tugas harian yang dilaporkan dengan foto.</td></tr>
   <tr><td>Verdict</td><td>Penilaian foto bukti yang hanya tersisa pada data lama: bersih (clean), masih kotor (dirty), atau bukan lokasi yang dilaporkan (wrong_place). Sistem sekarang tidak lagi menilai foto.</td></tr>
   <tr><td>WIB</td><td>Waktu Indonesia Barat; semua jam di sistem memakai zona waktu ini.</td></tr>
 </table>
 
-<div class="kaki">Dokumen ini disusun dari kode sumber Kato Report (UPI Kampus Tasikmalaya), versi 5 November 2026.
-Berkas sumber setiap diagram tersedia di folder <code>docs/diagram/src/</code>: DFD dan BPMN sebagai
-skrip Python (<code>dfd.py</code>, <code>bpmn.py</code>), diagram class dan sequence dalam format Mermaid (<code>.mmd</code>), dan
-use case sebagai skrip Python. Gambar siap pakai (PNG dan SVG) ada di <code>docs/diagram/</code> dan <code>docs/bpmn/</code>.</div>
+<div class="kaki">Dokumen ini disusun dari kode sumber Kato Report (UPI Kampus Tasikmalaya), versi 10 Desember 2026.
+Berkas sumber setiap diagram tersedia di folder <code>docs/diagram/src/</code>: DFD dan
+use case sebagai skrip Python, BPMN sebagai skrip Node (<code>bpmn.mjs</code>), dan diagram UML lainnya dalam format
+Mermaid (<code>.mmd</code>). Gambar siap pakai (PNG dan SVG) ada di <code>docs/diagram/</code> dan <code>docs/bpmn/</code>.</div>
 
 </body></html>

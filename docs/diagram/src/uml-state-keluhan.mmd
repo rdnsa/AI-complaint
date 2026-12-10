@@ -1,0 +1,17 @@
+---
+title: "UML State Machine Diagram: Status Keluhan"
+---
+stateDiagram-v2
+  direction LR
+  state "Keluhan tersimpan" as stored {
+    direction LR
+    state "Baru (new)" as new
+    state "Diproses (in_progress)" as progress
+    state "Selesai (resolved)" as resolved
+    [*] --> new : pelapor mengirim
+    new --> progress : petugas mengklaim
+    progress --> resolved : petugas mengirim foto bukti
+    new --> resolved : petugas langsung mengirim foto bukti
+    resolved --> new : supervisor membuka kembali
+  }
+  stored --> [*] : supervisor menghapus
